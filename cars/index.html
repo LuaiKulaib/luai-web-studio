@@ -36,7 +36,9 @@
           <span>احجز العرض الآن</span>
           <span>↖</span>
         </a>
-        <button class="promo-close-btn" id="promo-close" aria-label="إغلاق الإعلان">✕</button>
+        <button class="promo-close-btn" id="promo-close" aria-label="إغلاق الإعلان">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
     </div>
   </aside>
@@ -63,8 +65,8 @@
       <div class="nav-end">
         <a href="https://wa.me/967782259937" target="_blank" class="btn btn--wa btn--sm">
           <span>واتساب فوري</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.667-.698c.974.53 1.997.817 3.123.818h.005c3.179 0 5.765-2.587 5.766-5.767.001-3.18-2.585-5.766-5.765-5.766zm0 10.42c-.991 0-1.961-.266-2.808-.768l-.201-.119-1.583.415.422-1.543-.131-.208c-.551-.876-.842-1.895-.841-2.942.001-2.903 2.364-5.266 5.268-5.266 2.903 0 5.265 2.363 5.265 5.266 0 2.904-2.362 5.267-5.265 5.267z"/>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
           </svg>
         </a>
 
@@ -283,14 +285,14 @@
 
             <!-- Attached Floating Labels (Clamped) -->
             <div class="ba-attached-label label-before ba-label-before" id="ba-label-before">قبل المعالجة</div>
-            <div class="ba-attached-label label-after ba-label-after" id="ba-label-after">بعد المعالجة ✨</div>
+            <div class="ba-attached-label label-after ba-label-after" id="ba-label-after">بعد المعالجة</div>
 
             <!-- Drag Handle with Pulse Glow -->
             <div class="ba-handle" id="ba-handle" aria-label="اسحب للمقارنة">
               <div class="ba-handle-line"></div>
               <div class="ba-handle-circle">
-                <span class="ba-arrow">◄</span>
-                <span class="ba-arrow">►</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
               </div>
             </div>
           </div>
@@ -302,7 +304,8 @@
               <span id="ba-status-msg">الشريط يتحرك تلقائياً — اسحب يدويًا في أي وقت أو اضغط لإيقافه مؤقتاً</span>
             </span>
             <button class="btn btn--ghost btn--sm" id="ba-toggle-tour-btn" type="button">
-              <span>إيقاف الحركة مؤقتاً ⏸</span>
+              <span>إيقاف الحركة مؤقتاً</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
             </button>
           </div>
         </div>
@@ -329,8 +332,7 @@
 
         <!-- Reels / Video Button Trigger -->
         <button class="btn btn--primary js-open-reel" type="button" style="align-self: flex-start;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
           <span>شاهد اختبار الصلابة بالفيديو</span>
         </button>
       </div>
@@ -366,7 +368,13 @@
         <div class="score-display">
           <span class="score-num">4.9</span>
           <div class="score-meta">
-            <div class="stars">★★★★★</div>
+            <div class="stars" aria-label="تقييم 5 من 5">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
             <span class="score-sub">متوسط التقييم العام بناءً على +850 مراجعة على خرائط جوجل</span>
           </div>
         </div>
@@ -439,11 +447,11 @@
             <ul class="hours-list">
               <li>
                 <span>السبت – الخميس</span>
-                <span class="time">8:00 ص – 2:00 ص</span>
+                <span class="time">9:00 ص – 11:00 م</span>
               </li>
               <li>
                 <span>الجمعة</span>
-                <span class="time">1:00 م – 2:00 ص</span>
+                <span class="time">2:00 م – 11:00 م</span>
               </li>
             </ul>
           </div>
@@ -473,8 +481,8 @@
       <p class="cta-sub">أرسل لنا موديل سيارتك والخدمة المطلوبة وسنرد عليك بعرض سعر تفصيلي وكود خصم 20% خلال دقائق معدودة.</p>
       <a href="https://wa.me/967782259937" target="_blank" class="btn btn--primary btn--lg">
         <span>تواصل معنا على واتساب مباشرة</span>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.667-.698c.974.53 1.997.817 3.123.818h.005c3.179 0 5.765-2.587 5.766-5.767.001-3.18-2.585-5.766-5.765-5.766zm0 10.42c-.991 0-1.961-.266-2.808-.768l-.201-.119-1.583.415.422-1.543-.131-.208c-.551-.876-.842-1.895-.841-2.942.001-2.903 2.364-5.266 5.268-5.266 2.903 0 5.265 2.363 5.265 5.266 0 2.904-2.362 5.267-5.265 5.267z"/>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
         </svg>
       </a>
     </div>
@@ -536,8 +544,8 @@
       <!-- WhatsApp Option -->
       <a href="https://wa.me/967782259937" target="_blank" class="dial-item dial-wa" role="menuitem" aria-label="واتساب مباشر">
         <span class="dial-tooltip">محادثة واتساب</span>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.667-.698c.974.53 1.997.817 3.123.818h.005c3.179 0 5.765-2.587 5.766-5.767.001-3.18-2.585-5.766-5.765-5.766zm0 10.42c-.991 0-1.961-.266-2.808-.768l-.201-.119-1.583.415.422-1.543-.131-.208c-.551-.876-.842-1.895-.841-2.942.001-2.903 2.364-5.266 5.268-5.266 2.903 0 5.265 2.363 5.265 5.266 0 2.904-2.362 5.267-5.265 5.267z"/>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
         </svg>
       </a>
 
@@ -552,15 +560,15 @@
       </a>
 
       <!-- Direct Phone Call Option -->
-      <a href="tel:920000000" class="dial-item dial-call" role="menuitem" aria-label="اتصال هاتفي">
-        <span class="dial-tooltip">اتصال مباشر 920000000</span>
+      <a href="tel:+967782259937" class="dial-item dial-call" role="menuitem" aria-label="اتصال هاتفي">
+        <span class="dial-tooltip">اتصال مباشر +967 782 259 937</span>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
         </svg>
       </a>
 
       <!-- Location / Branch Map -->
-      <a href="#contact" class="dial-item dial-map" role="menuitem" aria-label="موقع المركز على الخريطة">
+      <a href="#location" class="dial-item dial-map" role="menuitem" aria-label="موقع المركز على الخريطة">
         <span class="dial-tooltip">موقع المركز والورشة</span>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
@@ -576,7 +584,9 @@
         <strong>مستشارك الفني متصل</strong>
         <span>تواصل معنا لاستشارة وفحص مجاني لسيارتك</span>
       </div>
-      <button class="bubble-close" id="bubble-close" aria-label="إغلاق التنبيه">✕</button>
+      <button class="bubble-close" id="bubble-close" aria-label="إغلاق التنبيه">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
   </div>
 
@@ -586,7 +596,9 @@
   <div class="lightbox-modal" id="gallery-lightbox">
     <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
     <div class="lightbox-dialog">
-      <button class="lightbox-close" id="lightbox-close" aria-label="إغلاق المعاينة">✕</button>
+      <button class="lightbox-close" id="lightbox-close" aria-label="إغلاق المعاينة">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
       <button class="lightbox-arrow lightbox-prev" id="lightbox-prev" aria-label="الصورة السابقة">‹</button>
       <button class="lightbox-arrow lightbox-next" id="lightbox-next" aria-label="الصورة التالية">›</button>
 
@@ -614,7 +626,9 @@
   ══════════════════════════════════ -->
   <div class="modal-overlay" id="reels-modal">
     <div class="modal-card">
-      <button class="modal-close-btn" id="modal-close" aria-label="إغلاق">✕</button>
+      <button class="modal-close-btn" id="modal-close" aria-label="إغلاق">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
       <div class="modal-video-wrap">
         <div class="video-loader" id="video-loader">
           <div class="video-spinner"></div>

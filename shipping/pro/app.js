@@ -1,5 +1,5 @@
 /* =========================================================
-   app.js — جسر العالم للشحن الدولي (الفئة الفاخرة Pro)
+   app.js — جسر العالم للشحن الدولي والتخليص الجمركي
    Interactive 4-Step Waybill Tracker + CBM & Mode Comparator
    ========================================================= */
 'use strict';
@@ -564,7 +564,7 @@ document.addEventListener('DOMContentLoaded', () => {
     syncCalculatorToQuote(true);
   });
 
-  // Quote Form -> WhatsApp 967782259937 tagged "الفئة الفاخرة Pro"
+  // Quote Form -> WhatsApp 967782259937
   document.getElementById('pro-quote-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
     const origin = document.getElementById('q-origin')?.value || '';
@@ -579,7 +579,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const waNumber = typeof SHIP_CONFIG !== 'undefined' ? SHIP_CONFIG.whatsappNumber : '967782259937';
 
     const message = [
-      `*طلب تسعيرة شحنة — ${companyName} (الفئة الفاخرة Pro)*`,
+      `*طلب تسعيرة شحنة — ${companyName}*`,
       `المصدر: ${origin}`,
       `الوجهة النهائية: ${dest}`,
       `وسيلة الشحن: ${mode}`,
@@ -595,7 +595,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const fb = document.getElementById('pro-quote-feedback');
     if (fb) {
       fb.hidden = false;
-      fb.textContent = `تم تجهيز طلب التسعيرة (${mode}) وفتح محادثة واتساب ${waNumber} بتصنيف الفئة الفاخرة Pro.`;
+      fb.textContent = `تم تجهيز طلب التسعيرة (${mode}) وفتح محادثة واتساب ${waNumber}.`;
     }
   });
 });

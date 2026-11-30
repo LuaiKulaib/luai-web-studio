@@ -10,8 +10,7 @@ let orderMode = 'table';
 const cart = {}; // { itemId: qty }
 
 const SVG = {
-  plus:  `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
-  trash: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`,
+  plus: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
 };
 
 function formatPrice(item) {
@@ -255,10 +254,14 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('table-num')?.addEventListener('change', e => {
-    const pill = document.getElementById('hero-table-pill');
-    if (pill) {
-      pill.lastChild.textContent = ` طاولة رقم #${e.target.value} · جاهز للطلب`;
+    const label = document.getElementById('hero-table-label');
+    if (label) {
+      label.textContent = `طاولة رقم #${e.target.value} · جاهز للطلب`;
     }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeAllSheets();
   });
 
   document.getElementById('btn-send-wa')?.addEventListener('click', sendWhatsAppOrder);

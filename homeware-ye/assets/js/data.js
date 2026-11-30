@@ -148,13 +148,13 @@ const YE_DATA = {
     },
     {
       id: 'ye-11',
-      category: 'electric',
-      categoryName: 'الكهربائيات المنزلية',
+      category: 'hospitality',
+      categoryName: 'الترامس والشاي والضيافة',
       title: 'زمزميات ومطارات حفظ حرارة وبرودة (ستانلس دبل)',
       origin: 'عزل حراري حتى 12-24 ساعة',
       unitMode: 'بالدرزن',
       packing: 'الدرزن 12 حبة بألوان مختلفة (أسود، فضي، أبيض)',
-      img: 'assets/images/cat-appliances.jpg',
+      img: 'assets/images/cat-hospitality-tea.jpg',
       tag: 'شبابي ومدرسي',
       desc: 'عليها سحب مستمر من الموظفين والطلاب والرحلات، هامش بيعها ممتاز في كل المناطق.'
     },

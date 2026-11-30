@@ -45,7 +45,7 @@ function buildBlueprintSVG(unit) {
   `).join('');
 
   return `
-    <svg class="blueprint-svg" viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="المخطط الهندسي للوحدة">
+    <svg class="blueprint-svg" viewBox="0 0 300 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="المخطط الهندسي للوحدة">
       <rect x="4" y="4" width="292" height="242" rx="8" fill="#EEF2F7" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="4 3"/>
       ${rooms}
     </svg>

@@ -1,5 +1,5 @@
 /* ============================================================
-   معرض الصقر للأدوات المنزلية — Pro Tier ($120)
+   معرض الصقر للأدوات المنزلية — حي شعوب، صنعاء
    Interactive 3-Currency Catalog (USD / SAR / YER),
    Dozen/Carton Quote Drawer & Governorate Daily Freight Dispatch
    ============================================================ */
@@ -330,7 +330,7 @@
       const qty = qEntry ? qEntry.qty : 0;
       const unitPriceUsd = getUnitPriceUsd(p, activeUnit);
       const unitText = getUnitLabel(p, activeUnit);
-      const waDirect = `السلام عليكم، أستفسر من الفئة الفاخرة Pro عن توفر وسعر الصنف:\n${p.sku} — ${p.title}\nالوحدة: ${getUnitShort(activeUnit)} (${unitText})`;
+      const waDirect = `السلام عليكم، أستفسر من معرض الصقر (حي شعوب) عن توفر وسعر الصنف:\n${p.sku} — ${p.title}\nالوحدة: ${getUnitShort(activeUnit)} (${unitText})`;
 
       return `
         <article class="product-card" data-product-id="${p.id}">
@@ -431,7 +431,7 @@
         <ul class="setup-points">
           ${plan.points.map((pt) => `<li>${checkSvg}<span>${pt}</span></li>`).join('')}
         </ul>
-        <a href="https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(plan.waText + ' (الفئة الفاخرة Pro)')}" target="_blank" rel="noopener" class="btn ${plan.featured ? 'btn-primary' : 'btn-indigo'} btn-full">
+        <a href="https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(plan.waText)}" target="_blank" rel="noopener" class="btn ${plan.featured ? 'btn-primary' : 'btn-indigo'} btn-full">
           <span>طلب استشارة وتجهيز الكشف عبر واتساب</span>
         </a>
       </article>
@@ -601,7 +601,7 @@
 
     const msg =
       `السلام عليكم ورحمة الله،\n` +
-      `طلب تسعيرة وتجهيز جملة — الفئة الفاخرة Pro\n` +
+      `طلب تسعيرة وتجهيز جملة — معرض الصقر (حي شعوب)\n` +
       `معرض الصقر للأدوات المنزلية (حي شعوب، صنعاء)\n` +
       `----------------------------------------\n` +
       `الجهة الطالبة: ${merchant}\n` +

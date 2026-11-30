@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>الريان للصرافة والتحويلات — الفئة الفاخرة Pro | محطة الصرافة والحوالات الذكية</title>
-  <meta name="description" content="الريان للصرافة والتحويلات المالية — الفئة الفاخرة Pro: محوّل عملات ثنائي الاتجاه، حاسبة رسوم وممرات الحوالات الدولية، تتبع الحوالات التفاعلي بأربع مراحل، واستكشاف الفروع وتثبيت سعر الصرف الفوري.">
+  <title>الريان للصرافة والتحويلات المالية | محطة الصرافة والحوالات الذكية</title>
+  <meta name="description" content="الريان للصرافة والتحويلات المالية: محوّل عملات ثنائي الاتجاه لثماني عملات ومنطقتي صنعاء وعدن، حاسبة رسوم وممرات الحوالات الخليجية والدولية، تتبع الحوالات التفاعلي بأربع مراحل، واستكشاف الفروع وقسيمة تثبيت سعر الصرف الفوري.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -17,19 +17,21 @@
     <div class="container utility-inner">
       <div class="utility-status">
         <span class="status-pulse" aria-hidden="true"></span>
-        <span>نشرة الخزينة الفورية</span>
-        <div class="ticker-pills num-font" id="pro-ticker-pills" aria-live="polite"></div>
+        <span id="tr-ticker-zone-label">نشرة الخزينة — صنعاء (القديمة)</span>
+        <div class="ticker-pills num-font" id="tr-ticker-pills" aria-live="polite"></div>
       </div>
       <div class="utility-meta">
-        <span>حوالات فورية · صرف عملات · خدمة التجار</span>
+        <span>صنعاء (القديمة) · عدن (الجديدة)</span>
         <span class="sep" aria-hidden="true">|</span>
         <a href="https://wa.me/967782259937" target="_blank" rel="noopener" class="num-font">واتساب الخزينة: 967782259937</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <a href="tel:+967782259937" class="num-font">0782259937</a>
       </div>
     </div>
   </div>
 
   <!-- Sticky FinTech Terminal Header -->
-  <header class="pro-header" id="site-header">
+  <header class="tr-header" id="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand-lockup" aria-label="الريان للصرافة والتحويلات">
         <span class="brand-emblem">
@@ -42,14 +44,14 @@
         </span>
         <span class="brand-copy">
           <strong>الريان للصرافة والتحويلات</strong>
-          <small dir="ltr">FINTECH TREASURY TERMINAL PRO</small>
+          <small dir="ltr">TREASURY &amp; REMITTANCE TERMINAL</small>
         </span>
       </a>
 
-      <nav class="pro-nav" aria-label="التنقل الرئيسي">
+      <nav class="tr-nav" aria-label="التنقل الرئيسي">
         <a href="#converter">محوّل العملات</a>
         <a href="#rates">نشرة الصرف</a>
-        <a href="#corridors">حاسبة الحوالات</a>
+        <a href="#corridors">ممرات الحوالات</a>
         <a href="#tracker">تتبع الحوالة</a>
         <a href="#branches">الفروع</a>
         <a href="#rate-lock">تثبيت السعر</a>
@@ -58,7 +60,7 @@
       <div class="header-actions">
         <a href="#corridors" class="btn-outline-navy-sm">حاسبة الممرات</a>
         <a href="#rate-lock" class="btn-gold-sm">قسيمة تثبيت السعر</a>
-        <button type="button" class="menu-toggle" id="pro-menu-btn" aria-label="فتح القائمة" aria-expanded="false">
+        <button type="button" class="menu-toggle" id="tr-menu-btn" aria-label="فتح القائمة" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"/>
             <line x1="3" y1="12" x2="21" y2="12"/>
@@ -68,10 +70,10 @@
       </div>
     </div>
 
-    <div class="mobile-drawer" id="pro-mobile-drawer" hidden>
+    <div class="mobile-drawer" id="tr-mobile-drawer" hidden>
       <a href="#converter">محوّل العملات الثنائي</a>
       <a href="#rates">نشرة أسعار الصرف الحية</a>
-      <a href="#corridors">حاسبة الحوالات العابرة للحدود</a>
+      <a href="#corridors">حاسبة الحوالات الخليجية والدولية</a>
       <a href="#tracker">تتبع الحوالة (4 مراحل)</a>
       <a href="#branches">مستكشف شبكة الفروع</a>
       <a href="#rate-lock">إصدار قسيمة تثبيت السعر</a>
@@ -85,12 +87,12 @@
         <div class="hero-copy">
           <div class="eyebrow-pill">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>الفئة الفاخرة Pro · منصة الصرافة والحوالات المعتمدة</span>
+            <span>منصة الريان للصرافة والحوالات المعتمدة</span>
           </div>
 
           <h1>دقة مصرفية في تسعير الصرف وسرعة فورية في <em>توصيل الحوالات</em></h1>
           <p class="hero-lead">
-            محطة متكاملة للأفراد والتجار تتيح لك تحويل العملات في الاتجاهين (<span class="num-font">SAR / USD / AED / EUR</span> مقابل <span class="num-font">YER</span>)، وحساب صافي الحوالة الدولية عبر ممرات الخليج وأوروبا، وتتبع الحوالة لحظياً حتى الاستلام من الفروع.
+            محطة متكاملة للأفراد والتجار تتيح تحويل <span class="num-font">8</span> عملات رئيسية في الاتجاهين (<span class="num-font">USD / SAR / AED / QAR / KWD / OMR / EUR / GBP</span>) مع توضيح أسعار <strong>صنعاء (النقدية القديمة)</strong> و<strong>عدن (النقدية الجديدة)</strong>، وحساب صافي الحوالات الخليجية والدولية لحظياً.
           </p>
 
           <div class="hero-cta-row">
@@ -107,19 +109,19 @@
           </div>
 
           <div class="hero-media-card">
-            <img src="../assets/images/transfer.jpg" alt="خدمات الصرافة والحوالات المالية السريعة في الريان" loading="eager">
+            <img src="../assets/images/branch-counter.jpg" alt="صالة استقبال العملاء وشبابيك الصرافة في الريان للصرافة والتحويلات" loading="eager">
             <div class="media-overlay-metrics">
               <div class="metric-chip">
-                <strong class="num-font">4</strong>
-                <span>عملات رئيسية مسعّرة</span>
+                <strong class="num-font">8</strong>
+                <span>عملات دولية وخليجية</span>
               </div>
               <div class="metric-chip">
-                <strong class="num-font">3</strong>
-                <span>فروع رئيسية للصرف</span>
+                <strong class="num-font">6</strong>
+                <span>مدن وفروع استلام</span>
               </div>
               <div class="metric-chip">
-                <strong class="num-font">4 STEPS</strong>
-                <span>تتبع لحظي للحوالات</span>
+                <strong class="num-font">2 ZONES</strong>
+                <span>صنعاء (قديم) · عدن (جديد)</span>
               </div>
             </div>
           </div>
@@ -132,14 +134,26 @@
               <span class="panel-kicker num-font">LIVE TWO-WAY FX CONVERTER</span>
               <h2>محوّل العملات ثنائي الاتجاه</h2>
             </div>
-            <button type="button" class="swap-dir-btn" id="pro-swap-dir" aria-label="عكس اتجاه التحويل">
+            <button type="button" class="swap-dir-btn" id="tr-swap-dir" aria-label="عكس اتجاه التحويل">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="17 1 21 5 17 9"/>
                 <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
                 <polyline points="7 23 3 19 7 15"/>
                 <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
               </svg>
-              <span id="pro-dir-label">أجنبي إلى يمني</span>
+              <span id="tr-dir-label">أجنبي إلى يمني</span>
+            </button>
+          </div>
+
+          <!-- Currency Zone Switch (Sana'a vs Aden) -->
+          <div class="zone-switch" role="group" aria-label="اختيار المنطقة النقدية">
+            <button type="button" class="zone-pill active" data-zone="sanaa" aria-pressed="true">
+              <strong>صنعاء</strong>
+              <small>النقدية القديمة</small>
+            </button>
+            <button type="button" class="zone-pill" data-zone="aden" aria-pressed="false">
+              <strong>عدن</strong>
+              <small>النقدية الجديدة</small>
             </button>
           </div>
 
@@ -156,39 +170,39 @@
           </div>
 
           <!-- Currency Quick Pills -->
-          <div class="curr-pills" id="pro-curr-pills" role="group" aria-label="اختيار العملة السريع"></div>
+          <div class="curr-pills" id="tr-curr-pills" role="group" aria-label="اختيار العملة السريع"></div>
 
           <div class="conv-fields">
             <div class="field-box">
               <div class="field-top">
-                <label for="pro-conv-amount" id="pro-amount-label">المبلغ بالعملة الأجنبية</label>
-                <span class="unit-tag num-font" id="pro-input-unit">SAR</span>
+                <label for="tr-conv-amount" id="tr-amount-label">المبلغ بالعملة الأجنبية</label>
+                <span class="unit-tag num-font" id="tr-input-unit">SAR</span>
               </div>
-              <input type="number" id="pro-conv-amount" class="num-font" value="1000" min="1" step="any">
+              <input type="number" id="tr-conv-amount" class="num-font" value="1000" min="1" step="any" placeholder="أدخل المبلغ">
             </div>
 
             <div class="field-box">
-              <label for="pro-conv-curr">العملة الأجنبية المقابلة</label>
-              <select id="pro-conv-curr"></select>
+              <label for="tr-conv-curr">العملة الأجنبية المقابلة</label>
+              <select id="tr-conv-curr"></select>
             </div>
           </div>
 
-          <div class="preset-row" id="pro-amount-presets" role="group" aria-label="مبالغ سريعة"></div>
+          <div class="preset-row" id="tr-amount-presets" role="group" aria-label="مبالغ سريعة"></div>
 
           <div class="conv-output-card">
             <div class="output-row">
-              <span id="pro-output-caption">المبلغ المقابل بالريال اليمني</span>
-              <span class="rate-badge num-font" id="pro-conv-rate-used">1 SAR = 141.5 ر.ي</span>
+              <span id="tr-output-caption">المبلغ المقابل بالريال اليمني</span>
+              <span class="rate-badge num-font" id="tr-conv-rate-used">1 SAR = 141.5 ر.ي</span>
             </div>
-            <div class="output-main num-font" id="pro-conv-result">141,500 ر.ي</div>
+            <div class="output-main num-font" id="tr-conv-result">141,500 ر.ي</div>
             <div class="output-sub">
-              <span id="pro-conv-mode-note">سعر الشراء المعتمد في شباك الفروع</span>
-              <span class="spread-pill num-font" id="pro-conv-spread-note">الفارق: 0.7 ر.ي</span>
+              <span id="tr-conv-mode-note">سعر الشراء المعتمد في شباك الفروع</span>
+              <span class="spread-pill num-font" id="tr-conv-spread-note">الفارق: 0.7 ر.ي</span>
             </div>
           </div>
 
           <div class="conv-actions">
-            <button type="button" class="btn-navy-full" id="pro-sync-slip-btn">
+            <button type="button" class="btn-navy-full" id="tr-sync-slip-btn">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
@@ -205,12 +219,20 @@
       <div class="container">
         <div class="sec-head">
           <span class="sec-kicker num-font">LIVE TREASURY BUY / SELL BOARD</span>
-          <h2>نشرة أسعار الصرف الحية والسبريد التنافسي</h2>
-          <p>أسعار صرف واضحة بدون عمولات مخفية — اضغط على أي عملة لتطبيقها فوراً في المحوّل أو تثبيت السعر.</p>
+          <h2>نشرة أسعار الصرف الحية لـ 8 عملات رئيسية</h2>
+          <p id="tr-rates-zone-desc">أسعار واضحة لمنطقتي صنعاء (النقدية القديمة) وعدن (النقدية الجديدة) — اضغط على أي عملة لتطبيقها فوراً في المحوّل.</p>
+          <div class="zone-switch zone-switch-inline" role="group" aria-label="تبديل نشرة الصرف بين صنعاء وعدن">
+            <button type="button" class="zone-pill active" data-zone="sanaa" aria-pressed="true">
+              <strong>صنعاء (النقدية القديمة)</strong>
+            </button>
+            <button type="button" class="zone-pill" data-zone="aden" aria-pressed="false">
+              <strong>عدن (النقدية الجديدة)</strong>
+            </button>
+          </div>
         </div>
 
         <div class="board-shell">
-          <table class="treasury-table">
+          <table class="treasury-table sheet-table">
             <thead>
               <tr>
                 <th>العملة الأجنبية</th>
@@ -221,7 +243,7 @@
                 <th>إجراء سريع</th>
               </tr>
             </thead>
-            <tbody id="pro-rates-body"></tbody>
+            <tbody id="tr-rates-body"></tbody>
           </table>
         </div>
 
@@ -241,13 +263,13 @@
       <div class="container">
         <div class="sec-head">
           <span class="sec-kicker num-font">CROSS-BORDER REMITTANCE CORRIDORS</span>
-          <h2>حاسبة رسوم وممرات الحوالات الدولية</h2>
-          <p>اختر ممر الإرسال من الخليج أو أوروبا وحدد فرع الاستلام في اليمن لحساب الرسوم الصريحة وصافي المبلغ المستلم فوراً.</p>
+          <h2>حاسبة رسوم وممرات الحوالات الخليجية والدولية</h2>
+          <p>اختر ممر الإرسال من الرياض أو دبي أو الدوحة أو الكويت أو مسقط أو أوروبا ولندن، وحدد فرع الاستلام في اليمن لحساب الرسوم وصافي المبلغ فوراً.</p>
         </div>
 
         <div class="corridor-shell">
           <div class="corridor-controls">
-            <div class="corridor-tabs" id="pro-corridor-tabs" role="tablist" aria-label="ممرات الإرسال الدولية"></div>
+            <div class="corridor-tabs" id="tr-corridor-tabs" role="tablist" aria-label="ممرات الإرسال الدولية"></div>
 
             <div class="corr-form-grid">
               <div class="form-field">
@@ -255,7 +277,7 @@
                   <label for="corr-amount">مبلغ الحوالة المرسل</label>
                   <span class="unit-tag num-font" id="corr-unit-badge">SAR</span>
                 </div>
-                <input type="number" id="corr-amount" class="num-font" value="2500" min="50" step="any">
+                <input type="number" id="corr-amount" class="num-font" value="2500" min="10" step="any" placeholder="أدخل مبلغ الحوالة">
               </div>
 
               <div class="form-field">
@@ -266,19 +288,31 @@
               <div class="form-field">
                 <label for="corr-payout">عملة وصيغة الاستلام</label>
                 <select id="corr-payout">
-                  <option value="yer">صرف نقدي بالريال اليمني (بسعر الشراء الرسمي)</option>
+                  <option value="yer">صرف نقدي بالريال اليمني (حسب منطقة فرع الاستلام)</option>
                   <option value="same">استلام نقدي بنفس العملة الأجنبية</option>
                 </select>
               </div>
             </div>
 
             <div class="corr-highlights" id="corr-route-meta"></div>
+
+            <div class="corridor-visual-strip">
+              <img src="../assets/images/transfer.jpg" alt="صرف واستلام الحوالات النقدية الفورية عبر شبكة فروع الريان" loading="lazy">
+              <div class="corridor-visual-copy">
+                <span class="num-font">INSTANT CASH PAYOUT</span>
+                <strong>تسليم نقدي مباشر بالعملة الأجنبية أو بالريال اليمني حسب منطقة الاستلام</strong>
+                <p>يُحدد سعر الصرف تلقائياً وفق فئة النقدية في مدينة الاستلام (صنعاء القديمة أو عدن الجديدة) بشفافية تامة.</p>
+              </div>
+            </div>
           </div>
 
           <div class="corridor-summary">
             <div class="summary-top">
-              <span class="summary-badge" id="corr-eta-badge">تسليم فوري خلال 10 – 20 دقيقة</span>
-              <h3 id="corr-title">ممر الرياض ← صنعاء</h3>
+              <div class="summary-badges">
+                <span class="summary-badge" id="corr-eta-badge">تسليم خلال 10 – 20 دقيقة</span>
+                <span class="zone-inline-badge" id="corr-zone-badge">النقدية القديمة (صنعاء)</span>
+              </div>
+              <h3 id="corr-title">الرياض — السعودية إلى صنعاء</h3>
             </div>
 
             <div class="summary-rows">
@@ -330,13 +364,13 @@
               <button type="button" class="demo-chip num-font" data-ref="RY-1154">RY-1154</button>
             </div>
 
-            <form class="track-form" id="pro-track-form">
-              <input type="text" id="pro-track-input" class="num-font" value="RY-4091" placeholder="أدخل الرقم المرجعي (مثال: RY-4091)" aria-label="الرقم المرجعي للحوالة">
-              <button type="submit" id="pro-track-btn" class="btn-navy-sm">تتبّع الآن</button>
+            <form class="track-form" id="tr-track-form">
+              <input type="text" id="tr-track-input" class="num-font" value="RY-4091" placeholder="أدخل الرقم المرجعي (مثال: RY-4091)" aria-label="الرقم المرجعي للحوالة">
+              <button type="submit" id="tr-track-btn" class="btn-navy-sm">تتبّع الآن</button>
             </form>
           </div>
 
-          <div class="tracker-stage-box" id="pro-track-result" aria-live="polite"></div>
+          <div class="tracker-stage-box" id="tr-track-result" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -347,23 +381,26 @@
         <div class="sec-head">
           <span class="sec-kicker num-font">BRANCH NETWORK &amp; FINANCIAL SERVICES</span>
           <h2>مستكشف شبكة الفروع والخدمات المالية</h2>
-          <p>اختر المدينة لاستعراض بيانات الفرع وساعات العمل أو اعتمد الفرع مباشرة كوجهة استلام في قسيمة الحوالة.</p>
+          <p>اختر المدينة لاستعراض بيانات الفرع ومنطقته النقدية وساعات العمل أو اعتمد الفرع مباشرة كوجهة استلام في قسيمة الحوالة.</p>
         </div>
 
-        <div class="branch-filter-bar" id="pro-branch-filters" role="group" aria-label="تصفية الفروع حسب المدينة">
-          <button type="button" class="filter-pill active" data-city="all">جميع الفروع (3)</button>
+        <div class="branch-filter-bar" id="tr-branch-filters" role="group" aria-label="تصفية الفروع حسب المدينة">
+          <button type="button" class="filter-pill active" data-city="all">جميع الفروع (6)</button>
           <button type="button" class="filter-pill" data-city="صنعاء">صنعاء</button>
           <button type="button" class="filter-pill" data-city="عدن">عدن</button>
           <button type="button" class="filter-pill" data-city="تعز">تعز</button>
+          <button type="button" class="filter-pill" data-city="الحديدة">الحديدة</button>
+          <button type="button" class="filter-pill" data-city="المكلا">المكلا</button>
+          <button type="button" class="filter-pill" data-city="مأرب">مأرب</button>
         </div>
 
-        <div class="branches-grid" id="pro-branches-grid"></div>
+        <div class="branches-grid" id="tr-branches-grid"></div>
 
         <div class="services-divider">
           <h3>منظومة الخدمات المصرفية والتجارية</h3>
         </div>
 
-        <div class="services-grid" id="pro-services-grid"></div>
+        <div class="services-grid" id="tr-services-grid"></div>
       </div>
     </section>
 
@@ -372,7 +409,7 @@
       <div class="container">
         <div class="lock-grid">
           <div class="lock-form-card">
-            <span class="sec-kicker gold num-font">INSTANT RATE-LOCK SLIP · PRO</span>
+            <span class="sec-kicker gold num-font">INSTANT RATE-LOCK SLIP</span>
             <h2>قسيمة تثبيت سعر الصرف الفوري</h2>
             <p>أدخل بياناتك لتوليد قسيمة تثبيت مبدئي وإرسالها مباشرة لغرفة عمليات الريان عبر واتساب بأولوية تنفيذ.</p>
 
@@ -380,11 +417,11 @@
               <div class="form-row-2">
                 <div class="form-field">
                   <label for="lock-client-name">اسم العميل أو المؤسسة</label>
-                  <input type="text" id="lock-client-name" placeholder="مثال: شركة النخبة للتجارة / محمد الهمداني" value="مؤسسة الساحل التجارية">
+                  <input type="text" id="lock-client-name" value="" placeholder="مثال: شركة النخبة للتجارة / الاسم الكامل">
                 </div>
                 <div class="form-field">
                   <label for="lock-client-phone">رقم الهاتف للتأكيد</label>
-                  <input type="text" id="lock-client-phone" class="num-font" placeholder="77XXXXXXX" value="771234567">
+                  <input type="tel" id="lock-client-phone" class="num-font" value="" placeholder="مثال: 7XXXXXXXX">
                 </div>
               </div>
 
@@ -404,7 +441,7 @@
 
               <div class="form-field">
                 <label for="lock-notes">ملاحظات إضافية (اختياري)</label>
-                <input type="text" id="lock-notes" placeholder="مثال: استلام نقدي فور وصول المندوب / حوالة عائلية مستعجلة">
+                <input type="text" id="lock-notes" value="" placeholder="مثال: استلام نقدي فور وصول المندوب / حوالة عائلية مستعجلة">
               </div>
             </div>
           </div>
@@ -415,35 +452,35 @@
                 <small class="num-font">OFFICIAL RATE-LOCK SLIP</small>
                 <h3>معاينة قسيمة التثبيت</h3>
               </div>
-              <span class="slip-tier-badge">الفئة الفاخرة Pro</span>
+              <span class="slip-tier-badge">تثبيت فوري</span>
             </div>
 
-            <div class="slip-body" id="pro-slip-preview"></div>
+            <div class="slip-body" id="tr-slip-preview"></div>
 
             <div class="slip-actions">
-              <button type="button" class="btn-slip-copy" id="pro-copy-slip-btn">
+              <button type="button" class="btn-slip-copy" id="tr-copy-slip-btn">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                 </svg>
                 <span>نسخ نص القسيمة</span>
               </button>
-              <button type="button" class="btn-wa-pro" id="pro-send-wa-btn">
+              <button type="button" class="btn-wa-tr" id="tr-send-wa-btn">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
                 </svg>
-                <span>تثبيت وإرسال عبر واتساب (الفئة الفاخرة Pro)</span>
+                <span>تثبيت وإرسال عبر واتساب</span>
               </button>
             </div>
 
-            <div class="slip-status" id="pro-slip-status" role="status" aria-live="polite" hidden></div>
+            <div class="slip-status" id="tr-slip-status" role="status" aria-live="polite" hidden></div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="pro-footer">
+  <footer class="tr-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -455,11 +492,11 @@
             </svg>
             <div>
               <strong>الريان للصرافة والتحويلات المالية</strong>
-              <small dir="ltr">FINTECH TREASURY TERMINAL · PRO</small>
+              <small dir="ltr">TREASURY &amp; REMITTANCE TERMINAL</small>
             </div>
           </div>
           <p class="footer-desc">
-            حوالات فورية لجميع المحافظات، استلام الحوالات الدولية من الخليج وأوروبا، وخدمات صرف العملات وحوالات التجار بأعلى معايير الدقة والأمان.
+            حوالات فورية لجميع المحافظات، استلام الحوالات الدولية من الخليج وأوروبا وبريطانيا، وخدمات صرف العملات وحوالات التجار بأعلى معايير الدقة والأمان.
           </p>
         </div>
 
@@ -477,18 +514,15 @@
           <h4>التواصل والفروع</h4>
           <ul>
             <li><a href="https://wa.me/967782259937" target="_blank" rel="noopener" class="num-font">واتساب الخزينة: 967782259937</a></li>
-            <li><a href="#branches">صنعاء · عدن · تعز</a></li>
-            <li><a href="#rate-lock">إصدار قسيمة تثبيت السعر</a></li>
+            <li><a href="tel:+967782259937" class="num-font">الهاتف الموحّد: 0782259937</a></li>
+            <li><a href="#branches">صنعاء · عدن · تعز · الحديدة · المكلا · مأرب</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>جميع الحقوق محفوظة &copy; 2026 الريان للصرافة والتحويلات المالية · الفئة الفاخرة Pro</span>
-        <span>
-          صُمّم بواسطة
-          <a href="https://luaikulaib.github.io/luai-web-studio/" target="_blank" rel="noopener">لؤي ويب ستوديو</a>
-        </span>
+        <span>جميع الحقوق محفوظة &copy; 2026 الريان للصرافة والتحويلات المالية</span>
+        <span class="num-font">خدمة العملاء: 0782259937</span>
       </div>
     </div>
   </footer>

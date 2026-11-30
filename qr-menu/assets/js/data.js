@@ -75,7 +75,7 @@ const MENU_DATA = {
       priceYer: 1800,
       priceSar: 15,
       calories: '280 سعرة',
-      image: 'assets/images/hero.jpg',
+      image: 'assets/images/salad.jpg',
     },
     {
       id: 'fresh-orange',

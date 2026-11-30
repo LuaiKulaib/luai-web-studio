@@ -1,12 +1,11 @@
 /* =========================================================
-   app.js — دار السدر (الفئة الفاخرة Pro)
+   app.js — دار السدر | متجر العسل اليمني والبن الحضرمي
    ========================================================= */
 'use strict';
 
 const PRO_CONFIG = {
   whatsappNumber: '967782259937',
   storeName: 'دار السدر',
-  tierLabel: 'الفئة الفاخرة Pro',
   giftWrapFeeSAR: 35,
 };
 
@@ -29,7 +28,7 @@ const GULF_SHIPPING = {
 const PRO_DATA = {
   stats: [
     { value: '+5,000', label: 'طلب موصّل لدول الخليج' },
-    { value: '12', label: 'نوع عسل يمني أصيل' },
+    { value: '6', label: 'منتجات أصلية مختارة' },
     { value: '6', label: 'دول خليجية مشمولة بالشحن' },
     { value: '100%', label: 'طبيعي خالص موثق مخبرياً' },
   ],
@@ -60,7 +59,7 @@ const PRO_DATA = {
       name: 'عسل السدر الحضرمي',
       origin: 'وادي حضرموت — اليمن',
       harvestBadge: 'HARVEST 2026',
-      image: '../assets/images/hero.jpg',
+      image: '../assets/images/sidr-jar.jpg',
       imgPos: 'center center',
       desc: 'عسل سدر بكر من أشجار السدر البرية في وادي حضرموت. طعم كريمي وأرومة لا تُضاهى.',
       variants: [
@@ -76,8 +75,8 @@ const PRO_DATA = {
       name: 'عسل سدر دوعني',
       origin: 'وادي دوعن — حضرموت',
       harvestBadge: 'WADI DOAN',
-      image: '../assets/images/hero.jpg',
-      imgPos: 'center 25%',
+      image: '../assets/images/honeycomb.jpg',
+      imgPos: 'center center',
       desc: 'من أجود أنواع العسل اليمني عالمياً. يُجنى مرة واحدة في السنة من أزهار السدر.',
       variants: [
         { label: '250 جم', priceSAR: 260 },
@@ -93,7 +92,7 @@ const PRO_DATA = {
       origin: 'المرتفعات اليمنية',
       harvestBadge: 'HIGHLAND WILD',
       image: '../assets/images/hero.jpg',
-      imgPos: 'center 75%',
+      imgPos: 'center center',
       desc: 'عسل بري من أزهار الغاب والسمرة الجبلية. داكن اللون، قوي الطعم، غني بالمضادات.',
       variants: [
         { label: '250 جم', priceSAR: 145 },
@@ -124,7 +123,7 @@ const PRO_DATA = {
       origin: 'تعز وريمة — اليمن',
       harvestBadge: 'STONE ROASTED',
       image: '../assets/images/coffee.jpg',
-      imgPos: 'center 25%',
+      imgPos: 'center 80%',
       desc: 'محمّص على الحجر التقليدي بنكهة موكا يمنية أصيلة. مطحون حسب الطلب.',
       variants: [
         { label: '250 جم', priceSAR: 80 },
@@ -137,9 +136,9 @@ const PRO_DATA = {
       tag: 'هدية مميزة',
       name: 'صندوق الهدية الملكية',
       origin: 'تشكيلة مختارة',
-      harvestBadge: 'ROYAL BOX',
-      image: '../assets/images/hero.jpg',
-      imgPos: 'left center',
+      harvestBadge: 'GIFT EDITION',
+      image: '../assets/images/gift-hamper.jpg',
+      imgPos: 'center center',
       desc: 'صندوق فاخر يتضمن عسل سدر + بن يمني + قهوة حضرمية مع تغليف هدية راقٍ.',
       variants: [
         { label: 'صغير', priceSAR: 340 },
@@ -200,7 +199,7 @@ const PRO_DATA = {
     {
       cat: 'shipping',
       q: 'هل تشحنون لجميع دول الخليج؟',
-      a: 'نعم، نشحن إلى السعودية والإمارات والكويت وقطر والبحرين وعُمان والأردن. تكلفة الشحن تُحسب حسب الوزن والوجهة.',
+      a: 'نعم، نشحن إلى جميع دول مجلس التعاون الخليجي الست: السعودية والإمارات والكويت وقطر والبحرين وعُمان. تكلفة الشحن تُحسب حسب الوزن والوجهة.',
     },
     {
       cat: 'shipping',
@@ -501,7 +500,7 @@ function submitWhatsAppOrder() {
   const totalSAR = subtotalSAR + giftFeeSAR + shippingFeeSAR;
 
   const messageParts = [
-    `طلب جديد من ${PRO_CONFIG.storeName} (${PRO_CONFIG.tierLabel})`,
+    `طلب جديد من ${PRO_CONFIG.storeName}`,
     `العملة المختارة: ${state.currency}`,
     `--- تفاصيل المقتنيات ---`,
     ...lines,

@@ -5,12 +5,60 @@
 
 const TRADE_CONFIG = {
   whatsappNumber: '967782259937',
+  email: 'sales@alsaeed-group.ye',
+  agenciesEmail: 'agencies@alsaeed-group.ye',
+  tendersEmail: 'tenders@alsaeed-group.ye',
   companyNameAr: 'السعيد',
   companyFullAr: 'مجموعة السعيد للتجارة والتبريد',
   companyNameEn: 'Al-Saeed',
   companyFullEn: 'Al-Saeed Trade & Cold Chain Corp.',
   foundedYear: '1979',
   phone: '0782259937',
+  headOfficePhone: '01-442810',
+  regionalOffices: [
+    {
+      city: 'صنعاء',
+      title: 'المركز الرئيسي والإدارة العامة',
+      address: 'المنطقة الصناعية — شارع تعز، صنعاء',
+      phone: '01-442810',
+      email: 'sales@alsaeed-group.ye',
+    },
+    {
+      city: 'عدن',
+      title: 'بوابة الاستيراد الجنوبية',
+      address: 'المنطقة الحرة — المنصورة، عدن',
+      phone: '02-345920',
+      email: 'aden@alsaeed-group.ye',
+    },
+    {
+      city: 'الحديدة',
+      title: 'محطة الميناء الغربي والتبريد',
+      address: 'طريق الميناء التجاري، الحديدة',
+      phone: '03-218740',
+      email: 'hodeidah@alsaeed-group.ye',
+    },
+    {
+      city: 'تعز',
+      title: 'مركز التوزيع للقطاع الأوسط',
+      address: 'الحوبان — الطريق التجاري، تعز',
+      phone: '04-261530',
+      email: 'taiz@alsaeed-group.ye',
+    },
+    {
+      city: 'المكلا',
+      title: 'الفرع الشرقي — حضرموت',
+      address: 'منطقة خلف التجارية، المكلا',
+      phone: '05-308410',
+      email: 'mukalla@alsaeed-group.ye',
+    },
+    {
+      city: 'إب',
+      title: 'مركز المنطقة الوسطى',
+      address: 'الدائري الغربي — المنطقة التجارية، إب',
+      phone: '04-409280',
+      email: 'ibb@alsaeed-group.ye',
+    },
+  ],
 };
 
 const TRADE_DATA = {
@@ -38,7 +86,7 @@ const TRADE_DATA = {
       alt: 'خدمة تجار الجملة والوكلاء في جميع المحافظات',
       badge: 'توزيع مباشر ووكلاء معتمدون',
       title: 'شريكك الموثوق في الجملة والتوريد المؤسسي',
-      desc: 'ندعم أكثر من 430 تاجر جملة و300 وكيل رئيسي وفرعي في صنعاء وعدن وتعز والحديدة والمكلا وإب.',
+      desc: 'ندعم 3,038 منفذاً مباشراً تشمل 26 منفذ فئة (أ)، 230 منفذ فئة (ب)، 432 تاجر جملة، و2,350 تاجر تجزئة، إلى جانب 302 وكيل رئيسي وفرعي في صنعاء وعدن وتعز والحديدة والمكلا وإب.',
       ctaText: 'اطلب وكالة أو توريد',
       ctaHref: '#agency',
     },
@@ -54,6 +102,14 @@ const TRADE_DATA = {
   ],
 
   cities: ['صنعاء', 'عدن', 'تعز', 'الحديدة', 'المكلا', 'إب'],
+
+  networkTotals: {
+    marketCoverage: '70%',
+    directShare: '40%',
+    indirectShare: '30%',
+    directOutletsTotal: '3,038',
+    indirectAgentsTotal: '302',
+  },
 
   directNetwork: [
     { icon: 'supermarket', value: '26', label: 'عدد منافذ الفئة (أ)' },
@@ -76,12 +132,12 @@ const TRADE_DATA = {
     {
       icon: 'cold',
       title: 'وحدات التخزين والتبريد',
-      desc: 'قدرة استيعابية تقدر بـ 20,650 طن متري مع مراقبة حرارية دقيقة على مدار الساعة.',
+      desc: 'قدرة استيعابية تقدر بـ 20,650 طن متري مع مراقبة حرارية دقيقة على مدار الساعة (-18°C / +4°C).',
     },
     {
       icon: 'depot',
       title: 'المخازن المركزية',
-      desc: 'مخازننا تمتد على مساحة 31,000 متر مربع موزعة استراتيجياً على عدة مدن رئيسية.',
+      desc: 'مخازننا تمتد على مساحة 31,000 متر مربع موزعة استراتيجياً على 6 مدن رئيسية.',
     },
   ],
 

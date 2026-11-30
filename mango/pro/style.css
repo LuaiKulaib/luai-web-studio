@@ -1,5 +1,5 @@
 /* =========================================================
-   mango/pro/style.css — Luxury Botanical Editorial ($120 Pro)
+   mango/pro/style.css — Botanical Editorial Export Portal
    Tihama Golden Tropics® — Al-Hudaydah International Export
    ========================================================= */
 :root {
@@ -42,6 +42,7 @@ body {
   background: var(--ivory);
   color: var(--ink);
   line-height: 1.7;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -692,8 +693,23 @@ button, input, select, textarea {
 /* ---- Cultivar Editorial Grid ---- */
 .cultivar-editorial-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.6rem;
+}
+
+.cult-pro-card.is-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+}
+
+.cult-pro-card.is-featured .cult-pro-media {
+  aspect-ratio: auto;
+  min-height: 330px;
+}
+
+.cult-pro-card.is-featured .cult-pro-body {
+  padding: 1.85rem;
 }
 
 .cult-pro-card {
@@ -1443,11 +1459,25 @@ button, input, select, textarea {
   }
 }
 
+@media (max-width: 780px) {
+  .cult-pro-card.is-featured {
+    grid-column: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .cult-pro-card.is-featured .cult-pro-media {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+  .cultivar-editorial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 680px) {
   .kpi-editorial {
     grid-template-columns: repeat(2, 1fr);
   }
-  .cultivar-editorial-grid,
   .form-row-2,
   .form-row-3,
   .qc-grid,
@@ -1456,5 +1486,69 @@ button, input, select, textarea {
   }
   .rfq-card {
     padding: 1.35rem;
+  }
+  .qc-modal {
+    padding: 1.25rem;
+  }
+  .qc-footer-actions {
+    flex-direction: column;
+  }
+  .qc-footer-actions button,
+  .qc-footer-actions a {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-inner {
+    gap: 0.65rem;
+    padding: 0.75rem 0;
+  }
+  .brand-lockup {
+    gap: 0.5rem;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+  .brand-text strong {
+    font-size: 0.92rem;
+  }
+  .brand-text span {
+    font-size: 0.72rem;
+  }
+  .currency-mini {
+    display: none;
+  }
+  .btn-copper {
+    font-size: 0.76rem;
+    padding: 0.5rem 0.85rem;
+    white-space: nowrap;
+  }
+  .hero-ctas a {
+    width: 100%;
+    justify-content: center;
+  }
+  .hero-visual {
+    padding-bottom: 1.4rem;
+  }
+  .hero-frame-inset {
+    width: 46%;
+    left: 0.5rem;
+    border-width: 3px;
+  }
+  .hero-stamp {
+    top: 0.75rem;
+    right: 0.75rem;
+    padding: 0.55rem 0.75rem;
+  }
+  .cult-pro-actions,
+  .rate-strip,
+  .spec-row-mini {
+    grid-template-columns: 1fr;
+  }
+  .kpi-editorial {
+    grid-template-columns: 1fr;
   }
 }

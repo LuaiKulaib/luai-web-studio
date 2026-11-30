@@ -96,8 +96,7 @@ function renderShell() {
             </div>
           </div>
           <div class="footer-bottom">
-            جميع الحقوق محفوظة &copy; 2026 — ${CORP_CONFIG.companyName} | صُمّم بواسطة
-            <a href="https://luaikulaib.github.io/luai-web-studio/" target="_blank" rel="noopener">لؤي ويب ستوديو</a>
+            جميع الحقوق محفوظة &copy; 2026 — ${CORP_CONFIG.companyName} | <span dir="ltr">${CORP_CONFIG.email}</span>
           </div>
         </div>
       </footer>

@@ -178,3 +178,7 @@ button, input, select { font-family: inherit; }
 
 .site-footer { background: var(--indigo); color: rgba(255,255,255,.72); text-align: center; font-size: .82rem; padding: 1.3rem 1rem; }
 .site-footer a { color: #FDE68A; font-weight: 700; }
+
+img {
+  max-width: 100%;
+}

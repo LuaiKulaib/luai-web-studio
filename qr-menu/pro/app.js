@@ -1,5 +1,5 @@
 /* =========================================================
-   app.js — مطعم وكافيه الديوان (الفئة الفاخرة Pro)
+   app.js — مطعم وكافيه الديوان — القائمة التفاعلية
    Reuses MENU_CONFIG & MENU_DATA from ../assets/js/data.js
    ========================================================= */
 (function () {
@@ -187,40 +187,23 @@
 
   const STANDARDS_DATA = [
     {
-      title: 'تخصيص دقيق لكل طبق',
-      desc: 'تحكم كامل بحجم الحصة ودرجة الشواء والصوصات الجانبية قبل وصول التذكرة إلى طاقم المطبخ.',
-      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,
+      title: 'ركن الفحم والشواء الحي',
+      desc: 'لحوم غنم ودجاج طازجة تُتبّل يومياً بالأعشاب والتوابل الشرقية وتُشوى لحظة الطلب على جمر السمر.',
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c.5 4-2 6-2 9a4 4 0 0 0 8 0c0-3-2.5-5-6-9z"/><path d="M6 15a6 6 0 0 0 12 0"/></svg>`,
     },
     {
-      title: 'شفافية السعرات والبدائل',
-      desc: 'يظهر كل طبق مع إجمالي السعرات الحرارية وتحديث حي عند إضافة الإضافات أو تغيير حجم الحصة.',
-      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`,
+      title: 'فرن الحطب والعجينة المخمّرة',
+      desc: 'عجينة بيتزا إيطالية مخمّرة 48 ساعة تُخبز على حرارة الحطب العالية مع موزاريلا طازجة وريحان عضوي.',
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 6.5"/></svg>`,
     },
     {
-      title: 'تقسيم الفاتورة بين الضيوف',
-      desc: 'احسب نصيب كل فرد في الطاولة من 1 إلى 10 ضيوف بعملتك المفضلة وأرفق التقسيم في التذكرة.',
-      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+      title: 'عصائر طازجة وقهوة مختصة',
+      desc: 'حمضيات وفواكه تُعصر لحظة بلحظة بدون سكر مضاف، إلى جانب إسبريسو البن العربي المحمّص طازجاً.',
+      icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>`,
     },
   ];
 
-  const FAQ_DATA = [
-    {
-      q: 'كيف يتم ربط الطلب برقم الطاولة أو الاستلام السفري؟',
-      a: 'اختر وضع الخدمة من أعلى الصفحة ("صالة / طاولة" أو "استلام سفري") ثم حدد رقم الطاولة أو وقت الاستلام؛ يتم تضمين هذه البيانات تلقائياً في رأس التذكرة المرسلة للمطبخ عبر واتساب.',
-    },
-    {
-      q: 'هل يمكنني طلب نفس الطبق بتخصيصين مختلفين لضيفين؟',
-      a: 'نعم بالتأكيد. كل طبق تقوم بتخصيصه يظهر كبند مستقل داخل تذكرة الطلب بمواصفاته الدقيقة (مثل صحن مشاوي سبايسي مقابل صحن بدون بهارات حارة).',
-    },
-    {
-      q: 'كيف يعمل مقسّم الفاتورة في تذكرة Pro؟',
-      a: 'من داخل التذكرة الجانبية اختر عدد الضيوف من 1 إلى 10 أفراد، وسيقوم النظام فوراً بحساب نصيب الفرد الواحد بالعملة المختارة (ر.ي أو ر.س أو USD) مع خيار إرفاقه في رسالة واتساب.',
-    },
-    {
-      q: 'هل الأسعار تشمل التبديل بين الريال اليمني والسعودي والدولار؟',
-      a: 'نعم، جميع الأطباق والإضافات مسعّرة بدقة عبر العملات الثلاث YER و SAR و USD ويمكن التبديل بينها في أي لحظة دون فقدان محتويات التذكرة.',
-    },
-  ];
+  const CHEF_PICK_IDS = ['kebab-charcoal', 'pizza-margherita', 'berry-bowl'];
 
   // Build normalized items from data.js
   const ITEMS = RAW_ITEMS.map(item => {
@@ -337,7 +320,8 @@
 
   function getFulfillmentSummaryText() {
     if (state.mode === 'dinein') {
-      const tableLabel = state.table.startsWith('VIP') ? state.table : `طاولة رقم #${state.table}`;
+      const tableNum = Number(state.table);
+      const tableLabel = tableNum >= 11 ? `جلسة خاصة ${tableNum - 10}` : `طاولة رقم #${state.table}`;
       return `صالة / ${tableLabel} · ${state.branch}`;
     }
     return `استلام سفري · ${state.takeawayBranch} · ${state.takeawayTime}`;
@@ -352,17 +336,18 @@
     const drawerSummary = document.getElementById('drawer-mode-summary');
     const qrTable = document.getElementById('qr-placard-table');
     const qrBranch = document.getElementById('qr-placard-branch');
+    const tableNum = Number(state.table);
 
     if (headerStatus) {
       headerStatus.textContent = state.mode === 'dinein'
-        ? (state.table.startsWith('VIP') ? state.table : `طاولة #${state.table}`)
+        ? (tableNum >= 11 ? `جلسة ${tableNum - 10}` : `طاولة #${state.table}`)
         : 'استلام سفري';
     }
     if (heroBadge) heroBadge.textContent = `${summary} · جاهز لاستقبال الطلب`;
     if (heroBranch) heroBranch.textContent = state.mode === 'dinein' ? state.branch : state.takeawayBranch;
     if (liveSummary) liveSummary.textContent = `التوجيه النشط: ${summary}`;
     if (drawerSummary) drawerSummary.textContent = summary;
-    if (qrTable) qrTable.textContent = state.table.startsWith('VIP') ? `جناح ${state.table}` : `طاولة رقم #${state.table}`;
+    if (qrTable) qrTable.textContent = tableNum >= 11 ? `جلسة خاصة #${tableNum - 10}` : `طاولة رقم #${state.table}`;
     if (qrBranch) qrBranch.textContent = state.branch;
   }
 
@@ -449,7 +434,30 @@
     }).join('');
   }
 
-  function renderStandardsAndFaq() {
+  function renderChefPicks() {
+    const wrap = document.getElementById('pro-chef-picks');
+    if (!wrap) return;
+    const picks = CHEF_PICK_IDS.map(id => getItemById(id)).filter(Boolean);
+    wrap.innerHTML = picks.map(item => `
+      <article class="chef-pick-card">
+        <img src="${item.img}" alt="${item.name}" loading="lazy">
+        <div class="chef-pick-body">
+          <span class="chef-pick-tag">${item.tag || 'اختيار الشيف'}</span>
+          <h3>${item.name}</h3>
+          <p>${item.desc}</p>
+          <div class="chef-pick-foot">
+            <strong>${formatMoney(item.priceYer, item.priceSar, item.priceUsd)}</strong>
+            <div class="dish-card-actions">
+              <button type="button" class="btn-customize" data-open-custom="${item.id}">تخصيص وإضافة</button>
+              <button type="button" class="btn-quick-add" data-quick-add="${item.id}" aria-label="إضافة سريعة للطبق" title="إضافة سريعة">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function renderStandards() {
     const stdGrid = document.getElementById('pro-standards-grid');
     if (stdGrid) {
       stdGrid.innerHTML = STANDARDS_DATA.map(s => `
@@ -458,21 +466,6 @@
           <h3>${s.title}</h3>
           <p>${s.desc}</p>
         </article>
-      `).join('');
-    }
-
-    const faqList = document.getElementById('pro-faq-list');
-    if (faqList) {
-      faqList.innerHTML = FAQ_DATA.map((f, idx) => `
-        <div class="faq-item ${idx === 0 ? 'open' : ''}">
-          <button type="button" class="faq-trigger" aria-expanded="${idx === 0}">
-            <span>${f.q}</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </button>
-          <div class="faq-answer">${f.a}</div>
-        </div>
       `).join('');
     }
   }
@@ -706,7 +699,6 @@
 
     const lines = [
       `*تذكرة طلب — ${CONFIG.restaurantName}*`,
-      `الفئة: الفئة الفاخرة Pro`,
       `الخدمة: ${getFulfillmentSummaryText()}`,
     ];
 
@@ -774,6 +766,28 @@
     document.getElementById('mobile-nav-drawer')?.classList.remove('open');
   }
 
+  function handleDishCardAction(e) {
+    const customBtn = e.target.closest('[data-open-custom]');
+    if (customBtn) {
+      openCustomModal(customBtn.dataset.openCustom);
+      return;
+    }
+    const quickBtn = e.target.closest('[data-quick-add]');
+    if (quickBtn) {
+      const item = getItemById(quickBtn.dataset.quickAdd);
+      if (!item) return;
+      addConfiguredItemToCart({
+        itemId: item.id,
+        portionId: item.portions[0].id,
+        prepId: item.prepOptions[0].id,
+        addonIds: [],
+        qty: 1,
+        note: '',
+      });
+      showToast(`تمت إضافة "${item.name}" إلى التذكرة`);
+    }
+  }
+
   function bindEvents() {
     // Currency switcher
     document.getElementById('currency-switcher')?.addEventListener('click', e => {
@@ -782,6 +796,7 @@
       document.querySelectorAll('.curr-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       state.currency = btn.dataset.curr;
+      renderChefPicks();
       renderMenu();
       renderCustomModalOptions();
       syncTicketUI();
@@ -848,28 +863,9 @@
       renderMenu();
     });
 
-    // Menu grid actions
-    document.getElementById('pro-menu-grid')?.addEventListener('click', e => {
-      const customBtn = e.target.closest('[data-open-custom]');
-      if (customBtn) {
-        openCustomModal(customBtn.dataset.openCustom);
-        return;
-      }
-      const quickBtn = e.target.closest('[data-quick-add]');
-      if (quickBtn) {
-        const item = getItemById(quickBtn.dataset.quickAdd);
-        if (!item) return;
-        addConfiguredItemToCart({
-          itemId: item.id,
-          portionId: item.portions[0].id,
-          prepId: item.prepOptions[0].id,
-          addonIds: [],
-          qty: 1,
-          note: '',
-        });
-        showToast(`تمت إضافة "${item.name}" إلى التذكرة`);
-      }
-    });
+    // Menu grid & Chef Picks actions
+    document.getElementById('pro-menu-grid')?.addEventListener('click', handleDishCardAction);
+    document.getElementById('pro-chef-picks')?.addEventListener('click', handleDishCardAction);
 
     // Customization modal interactions
     document.getElementById('custom-portion-options')?.addEventListener('click', e => {
@@ -1018,19 +1014,12 @@
       link.addEventListener('click', closeMobileNav);
     });
 
-    // FAQ Accordion
-    document.getElementById('pro-faq-list')?.addEventListener('click', e => {
-      const btn = e.target.closest('.faq-trigger');
-      if (!btn) return;
-      const item = btn.closest('.faq-item');
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(el => {
-        el.classList.remove('open');
-        el.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
-      });
-      if (!isOpen) {
-        item.classList.add('open');
-        btn.setAttribute('aria-expanded', 'true');
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeCustomModal();
+        closeQrModal();
+        closeTicketDrawer();
+        closeMobileNav();
       }
     });
   }
@@ -1043,8 +1032,9 @@
     if (brandEl) brandEl.textContent = CONFIG.restaurantName;
 
     renderCategories();
+    renderChefPicks();
     renderMenu();
-    renderStandardsAndFaq();
+    renderStandards();
     syncFulfillmentUI();
     syncTicketUI();
     bindEvents();

@@ -3,448 +3,501 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دار الأواني للتجارة والجملة | مركز القيادة والتوريد المؤسسي — VIP</title>
-  <meta name="description" content="بوابة الموزعين وكبار العملاء لدار الأواني: باقات افتتاح المعارض الجاهزة، بناء حاويات مختلطة مخصصة، وإصدار عروض أسعار تجارية رسمية قابلة للطباعة." />
+  <title>دار الأواني للتجارة والجملة | صالة العرض المعمارية وتنسيق التوريد التجاري</title>
+  <meta name="description" content="صالة العرض التجارية لدار الأواني: تنسيق تشكيلات افتتاح المعارض، اختيار أصناف الجملة بأسعار المصنع، شحن بري وبحري جاف مؤمن بتغليف تصديري مضاد للكسر." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Executive Command Status Bar -->
-  <div class="command-bar no-print">
-    <div class="container command-bar-inner">
-      <div class="command-status">
-        <span class="status-pulse" aria-hidden="true"></span>
-        <span>حالة سلسلة الإمداد: المستودعات المركزية جاهزة للشحن الفوري (24 - 48 ساعة)</span>
-        <span class="cmd-sep" aria-hidden="true"></span>
-        <span class="hide-sm">تغطية 100% ضد الكسر + باركود وفواتير ضريبية</span>
+  <!-- Architectural Utility Strip -->
+  <div class="atelier-ribbon no-print">
+    <div class="container ribbon-inner">
+      <div class="ribbon-notes">
+        <span class="ribbon-badge">تغليف تصديري محكم ضد الكسر</span>
+        <span class="ribbon-sep" aria-hidden="true"></span>
+        <span>طبليات مأمونة وشحن بري/بحري جاف مؤمن</span>
+        <span class="ribbon-sep hide-sm" aria-hidden="true"></span>
+        <span class="hide-sm">ساعات صالة العرض والمستودع: السبت – الخميس، 8:00 صباحاً – 9:00 مساءً</span>
       </div>
-      <div class="command-meta">
-        <span>إدارة كبار العملاء:</span>
+      <div class="ribbon-contact">
+        <span>مبيعات الجملة:</span>
         <a href="tel:+967782259937" dir="ltr">+967 782 259 937</a>
       </div>
     </div>
   </div>
 
-  <!-- Main Header -->
-  <header class="portal-header no-print">
+  <!-- Showroom Header -->
+  <header class="atelier-header no-print" id="atelierHeader">
     <div class="container header-inner">
-      <a href="#hero" class="brand">
-        <span class="brand-crest" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-            <polyline points="2 12 12 17 22 12"/>
-            <polyline points="2 17 12 22 22 17"/>
+      <a href="#hero" class="brand" aria-label="دار الأواني للتجارة والجملة">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10h18l-1.8 9H4.8L3 10z" />
+            <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+            <line x1="9" y1="14" x2="15" y2="14" />
           </svg>
         </span>
         <span class="brand-text">
-          <strong>دار الأواني — بوابة التوريد التنفيذية</strong>
-          <small dir="ltr">GLOBAL SUPPLY COMMAND PORTAL &bull; VIP</small>
+          <strong>دار الأواني للتجارة والجملة</strong>
+          <small dir="ltr">NORDIC TRADE SHOWROOM &bull; EST. WHOLESALE</small>
         </span>
       </a>
 
-      <nav class="portal-nav" aria-label="التنقل التنفيذي">
-        <a href="#presets">باقات افتتاح المعارض</a>
-        <a href="#workspace">بناء الحاوية والمانيفست</a>
-        <a href="#operations">معايير التوريد</a>
-        <a href="#faq">الاعتمادات والأسئلة</a>
+      <nav class="atelier-nav" aria-label="التنقل الرئيسي">
+        <a href="#departments">أقسام العرض</a>
+        <a href="#composer">منسق التشكيلة</a>
+        <a href="#standards">معايير الخامات</a>
+        <a href="#logistics">التغليف والشحن</a>
+        <a href="#faq">الأسئلة الشائعة</a>
       </nav>
 
-      <div class="header-controls">
-        <div class="currency-group" role="group" aria-label="العملة">
+      <div class="header-actions">
+        <div class="currency-group" role="group" aria-label="اختيار العملة">
           <button type="button" class="curr-btn active" data-currency="SAR">SAR</button>
           <button type="button" class="curr-btn" data-currency="AED">AED</button>
           <button type="button" class="curr-btn" data-currency="USD">USD</button>
         </div>
 
-        <button type="button" class="btn-gold-sm" id="headerProformaBtn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-            <line x1="16" y1="13" x2="8" y2="13"/>
-            <line x1="16" y1="17" x2="8" y2="17"/>
+        <button type="button" class="drawer-trigger" id="openDrawerBtn" aria-label="فتح ملخص تسعيرة الجملة">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
           </svg>
-          <span>عرض السعر الرسمي</span>
-          <span class="badge-count" id="headerManifestCount">0</span>
+          <span>ملخص الطلبية</span>
+          <span class="drawer-count" id="headerCartCount">0</span>
         </button>
 
-        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="القائمة" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="فتح القائمة" aria-expanded="false">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
           </svg>
         </button>
       </div>
     </div>
 
-    <div class="mobile-drawer" id="mobileNav" hidden>
-      <a href="#presets">باقات افتتاح المعارض</a>
-      <a href="#workspace">بناء الحاوية والمانيفست</a>
-      <a href="#operations">معايير التوريد</a>
-      <a href="#faq">الاعتمادات والأسئلة</a>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#departments">أقسام العرض</a>
+      <a href="#composer">منسق التشكيلة</a>
+      <a href="#standards">معايير الخامات</a>
+      <a href="#logistics">التغليف والشحن</a>
+      <a href="#faq">الأسئلة الشائعة</a>
     </div>
   </header>
 
-  <main class="no-print">
-    <!-- Command Hero -->
-    <section class="command-hero" id="hero">
-      <div class="container hero-layout">
-        <div class="hero-main">
-          <div class="vip-eyebrow">
-            <span class="vip-chip" dir="ltr">ENTERPRISE VIP PORTAL</span>
-            <span>نظام التوريد المباشر للموزعين وسلاسل المعارض</span>
+  <main>
+    <!-- Architectural Showroom Hero -->
+    <section class="atelier-hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-editorial">
+          <div class="hero-kicker">
+            <span class="kicker-roman" dir="ltr">Architectural Trade Atelier</span>
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>12 خط توريد أساسي + كتالوج موسمي متجدد</span>
           </div>
-          <h1>مركز تحكم المشتريات: أسس معرضك أو ابنِ حاويتك المختلطة بضغطة زر</h1>
-          <p class="hero-desc">
-            بوابة مخصصة للمستثمرين، الهايبرماركت، ومكاتب التوريد. اختر باقة افتتاح جاهزة لتعبئة المانيفست تلقائياً بأكثر الأصناف مبيعاً، عدّل الكراتين بالباركود، واطبع عرض السعر التجاري المبدئي فوراً.
+
+          <h1>تصميم متكامل لتشكيلة معرضك التجاري بأسعار المصنع المباشرة</h1>
+
+          <p class="hero-lead">
+            صالة عرض متخصصة لأصحاب المعارض، محلات الأواني، والهايبرماركت. نسّق ركن العرض أو تشكيلة الافتتاح الكاملة من خطوط الجرانيت الكوري، الضيافة العربية، والبورسلين مع احتساب شرائح الخصم والعملات لحظياً.
           </p>
 
-          <div class="hero-cta-row">
-            <a href="#presets" class="btn btn-champagne">
-              <span>اختيار باقة افتتاح جاهزة</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <div class="hero-ctas">
+            <a href="#composer" class="btn btn-forest">
+              <span>ابدأ تنسيق تشكيلة المعرض</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
             </a>
-            <a href="#workspace" class="btn btn-navy-outline">
-              <span>فتح منشئ الحاوية المختلطة</span>
+            <a href="#departments" class="btn btn-porcelain">
+              <span>استعراض أقسام العرض</span>
             </a>
           </div>
 
           <div class="hero-metrics">
             <div class="metric-card">
-              <strong dir="ltr">18%</strong>
-              <span>أعلى خصم كميات فوري</span>
+              <strong dir="ltr">6% – 18%</strong>
+              <span>خصم شرائح الكميات الفوري</span>
             </div>
             <div class="metric-card">
-              <strong dir="ltr">6</strong>
-              <span>قطاعات منزلية متكاملة</span>
+              <strong dir="ltr">12+</strong>
+              <span>خط توريد أساسي وكتالوج موسمي</span>
             </div>
             <div class="metric-card">
               <strong dir="ltr">100%</strong>
-              <span>ضمان تعويض الكسر الفوري</span>
+              <span>تعويض فوري ضد كسر الشحن</span>
             </div>
             <div class="metric-card">
-              <strong dir="ltr">PDF / WA</strong>
-              <span>إصدار Pro-Forma فوري</span>
+              <strong dir="ltr">24 – 72h</strong>
+              <span>شحن بري وبحري جاف مؤمن</span>
             </div>
           </div>
         </div>
 
-        <div class="hero-command-visual">
-          <div class="visual-card primary">
-            <img src="../assets/images/hero-showroom.jpg" alt="صالة عرض المنتجات الرئيسية لدار الأواني" loading="eager" />
-            <div class="visual-overlay">
-              <span>تشكيلة العرض المعتمدة</span>
-              <strong>جرانيت كوري 10 طبقات + بورسلين + ضيافة</strong>
-            </div>
-          </div>
-          <div class="visual-card secondary">
-            <img src="../assets/images/warehouse-logistics.jpg" alt="مستودعات التجهيز والشحن بالطبليات" loading="eager" />
-            <div class="visual-overlay">
-              <span>التجهيز اللوجستي</span>
-              <strong>شحن بالطبليات والحاويات المبردة والمؤمنة</strong>
-            </div>
-          </div>
+        <div class="hero-gallery">
+          <figure class="gallery-frame main-frame">
+            <img src="../assets/images/hero-showroom.jpg" alt="صالة عرض دار الأواني للأدوات المنزلية وأواني الضيافة" loading="eager" />
+            <figcaption>
+              <span>صالة العرض المركزية</span>
+              <strong>جرانيت كوري، ضيافة عربية، وأطقم سفرة جاهزة للتوريد</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-frame logistics-frame">
+            <img src="../assets/images/warehouse-logistics.jpg" alt="تجهيز الكراتين المقواة والطبليات الجافة في مستودعات دار الأواني" loading="eager" />
+            <figcaption>
+              <span>التعبئة والشحن التصديري</span>
+              <strong>تغليف تصديري محكم ضد الكسر، طبليات مأمونة وشحن بري/بحري جاف مؤمن</strong>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- Turnkey Showroom Opening Presets -->
-    <section class="presets-section" id="presets">
+    <!-- Editorial Trade Department Showcase (All 7 Category Images) -->
+    <section class="departments-section" id="departments">
       <div class="container">
-        <div class="section-header-dark">
+        <div class="section-head">
           <div>
-            <span class="gold-eyebrow">تعبئة تلقائية ذكية للمانيفست</span>
-            <h2>باقات افتتاح المعارض الجاهزة (Turnkey Presets)</h2>
-            <p>اضغط على أي باقة لتعبئة قائمة التوريد (Procurement Manifest) تلقائياً بتشكيلة متوازنة تغطي كافة الأقسام الستة مع احتساب الخصم وعائد التجزئة.</p>
+            <span class="eyebrow">أقسام العرض التجارية</span>
+            <h2>تشكيلة متكاملة تغطي كافة أركان المتجر والمنزل</h2>
+            <p>اضغط على أي قسم للانتقال مباشرة إلى أصنافه وتفاصيل الكرتون وشرائح الأسعار.</p>
           </div>
-          <div class="active-preset-pill" id="activePresetBanner">
-            <span>الوضع الحالي:</span>
-            <strong id="activePresetName">تخصيص يدوي مفتوح</strong>
-          </div>
+          <span class="atelier-note" dir="ltr">6 CORE DEPARTMENTS</span>
         </div>
 
-        <div class="presets-grid" id="presetsGrid"></div>
-      </div>
-    </section>
+        <div class="departments-bento">
+          <article class="dept-card dept-wide" data-dept-cat="cookware">
+            <img src="../assets/images/cat-cookware.jpg" alt="أواني الطهي والجرانيت الكوري" loading="lazy" />
+            <div class="dept-overlay">
+              <span class="dept-tag">أواني الطهي</span>
+              <h3>قدور الجرانيت الكوري 10 طبقات ومقالي الشواء</h3>
+              <p>سماكة 5 ملم خالية من PFOA مع أغطية بيركس ومقابض عازلة للحرارة.</p>
+              <button type="button" class="dept-link-btn" data-jump-cat="cookware">تصفح أصناف الطهي &larr;</button>
+            </div>
+          </article>
 
-    <!-- Custom Mixed Container Builder + Crisp White Trade Manifest Panel -->
-    <section class="workspace-section" id="workspace">
-      <div class="container">
-        <div class="workspace-header">
-          <div>
-            <span class="gold-eyebrow">بناء الشحنة المخصصة</span>
-            <h2>منشئ الحاوية المختلطة وقائمة التوريد (Procurement Manifest)</h2>
-          </div>
+          <article class="dept-card dept-dual" data-dept-cat="hospitality">
+            <div class="dept-dual-photos">
+              <img src="../assets/images/cat-hospitality-arabia.jpg" alt="الضيافة العربية وفناجين القهوة الشرقية" loading="lazy" />
+              <img src="../assets/images/cat-hospitality-tea.jpg" alt="أطقم الضيافة والترامس الحرارية" loading="lazy" />
+            </div>
+            <div class="dept-overlay">
+              <span class="dept-tag">الضيافة العربية</span>
+              <h3>أطقم القهوة الشرقية والترامس الحرارية وصواني التقديم</h3>
+              <p>قلب زجاجي عازل للحرارة حتى 24 ساعة مع لمسات نحاسية وخزفية راقية.</p>
+              <button type="button" class="dept-link-btn" data-jump-cat="hospitality">تصفح أصناف الضيافة &larr;</button>
+            </div>
+          </article>
 
-          <div class="view-mode-switch" role="group" aria-label="طريقة عرض الأصناف">
-            <button type="button" class="view-btn active" data-view="grid">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-              <span>عرض البطاقات</span>
-            </button>
-            <button type="button" class="view-btn" data-view="table">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-              <span>جدول التوريد السريع</span>
-            </button>
-          </div>
-        </div>
+          <article class="dept-card" data-dept-cat="tableware">
+            <img src="../assets/images/cat-tableware.jpg" alt="أطقم السفرة والبورسلين" loading="lazy" />
+            <div class="dept-overlay">
+              <span class="dept-tag">السفرة والبورسلين</span>
+              <h3>أطقم السفرة العاجية وصحون التقديم الفندقية</h3>
+              <p>بورسلين مزدوج الحرق بتغليف فوم خماسي يحمي القطع أثناء الشحن.</p>
+              <button type="button" class="dept-link-btn" data-jump-cat="tableware">تصفح السفرة &larr;</button>
+            </div>
+          </article>
 
-        <div class="workspace-split">
-          <!-- Catalog Builder Side -->
-          <div class="builder-pane">
-            <div class="builder-toolbar">
-              <div class="search-field">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input type="search" id="vipSearchInput" placeholder="بحث سريع برمز SKU (مثل DA-GR-101) أو اسم الصنف..." autocomplete="off" />
+          <article class="dept-card" data-dept-cat="appliances">
+            <img src="../assets/images/cat-appliances.jpg" alt="الأجهزة الكهربائية الصغيرة والحافظات الحرارية" loading="lazy" />
+            <div class="dept-overlay">
+              <span class="dept-tag">الأجهزة الصغيرة</span>
+              <h3>ماكينات القهوة الستانلس والحافظات المزدوجة</h3>
+              <p>هيكل ستانلس ستيل 304 بضمان استبدال فوري للتاجر لمدة سنتين.</p>
+              <button type="button" class="dept-link-btn" data-jump-cat="appliances">تصفح الأجهزة &larr;</button>
+            </div>
+          </article>
+
+          <article class="dept-card dept-dual" data-dept-cat="storage">
+            <div class="dept-dual-photos">
+              <img src="../assets/images/cat-storage.jpg" alt="حافظات الطعام والمرطبانات الزجاجية" loading="lazy" />
+              <img src="../assets/images/cat-cleaning.jpg" alt="أدوات التنظيم والنظافة المنزلية" loading="lazy" />
+            </div>
+            <div class="dept-overlay">
+              <span class="dept-tag">التخزين والتنظيم</span>
+              <h3>مرطبانات الزجاج الحراري ومنظمات PP5 الصحية</h3>
+              <p>بلاستيك BPA Free وزجاج بوروسيليكات بأقفال محكمة سريعة الدوران.</p>
+              <div class="dept-dual-actions">
+                <button type="button" class="dept-link-btn" data-jump-cat="storage">قسم التخزين &larr;</button>
+                <button type="button" class="dept-link-btn" data-jump-cat="cleaning">التنظيم والنظافة &larr;</button>
               </div>
-              <div class="category-pills" id="vipCategoryTabs"></div>
             </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-            <!-- Grid or Table View rendered here -->
-            <div id="vipCatalogContainer"></div>
+    <!-- Interactive B2B Showroom Assortment Composer -->
+    <section class="composer-section" id="composer">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">منسق تشكيلة العرض التجاري</span>
+            <h2>اختر باقة عرض جاهزة أو نسّق كراتين كل صنف بحرية</h2>
+            <p>تتحدث شرائح الخصم (6% / 12% / 18%) وأسعار الكراتين والعملة فوراً مع كل تعديل.</p>
           </div>
+          <div class="composer-status-pill">
+            <span>التنسيق النشط:</span>
+            <strong id="activeAssortmentLabel">تخصيص حر للأصناف</strong>
+          </div>
+        </div>
 
-          <!-- Crisp White Trade Manifest Panel -->
-          <aside class="manifest-panel" id="manifestPanel" aria-label="قائمة التوريد وعرض السعر">
-            <div class="manifest-head">
+        <!-- Turnkey Opening Assortments -->
+        <div class="assortments-grid" id="assortmentsGrid"></div>
+
+        <!-- Live Wholesale Tier Breakdown Strip -->
+        <div class="tier-strip" id="tierStrip">
+          <div class="tier-strip-top">
+            <div class="tier-strip-info">
+              <span class="tier-pill" id="tierActiveBadge">الطلب التجاري الأساسي</span>
+              <p id="tierProgressHint">أضف أصنافاً بقيمة 5,000 ر.س لفتح خصم 6% + شحن مجاني</p>
+            </div>
+            <div class="tier-strip-numbers">
               <div>
-                <span class="manifest-tag" dir="ltr">PROCUREMENT MANIFEST</span>
-                <h3>ملخص الشحنة وعرض السعر</h3>
+                <span>الكراتين المختارة</span>
+                <strong id="stripCartonsCount">0 كرتون</strong>
               </div>
-              <button type="button" class="manifest-clear-btn" id="clearManifestBtn">تفريغ</button>
-            </div>
-
-            <!-- Tier Progress -->
-            <div class="manifest-tier-box">
-              <div class="tier-row-top">
-                <span id="manifestTierLabel">الشريحة الأساسية</span>
-                <strong id="manifestTierRate" dir="ltr">0%</strong>
+              <div>
+                <span>الوزن التقديري (جاف)</span>
+                <strong id="stripWeightTotal">0 كجم</strong>
               </div>
-              <div class="tier-progress-track">
-                <div class="tier-progress-fill" id="manifestTierFill" style="width: 0%"></div>
+              <div>
+                <span>الصافي بعد الخصم</span>
+                <strong id="stripNetPayable">0 ر.س</strong>
               </div>
-              <small id="manifestTierNextHint">أضف أصنافاً لتفعيل خصم 6% / 12% / 18%</small>
-            </div>
-
-            <!-- Container / Pallet Load Bar -->
-            <div class="container-load-box">
-              <div class="load-top">
-                <span>تقدير حمولة الشحن والوزن</span>
-                <strong id="manifestLoadText">0 كجم &bull; 0% طبلية</strong>
-              </div>
-              <div class="load-track">
-                <div class="load-fill" id="manifestLoadFill" style="width: 0%"></div>
-              </div>
-            </div>
-
-            <!-- Manifest Line Items -->
-            <div class="manifest-items" id="manifestItemsList"></div>
-
-            <!-- Financial Summary -->
-            <div class="manifest-financials">
-              <div class="fin-line">
-                <span>عدد الأصناف / الكراتين</span>
-                <strong id="manifestCounts">0 صنف &bull; 0 كرتون</strong>
-              </div>
-              <div class="fin-line">
-                <span>إجمالي الجملة قبل الخصم</span>
-                <span id="manifestSubtotal">0 ر.س</span>
-              </div>
-              <div class="fin-line discount">
-                <span>خصم شريحة الكميات</span>
-                <strong id="manifestDiscount">- 0 ر.س</strong>
-              </div>
-              <div class="fin-line net">
-                <span>صافي التكلفة المستحقة</span>
-                <strong id="manifestNetPayable">0 ر.س</strong>
-              </div>
-              <div class="fin-divider"></div>
-              <div class="fin-line retail">
-                <span>عائد البيع بالتجزئة المتوقع</span>
-                <strong id="manifestRetailRevenue">0 ر.س</strong>
-              </div>
-              <div class="fin-line profit">
-                <span>صافي ربح التاجر والهامش</span>
-                <strong id="manifestProfitSummary">0 ر.س (0%)</strong>
-              </div>
-            </div>
-
-            <div class="manifest-actions">
-              <button type="button" class="btn btn-navy btn-block" id="openProformaModalBtn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                <span>إصدار عرض السعر الرسمي (Pro-Forma)</span>
-              </button>
-              <button type="button" class="btn btn-champagne btn-block" id="manifestWhatsappBtn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                <span>اعتماد وإرسال أمر التوريد عبر واتساب</span>
+              <button type="button" class="btn btn-amber" id="openSummaryBtn">
+                <span>مراجعة وإرسال التسعيرة</span>
               </button>
             </div>
-          </aside>
+          </div>
+          <div class="tier-track">
+            <div class="tier-fill" id="tierProgressFill" style="width: 0%"></div>
+          </div>
+          <div class="tier-milestones">
+            <span>الحد الأدنى: <b id="lblMinOrder">1,500 ر.س</b></span>
+            <span>6% + شحن مجاني: <b id="lblTier6">5,000 ر.س</b></span>
+            <span>12% للمعارض: <b id="lblTier12">10,000 ر.س</b></span>
+            <span>18% للموزعين: <b id="lblTier18">25,000 ر.س</b></span>
+          </div>
         </div>
+
+        <!-- Individual SKU Toolbar & View Toggle -->
+        <div class="composer-toolbar">
+          <div class="category-tabs" id="composerCategoryTabs" role="tablist" aria-label="تصفية الأقسام"></div>
+          <div class="toolbar-right">
+            <div class="search-box">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input type="search" id="composerSearchInput" placeholder="ابحث بالاسم أو رمز الصنف..." autocomplete="off" />
+            </div>
+            <div class="view-switch" role="group" aria-label="طريقة العرض">
+              <button type="button" class="view-btn active" data-view="grid">بطاقات العرض</button>
+              <button type="button" class="view-btn" data-view="table">جدول المقارنة</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rendered Catalog Grid or Responsive Trade Table -->
+        <div id="composerCatalogContainer"></div>
       </div>
     </section>
 
-    <!-- Quality & Supply Chain Standards -->
-    <section class="operations-section" id="operations">
+    <!-- Standards & Quality Assurance -->
+    <section class="standards-section" id="standards">
       <div class="container">
-        <div class="section-header-dark">
+        <div class="section-head">
           <div>
-            <span class="gold-eyebrow">معايير التشغيل المؤسسية</span>
-            <h2>بنية تحتية متكاملة لدعم كبار التجار وسلاسل التجزئة</h2>
+            <span class="eyebrow">ضمانات الخامات والفحص</span>
+            <h2>مواصفات معتمدة وجاهزة للبيع المباشر بالباركود</h2>
           </div>
         </div>
-        <div class="ops-standards-grid" id="vipStandardsGrid"></div>
-        <div class="ops-process-grid" id="vipProcessGrid"></div>
+        <div class="standards-grid" id="standardsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Dry-Cargo Export Packaging & Supply Process -->
+    <section class="logistics-section" id="logistics">
+      <div class="container">
+        <div class="logistics-layout">
+          <div class="logistics-info">
+            <span class="eyebrow">التعبئة واللوجستيات الجافة</span>
+            <h2>تغليف تصديري محكم ضد الكسر، طبليات مأمونة وشحن بري/بحري جاف مؤمن</h2>
+            <p>
+              تخضع كافة أطقم الجرانيت والبورسلين والزجاجيات والأجهزة لفحص مخبري وتغليف فوم خماسي الطبقات داخل كراتين مقواة، مع تجميعها على طبليات خشبية مأمونة للشحن البري والبحري الجاف المؤمن بنسبة وصول 99.8%.
+            </p>
+            <div class="showroom-hours-card">
+              <div>
+                <strong>ساعات استقبال التجار ومعاينة صالة العرض</strong>
+                <span>السبت – الخميس: 8:00 صباحاً – 9:00 مساءً</span>
+              </div>
+              <a href="https://wa.me/967782259937?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AA%D9%86%D8%B3%D9%8A%D9%82%20%D9%85%D9%88%D8%B9%D8%AF%20%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9%20%D8%B5%D8%A7%D9%84%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%20%D9%88%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%A7%D8%AA." target="_blank" rel="noopener noreferrer" class="btn btn-outline-forest">
+                تنسيق زيارة صالة العرض
+              </a>
+            </div>
+          </div>
+
+          <div class="process-grid" id="processGrid"></div>
+        </div>
       </div>
     </section>
 
     <!-- FAQ -->
     <section class="faq-section" id="faq">
       <div class="container">
-        <div class="section-header-dark">
+        <div class="section-head">
           <div>
-            <span class="gold-eyebrow">الاعتمادات التجارية والشحن</span>
-            <h2>الأسئلة الشائعة للتوريد المؤسسي</h2>
+            <span class="eyebrow">استفسارات التجار والشحن</span>
+            <h2>الأسئلة الشائعة حول التوريد والفواتير والضمان</h2>
           </div>
         </div>
-        <div class="vip-faq-grid" id="vipFaqList"></div>
+        <div class="faq-grid" id="faqGrid"></div>
       </div>
     </section>
   </main>
 
-  <footer class="portal-footer no-print">
+  <footer class="atelier-footer no-print">
     <div class="container footer-inner">
       <div>
-        <strong>دار الأواني للتجارة والجملة — مركز التوريد التنفيذي VIP</strong>
-        <p>توريد مباشر من المصانع بضمان تعويض 100% ضد الكسر وفواتير ضريبية إلكترونية معتمدة.</p>
+        <strong>دار الأواني للتجارة والجملة</strong>
+        <p>توريد مباشر من المصانع بضمان تعويض 100% ضد الكسر وفواتير ضريبية إلكترونية معتمدة — السبت – الخميس، 8:00 صباحاً – 9:00 مساءً.</p>
       </div>
-      <div class="footer-links-row">
-        <a href="#presets">باقات الافتتاح</a>
-        <a href="#workspace">بناء الحاوية</a>
-        <a href="https://wa.me/967782259937" target="_blank" rel="noopener noreferrer" dir="ltr">WhatsApp: +967 782 259 937</a>
+      <div class="footer-links">
+        <a href="#departments">أقسام العرض</a>
+        <a href="#composer">منسق التشكيلة</a>
+        <a href="#logistics">التغليف والشحن</a>
+        <a href="https://wa.me/967782259937" target="_blank" rel="noopener noreferrer" dir="ltr">+967 782 259 937</a>
       </div>
     </div>
   </footer>
 
-  <!-- Live Printable / Copyable Pro-Forma Commercial Quote Modal -->
-  <div class="modal-backdrop" id="proformaBackdrop" hidden>
-    <div class="proforma-modal" id="proformaModal" role="dialog" aria-modal="true" aria-labelledby="proformaTitle">
-      <div class="proforma-toolbar no-print">
-        <div class="toolbar-title">
-          <strong id="proformaTitle">وثيقة عرض السعر التجاري المبدئي (Pro-Forma Commercial Quote)</strong>
-          <span>جاهزة للطباعة، الحفظ كـ PDF، النسخ، أو الإرسال المباشر للمشتريات</span>
+  <!-- Clean Wholesale Quote Summary & Dispatch Drawer -->
+  <div class="drawer-backdrop no-print" id="drawerBackdrop" hidden></div>
+  <aside class="quote-drawer" id="quoteDrawer" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-head no-print">
+      <div>
+        <h2 id="drawerTitle">ملخص تسعيرة التوريد التجاري</h2>
+        <span id="drawerSubtitle">مواصفات الكراتين والخصم الشرائحي</span>
+      </div>
+      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="إغلاق">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-tier-summary no-print">
+      <div class="dts-top">
+        <span id="drawerTierLabel">الطلب التجاري الأساسي</span>
+        <strong id="drawerTierPct" dir="ltr">0%</strong>
+      </div>
+      <div class="tier-track">
+        <div class="tier-fill" id="drawerTierFill" style="width: 0%"></div>
+      </div>
+      <small id="drawerTierHint">أضف أصنافاً بقيمة 5,000 ر.س لفتح خصم 6% + شحن مجاني</small>
+    </div>
+
+    <div class="drawer-body" id="drawerBody">
+      <div class="drawer-empty" id="drawerEmpty">
+        <strong>قائمة التوريد فارغة حالياً</strong>
+        <p>اختر باقة عرض جاهزة أو أضف كراتين من الأصناف لحساب خصم الكميات وإرسال التسعيرة.</p>
+      </div>
+      <div class="drawer-items" id="drawerItemsList"></div>
+    </div>
+
+    <div class="drawer-footer">
+      <div class="buyer-fields no-print">
+        <input type="text" id="buyerNameInput" placeholder="اسم التاجر أو المعرض (اختياري)" />
+        <input type="text" id="buyerCityInput" placeholder="المدينة / منفذ الشحن" />
+      </div>
+
+      <div class="drawer-totals">
+        <div class="dt-row">
+          <span>إجمالي الكراتين والقطع</span>
+          <strong id="drawerCounts">0 كرتون (0 قطعة)</strong>
         </div>
-        <div class="toolbar-actions">
-          <button type="button" class="tool-btn" id="copyProformaBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span>نسخ نص العرض</span>
-          </button>
-          <button type="button" class="tool-btn" id="printProformaBtn">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            <span>طباعة / PDF</span>
-          </button>
-          <button type="button" class="tool-btn primary" id="proformaWhatsappBtn">
-            <span>إرسال واتساب VIP</span>
-          </button>
-          <button type="button" class="tool-close" id="closeProformaModalBtn" aria-label="إغلاق">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
+        <div class="dt-row">
+          <span>الوزن التقديري للشحن الجاف</span>
+          <strong id="drawerWeight">0 كجم</strong>
+        </div>
+        <div class="dt-row">
+          <span>الإجمالي قبل الخصم</span>
+          <span id="drawerSubtotal">0 ر.س</span>
+        </div>
+        <div class="dt-row dt-discount">
+          <span>خصم شريحة الكميات (<span id="drawerDiscountPct" dir="ltr">0%</span>)</span>
+          <strong id="drawerDiscount">- 0 ر.س</strong>
+        </div>
+        <div class="dt-row dt-net">
+          <span>الصافي المستحق للدفع</span>
+          <strong id="drawerNetTotal">0 ر.س</strong>
+        </div>
+        <div class="dt-row dt-profit">
+          <span>صافي ربح التاجر المتوقع عند البيع</span>
+          <strong id="drawerProfit">0 ر.س</strong>
         </div>
       </div>
 
-      <!-- Editable Buyer Info Strip (reflects live on sheet) -->
-      <div class="proforma-buyer-inputs no-print">
-        <input type="text" id="pfCompanyInput" placeholder="اسم الشركة / المعرض المشتري" />
-        <input type="text" id="pfVatInput" placeholder="الرقم الضريبي أو السجل التجاري (اختياري)" />
-        <input type="text" id="pfCityInput" placeholder="المدينة / منفذ التسليم" />
-      </div>
+      <div class="drawer-actions no-print">
+        <button type="button" class="btn btn-forest btn-block" id="dispatchWhatsappBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+          <span>إرسال بيان الكراتين عبر واتساب</span>
+        </button>
 
-      <!-- Printable Crisp White Commercial Sheet -->
-      <div class="proforma-sheet" id="proformaSheet">
-        <div class="sheet-header">
-          <div>
-            <span class="sheet-kicker" dir="ltr">PRO-FORMA COMMERCIAL QUOTE</span>
-            <h2>دار الأواني للتجارة والجملة</h2>
-            <p>توريد الأدوات المنزلية، الجرانيت الكوري، ومستلزمات الضيافة — الفئة الملكية VIP</p>
-          </div>
-          <div class="sheet-meta">
-            <div><span>رقم المرجع:</span> <strong id="pfRefNumber" dir="ltr">DAQ-VIP-2026-001</strong></div>
-            <div><span>تاريخ الإصدار:</span> <strong id="pfDate" dir="ltr">--</strong></div>
-            <div><span>صلاحية العرض:</span> <strong>7 أيام عمل</strong></div>
-            <div><span>العملة:</span> <strong id="pfCurrency" dir="ltr">SAR</strong></div>
-          </div>
-        </div>
-
-        <div class="sheet-parties">
-          <div class="party-box">
-            <small>مُصدر العرض (المورّد)</small>
-            <strong>مؤسسة دار الأواني للتجارة والجملة</strong>
-            <span>واتساب التوريد المباشر: <span dir="ltr">+967 782 259 937</span></span>
-          </div>
-          <div class="party-box">
-            <small>الجهة الطالبة (العميل التجاري)</small>
-            <strong id="pfCompanyDisplay">عميل التوريد المؤسسي</strong>
-            <span id="pfVatCityDisplay">المدينة: غير محددة &bull; السجل/الضريبي: قيد التحديث</span>
-          </div>
-        </div>
-
-        <div class="sheet-table-wrap">
-          <table class="sheet-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>رمز الباركود (SKU)</th>
-                <th>الصنف التجاري</th>
-                <th>الكراتين</th>
-                <th>إجمالي القطع</th>
-                <th>سعر الكرتون</th>
-                <th>إجمالي الجملة</th>
-                <th>عائد التجزئة</th>
-              </tr>
-            </thead>
-            <tbody id="pfTableBody"></tbody>
-          </table>
-        </div>
-
-        <div class="sheet-summary-grid">
-          <div class="sheet-terms">
-            <h4>بنود وضمانات التوريد المعتمدة:</h4>
-            <ul>
-              <li>تعويض 100% فوري لأي قطعة متضررة أو مكسورة أثناء النقل.</li>
-              <li>تجهيز ملصقات الباركود والفاتورة الضريبية الإلكترونية مع الشحنة.</li>
-              <li>تغطية شحن مجاني للطلبيات التي تتجاوز حد الشريحة المعتمدة.</li>
-            </ul>
-          </div>
-
-          <div class="sheet-totals-box">
-            <div class="st-row">
-              <span>المجموع الفرعي للجملة</span>
-              <strong id="pfSubtotal">0 ر.س</strong>
-            </div>
-            <div class="st-row">
-              <span>خصم الشريحة المكتسب (<span id="pfTierPct" dir="ltr">0%</span>)</span>
-              <strong id="pfDiscount">- 0 ر.س</strong>
-            </div>
-            <div class="st-row grand">
-              <span>صافي الفاتورة المستحق (Net Payable)</span>
-              <strong id="pfNetPayable">0 ر.س</strong>
-            </div>
-            <div class="st-row retail">
-              <span>إجمالي مبيعات التجزئة المتوقعة</span>
-              <strong id="pfRetailRevenue">0 ر.س</strong>
-            </div>
-            <div class="st-row margin">
-              <span>صافي ربح التاجر ونسبة الهامش</span>
-              <strong id="pfNetMargin">0 ر.س (0%)</strong>
-            </div>
-          </div>
+        <div class="drawer-secondary-actions">
+          <button type="button" class="btn btn-porcelain btn-sm" id="printSummaryBtn">طباعة الملخص</button>
+          <button type="button" class="btn btn-porcelain btn-sm" id="copySummaryBtn">نسخ البيان</button>
+          <button type="button" class="btn-clear" id="clearDrawerBtn">تفريغ</button>
         </div>
       </div>
     </div>
-  </div>
+  </aside>
 
-  <!-- Toast -->
-  <div class="vip-toast no-print" id="vipToast" role="status" aria-live="polite" hidden></div>
+  <!-- Printable Clean Summary Sheet (Hidden on screen, visible on print) -->
+  <section class="print-only-sheet" id="printSheet" aria-hidden="true">
+    <div class="ps-head">
+      <div>
+        <h2>دار الأواني للتجارة والجملة</h2>
+        <p>ملخص تسعيرة توريد تجاري — تغليف تصديري محكم وشحن بري/بحري جاف مؤمن</p>
+      </div>
+      <div class="ps-meta">
+        <div>التاريخ: <strong id="printDate" dir="ltr"></strong></div>
+        <div>العملة: <strong id="printCurrency" dir="ltr">SAR</strong></div>
+        <div>التاجر: <strong id="printBuyer">عميل جملة</strong></div>
+        <div>الوجهة: <strong id="printCity">غير محددة</strong></div>
+      </div>
+    </div>
+    <table class="ps-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>الرمز</th>
+          <th>الصنف</th>
+          <th>الكراتين</th>
+          <th>القطع</th>
+          <th>سعر الكرتون</th>
+          <th>الإجمالي</th>
+        </tr>
+      </thead>
+      <tbody id="printTableBody"></tbody>
+    </table>
+    <div class="ps-totals" id="printTotals"></div>
+  </section>
+
+  <!-- Toast Notice -->
+  <div class="atelier-toast no-print" id="atelierToast" role="status" aria-live="polite" hidden></div>
 
   <script src="../assets/js/data.js"></script>
   <script src="app.js"></script>

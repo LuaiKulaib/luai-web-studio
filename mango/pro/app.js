@@ -1,7 +1,7 @@
 /* =========================================================
-   mango/pro/app.js — Luxury Botanical Editorial ($120 Pro)
+   mango/pro/app.js — Botanical Editorial Export Portal
    Tihama Golden Tropics® — Multi-Currency FOB Rates, Lab QC Drawer,
-   Quarterly Harvest Filter & Direct Pro B2B WhatsApp RFQ
+   Quarterly Harvest Filter & Direct B2B WhatsApp RFQ
    ========================================================= */
 'use strict';
 
@@ -25,7 +25,7 @@
       precoolTemp: '10.5°C خلال 5 ساعات',
       uneceClass: 'UNECE FFV-45 · Class I (Zero-Fiber)',
       mrlStatus: 'مطابق EU & GCC MRL (تقرير مخبري مرفق)',
-      recommendedPack: 'صندوق 3.0 كجم VIP أو 4.5 كجم مفتوح التهوية',
+      recommendedPack: 'صندوق 3.0 كجم فاخر أو 4.5 كجم مفتوح التهوية',
     },
     'taimour': {
       fobUsdPerKg: 2.35,
@@ -49,7 +49,7 @@
       precoolTemp: '11.0°C خلال 6 ساعات',
       uneceClass: 'UNECE FFV-45 · Class I (Red Blush)',
       mrlStatus: 'مطابق GCC & EU MRL',
-      recommendedPack: 'كرتون 4.5 كجم أو 3.0 كجم VIP',
+      recommendedPack: 'كرتون 4.5 كجم أو 3.0 كجم فاخر',
     },
     'samaka': {
       fobUsdPerKg: 2.95,
@@ -57,7 +57,7 @@
       precoolTemp: '10.0°C خلال 4 ساعات (جوي)',
       uneceClass: 'UNECE FFV-45 · Extra / Class I',
       mrlStatus: 'مطابق لمعايير البوتيكات والضيافة الفاخرة',
-      recommendedPack: 'صندوق هدايا VIP 3.0 كجم + باركود التتبع',
+      recommendedPack: 'صندوق هدايا فاخر 3.0 كجم + باركود التتبع',
     },
   };
 
@@ -105,14 +105,15 @@
         : MANGO_DATA.cultivars.filter((c) => c.mode === activeModeFilter);
 
     cultivarGrid.innerHTML = list
-      .map((c) => {
+      .map((c, idx) => {
+        const isFeatured = idx === 0 && list.length % 2 === 1;
         const meta = PRO_META[c.id] || { fobUsdPerKg: 2.2 };
         const kgRate = formatMoney(meta.fobUsdPerKg);
         const cartonRate = formatMoney(meta.fobUsdPerKg * activeBoxKg);
         const imgPath = c.image.startsWith('../') ? c.image : `../${c.image}`;
 
         return `
-        <article class="cult-pro-card">
+        <article class="cult-pro-card${isFeatured ? ' is-featured' : ''}">
           <div class="cult-pro-media">
             <img src="${imgPath}" alt="${c.nameAr}" loading="lazy" />
             <span class="cult-pro-badge">${c.badge}</span>
@@ -269,7 +270,7 @@
           تحديد الصنف في نموذج طلب التسعيرة
         </button>
         <a href="${waBase}${encodeURIComponent(
-          `السلام عليكم، أرجو إرسال تقرير الفحص المخبري (Lab QC) وتسعيرة الفئة الفاخرة Pro لصنف (${cultivar.nameAr}) بعملة ${activeCurrency}.`
+          `السلام عليكم، أرجو إرسال تقرير الفحص المخبري (Lab QC) وتسعيرة التصدير لصنف (${cultivar.nameAr}) بعملة ${activeCurrency}.`
         )}" target="_blank" rel="noopener noreferrer" class="btn-lab-qc">
           طلب عينة مخبرية عبر واتساب
         </a>
@@ -425,7 +426,7 @@
       .join('');
   }
 
-  /* ---- 6. Direct B2B Pro RFQ Form & Live Summary ---- */
+  /* ---- 6. Direct B2B RFQ Form & Live Summary ---- */
   const rfqForm = document.getElementById('pro-rfq-form');
   const rfqCultivar = document.getElementById('pro-rfq-cultivar');
   const rfqMode = document.getElementById('pro-rfq-mode');
@@ -506,7 +507,7 @@
       const boxKg = pkgOpt ? parseFloat(pkgOpt.dataset.net) : 4.5;
 
       const message = [
-        'طلب عرض سعر تصديري — الفئة الفاخرة Pro (Tihama Golden Tropics®)',
+        'طلب عرض سعر تصديري — مكتب الصادرات الدولية (Tihama Golden Tropics®)',
         '----------------------------------------',
         `الشركة / المستورد: ${company}`,
         `المسؤول / التواصل: ${contact}`,

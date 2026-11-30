@@ -152,7 +152,7 @@
         { id: 'w-deleg', title: 'تفويض إلكتروني معتمد على مكتب الصفوة', note: 'صادر من صاحب العمل عبر منصة إنجاز/قوى' },
         { id: 'w-med', title: 'الفحص الطبي المعتمد (جامكا / وافد)', note: 'نتيجة لائق صحياً صادرة من المراكز المعتمدة حديثاً' },
         { id: 'w-degree', title: 'المؤهل العلمي والخبرة مصدّقان', note: 'توثيق الخارجية والملحقية الثقافية للمهن التخصصية' },
-        { id: 'w-crim', title: 'شهادة خلو من السوابق (فيش وتشبيه)', note: 'حديثة الإصدار ومطابقة لبيانات جواز السفر' },
+        { id: 'w-crim', title: 'صحيفة خلو سوابق / بصمة معتمدة', note: 'حديثة الإصدار ومصدّقة ومطابقة لبيانات جواز السفر' },
         { id: 'w-pass', title: 'جواز سفر ساري لمدة سنة على الأقل', note: 'لتفادي الحاجة للتجديد أثناء إجراءات الإقامة الأولى' },
       ],
     },
@@ -325,7 +325,7 @@
       .map((pkg) => {
         const meta = PACKAGE_ENRICHMENT[pkg.id] || { baseUsd: 750, priceNote: 'تبدأ للفرد', presetMode: 'air', presetHotel: 'central-zone', presetRoom: 'quad' };
         const imgUrl = resolveImagePath(pkg.image);
-        const waMsg = `أهلاً ${TRAVEL_CONFIG.agencyName} (الفئة الفاخرة Pro)، أرغب بالاستفسار عن: ${pkg.title} (السعر المبدئي ${formatMoney(meta.baseUsd)})`;
+        const waMsg = `أهلاً ${TRAVEL_CONFIG.agencyName}، أرغب بالاستفسار عن: ${pkg.title} (السعر المبدئي ${formatMoney(meta.baseUsd)})`;
         const waHref = `https://wa.me/${TRAVEL_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
         const highlightsHtml = pkg.highlights
           .map((item) => `<li>${SVG.check}<span>${item}</span></li>`)
@@ -562,7 +562,7 @@
     const notes = els.bookNotes?.value.trim() || 'لا توجد ملاحظات إضافية';
 
     return [
-      `*طلب حجز رحلة — ${TRAVEL_CONFIG.agencyName} (الفئة الفاخرة Pro)*`,
+      `*طلب حجز رحلة — ${TRAVEL_CONFIG.agencyName}*`,
       `البرنامج المختار: ${state.selectedPackageTitle}`,
       `وسيلة السفر: ${modeObj.label}`,
       `مستوى الفندق والقرب من الحرم: ${tierObj.name}`,
@@ -800,7 +800,7 @@
       const url = `https://wa.me/${TRAVEL_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
       window.open(url, '_blank', 'noopener');
       if (els.bookingFeedback) {
-        els.bookingFeedback.textContent = 'تم فتح محادثة واتساب بتفاصيل الحجز الكاملة (الفئة الفاخرة Pro).';
+        els.bookingFeedback.textContent = 'تم فتح محادثة واتساب بتفاصيل الحجز الكاملة بنجاح.';
       }
     });
   }

@@ -1,6 +1,5 @@
 /* ============================================================
-   دار الأواني للتجارة والجملة — VIP Tier ($250)
-   Global Supply Chain Command Portal & Pro-Forma Generator
+   دار الأواني للتجارة والجملة — Architectural Showroom & Assortment Composer
    ============================================================ */
 
 (function () {
@@ -12,7 +11,6 @@
     USD: { code: 'USD', symbol: '$', rate: 0.2667, decimals: 2 }
   };
 
-  // Normalize products from ../assets/js/data.js
   const products = (DATA.products || []).map((p) => {
     const imgPath = p.img.startsWith('../') ? p.img : '../' + p.img.replace(/^\/+/, '');
     const numericWeight = parseFloat(String(p.weightKg).replace(/[^\d.]/g, '')) || 18;
@@ -20,54 +18,45 @@
     return { ...p, img: imgPath, numericWeight, marginPct };
   });
 
-  // 3 Turnkey Showroom Opening Presets balanced across all 6 categories
-  const OPENING_PRESETS = [
+  // 3 Turnkey Showroom Opening Assortments (No tier labels or random codes)
+  const OPENING_ASSORTMENTS = [
     {
-      id: 'neighborhood-15k',
-      code: 'PRESET-15K',
-      title: 'متجر حي متكامل — 15k',
-      subtitle: 'تشكيلة افتتاح متوازنة تغطي كافة الأقسام الستة لبدء المبيعات الفورية بأسرع دوران.',
-      tierNote: 'يفتح خصم 12% + شحن مجاني',
-      categoriesCovered: ['الطهي', 'الضيافة', 'السفرة', 'التخزين', 'الأجهزة', 'النظافة'],
+      id: 'corner-display',
+      kind: 'Corner Display',
+      title: 'ركن عرض تخصصي',
+      subtitle: 'تشكيلة افتتاح مدمجة تغطي الأصناف الستة الأكثر طلباً وسرعة في الدوران.',
       allocation: {
-        'sku-01': 3, 'sku-07': 2,
-        'sku-02': 3, 'sku-08': 2,
-        'sku-03': 2, 'sku-12': 2,
-        'sku-04': 3, 'sku-10': 2,
-        'sku-05': 2, 'sku-09': 2,
-        'sku-06': 3, 'sku-11': 2
+        'sku-01': 2, 'sku-02': 2, 'sku-03': 2,
+        'sku-04': 3, 'sku-05': 2, 'sku-06': 3,
+        'sku-08': 2
       }
     },
     {
-      id: 'showroom-35k',
-      code: 'PRESET-35K',
-      title: 'معرض متوسط — 35k',
-      subtitle: 'تجهيز شامل لصالة عرض متخصصة بعمق مخزون مرتفع في الجرانيت وأطقم الضيافة.',
-      tierNote: 'يفتح أقصى خصم 18% فوري',
-      categoriesCovered: ['الطهي', 'الضيافة', 'السفرة', 'التخزين', 'الأجهزة', 'النظافة'],
+      id: 'showroom-floor',
+      kind: 'Showroom Floor',
+      title: 'طابق معرض متكامل',
+      subtitle: 'تجهيز شامل لصالة عرض متخصصة بعمق مخزون متوازن في الجرانيت والضيافة والبورسلين.',
       allocation: {
-        'sku-01': 8, 'sku-07': 5,
-        'sku-02': 7, 'sku-08': 6,
-        'sku-03': 6, 'sku-12': 4,
-        'sku-04': 6, 'sku-10': 5,
-        'sku-05': 6, 'sku-09': 5,
-        'sku-06': 6, 'sku-11': 5
+        'sku-01': 6, 'sku-07': 4,
+        'sku-02': 5, 'sku-08': 4,
+        'sku-03': 4, 'sku-12': 4,
+        'sku-04': 5, 'sku-10': 4,
+        'sku-05': 4, 'sku-09': 4,
+        'sku-06': 5, 'sku-11': 4
       }
     },
     {
-      id: 'hypermarket-75k',
-      code: 'PRESET-75K',
-      title: 'هايبرماركت جناح كامل — 75k',
-      subtitle: 'توريد بالطبليات لتغطية جناح أدوات منزلية متكامل بأسعار الشريحة العليا.',
-      tierNote: 'خصم 18% + أسعار 20+ كرتون',
-      categoriesCovered: ['توريد طبليات', 'كافة الـ 12 SKU', 'أولوية الشحن', 'ملصقات باركود'],
+      id: 'supermarket-aisle',
+      kind: 'Supermarket Aisle',
+      title: 'ممر هايبرماركت شامل',
+      subtitle: 'توريد بالطبليات المأمونة لتغطية جناح أدوات منزلية متكامل بأعلى شريحة خصم.',
       allocation: {
-        'sku-01': 15, 'sku-07': 12,
-        'sku-02': 14, 'sku-08': 12,
-        'sku-03': 12, 'sku-12': 12,
-        'sku-04': 15, 'sku-10': 14,
-        'sku-05': 12, 'sku-09': 12,
-        'sku-06': 15, 'sku-11': 14
+        'sku-01': 14, 'sku-07': 10,
+        'sku-02': 12, 'sku-08': 10,
+        'sku-03': 10, 'sku-12': 10,
+        'sku-04': 14, 'sku-10': 12,
+        'sku-05': 10, 'sku-09': 10,
+        'sku-06': 14, 'sku-11': 12
       }
     }
   ];
@@ -77,84 +66,85 @@
     category: 'all',
     search: '',
     viewMode: 'grid', // 'grid' | 'table'
-    activePresetId: null,
-    manifest: {}, // { skuId: cartons }
-    refCode: `DAQ-VIP-2026-${Math.floor(1000 + Math.random() * 9000)}`
+    activeAssortmentId: null,
+    manifest: {} // { skuId: cartons }
   };
 
   const els = {
-    headerManifestCount: document.getElementById('headerManifestCount'),
-    headerProformaBtn: document.getElementById('headerProformaBtn'),
+    headerCartCount: document.getElementById('headerCartCount'),
+    openDrawerBtn: document.getElementById('openDrawerBtn'),
+    closeDrawerBtn: document.getElementById('closeDrawerBtn'),
+    drawerBackdrop: document.getElementById('drawerBackdrop'),
+    quoteDrawer: document.getElementById('quoteDrawer'),
     mobileMenuBtn: document.getElementById('mobileMenuBtn'),
     mobileNav: document.getElementById('mobileNav'),
-    presetsGrid: document.getElementById('presetsGrid'),
-    activePresetName: document.getElementById('activePresetName'),
-    vipSearchInput: document.getElementById('vipSearchInput'),
-    vipCategoryTabs: document.getElementById('vipCategoryTabs'),
-    vipCatalogContainer: document.getElementById('vipCatalogContainer'),
-    clearManifestBtn: document.getElementById('clearManifestBtn'),
-    manifestTierLabel: document.getElementById('manifestTierLabel'),
-    manifestTierRate: document.getElementById('manifestTierRate'),
-    manifestTierFill: document.getElementById('manifestTierFill'),
-    manifestTierNextHint: document.getElementById('manifestTierNextHint'),
-    manifestLoadText: document.getElementById('manifestLoadText'),
-    manifestLoadFill: document.getElementById('manifestLoadFill'),
-    manifestItemsList: document.getElementById('manifestItemsList'),
-    manifestCounts: document.getElementById('manifestCounts'),
-    manifestSubtotal: document.getElementById('manifestSubtotal'),
-    manifestDiscount: document.getElementById('manifestDiscount'),
-    manifestNetPayable: document.getElementById('manifestNetPayable'),
-    manifestRetailRevenue: document.getElementById('manifestRetailRevenue'),
-    manifestProfitSummary: document.getElementById('manifestProfitSummary'),
-    openProformaModalBtn: document.getElementById('openProformaModalBtn'),
-    manifestWhatsappBtn: document.getElementById('manifestWhatsappBtn'),
-    vipStandardsGrid: document.getElementById('vipStandardsGrid'),
-    vipProcessGrid: document.getElementById('vipProcessGrid'),
-    vipFaqList: document.getElementById('vipFaqList'),
-    proformaBackdrop: document.getElementById('proformaBackdrop'),
-    proformaModal: document.getElementById('proformaModal'),
-    closeProformaModalBtn: document.getElementById('closeProformaModalBtn'),
-    copyProformaBtn: document.getElementById('copyProformaBtn'),
-    printProformaBtn: document.getElementById('printProformaBtn'),
-    proformaWhatsappBtn: document.getElementById('proformaWhatsappBtn'),
-    pfCompanyInput: document.getElementById('pfCompanyInput'),
-    pfVatInput: document.getElementById('pfVatInput'),
-    pfCityInput: document.getElementById('pfCityInput'),
-    pfRefNumber: document.getElementById('pfRefNumber'),
-    pfDate: document.getElementById('pfDate'),
-    pfCurrency: document.getElementById('pfCurrency'),
-    pfCompanyDisplay: document.getElementById('pfCompanyDisplay'),
-    pfVatCityDisplay: document.getElementById('pfVatCityDisplay'),
-    pfTableBody: document.getElementById('pfTableBody'),
-    pfSubtotal: document.getElementById('pfSubtotal'),
-    pfTierPct: document.getElementById('pfTierPct'),
-    pfDiscount: document.getElementById('pfDiscount'),
-    pfNetPayable: document.getElementById('pfNetPayable'),
-    pfRetailRevenue: document.getElementById('pfRetailRevenue'),
-    pfNetMargin: document.getElementById('pfNetMargin'),
-    vipToast: document.getElementById('vipToast')
+    activeAssortmentLabel: document.getElementById('activeAssortmentLabel'),
+    assortmentsGrid: document.getElementById('assortmentsGrid'),
+    tierActiveBadge: document.getElementById('tierActiveBadge'),
+    tierProgressHint: document.getElementById('tierProgressHint'),
+    stripCartonsCount: document.getElementById('stripCartonsCount'),
+    stripWeightTotal: document.getElementById('stripWeightTotal'),
+    stripNetPayable: document.getElementById('stripNetPayable'),
+    openSummaryBtn: document.getElementById('openSummaryBtn'),
+    tierProgressFill: document.getElementById('tierProgressFill'),
+    lblMinOrder: document.getElementById('lblMinOrder'),
+    lblTier6: document.getElementById('lblTier6'),
+    lblTier12: document.getElementById('lblTier12'),
+    lblTier18: document.getElementById('lblTier18'),
+    composerCategoryTabs: document.getElementById('composerCategoryTabs'),
+    composerSearchInput: document.getElementById('composerSearchInput'),
+    composerCatalogContainer: document.getElementById('composerCatalogContainer'),
+    standardsGrid: document.getElementById('standardsGrid'),
+    processGrid: document.getElementById('processGrid'),
+    faqGrid: document.getElementById('faqGrid'),
+    drawerTierLabel: document.getElementById('drawerTierLabel'),
+    drawerTierPct: document.getElementById('drawerTierPct'),
+    drawerTierFill: document.getElementById('drawerTierFill'),
+    drawerTierHint: document.getElementById('drawerTierHint'),
+    drawerEmpty: document.getElementById('drawerEmpty'),
+    drawerItemsList: document.getElementById('drawerItemsList'),
+    buyerNameInput: document.getElementById('buyerNameInput'),
+    buyerCityInput: document.getElementById('buyerCityInput'),
+    drawerCounts: document.getElementById('drawerCounts'),
+    drawerWeight: document.getElementById('drawerWeight'),
+    drawerSubtotal: document.getElementById('drawerSubtotal'),
+    drawerDiscountPct: document.getElementById('drawerDiscountPct'),
+    drawerDiscount: document.getElementById('drawerDiscount'),
+    drawerNetTotal: document.getElementById('drawerNetTotal'),
+    drawerProfit: document.getElementById('drawerProfit'),
+    dispatchWhatsappBtn: document.getElementById('dispatchWhatsappBtn'),
+    printSummaryBtn: document.getElementById('printSummaryBtn'),
+    copySummaryBtn: document.getElementById('copySummaryBtn'),
+    clearDrawerBtn: document.getElementById('clearDrawerBtn'),
+    printDate: document.getElementById('printDate'),
+    printCurrency: document.getElementById('printCurrency'),
+    printBuyer: document.getElementById('printBuyer'),
+    printCity: document.getElementById('printCity'),
+    printTableBody: document.getElementById('printTableBody'),
+    printTotals: document.getElementById('printTotals'),
+    atelierToast: document.getElementById('atelierToast')
   };
 
   let toastTimer = null;
 
   function showToast(msg) {
-    if (!els.vipToast) return;
-    els.vipToast.textContent = msg;
-    els.vipToast.hidden = false;
+    if (!els.atelierToast) return;
+    els.atelierToast.textContent = msg;
+    els.atelierToast.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
-      els.vipToast.hidden = true;
+      els.atelierToast.hidden = true;
     }, 2800);
   }
 
   function formatMoney(amountSar) {
     const cur = CURRENCIES[state.currency];
     const val = amountSar * cur.rate;
-    const str = val.toLocaleString('en-US', {
+    const formatted = val.toLocaleString('en-US', {
       minimumFractionDigits: cur.decimals,
       maximumFractionDigits: cur.decimals
     });
-    return cur.code === 'USD' ? `$${str}` : `${str} ${cur.symbol}`;
+    return cur.code === 'USD' ? `$${formatted}` : `${formatted} ${cur.symbol}`;
   }
 
   function getCartonPriceSar(product, cartons) {
@@ -171,7 +161,7 @@
     return tiers[tiers.length - 1];
   }
 
-  function computeAllocationTotals(allocationMap) {
+  function computeTotals(allocationMap) {
     const items = Object.entries(allocationMap)
       .filter(([, cartons]) => cartons > 0)
       .map(([skuId, cartons]) => {
@@ -203,7 +193,6 @@
     const discountSar = subtotalSar * tier.discount;
     const netPayableSar = subtotalSar - discountSar;
     const netProfitSar = Math.max(0, retailRevenueSar - netPayableSar);
-    const netMarginPct = retailRevenueSar > 0 ? Math.round((netProfitSar / retailRevenueSar) * 100) : 0;
 
     return {
       items,
@@ -215,58 +204,74 @@
       tier,
       discountSar,
       netPayableSar,
-      netProfitSar,
-      netMarginPct
+      netProfitSar
     };
   }
 
-  function renderPresets() {
-    if (!els.presetsGrid) return;
-    els.presetsGrid.innerHTML = OPENING_PRESETS.map((preset) => {
-      const stats = computeAllocationTotals(preset.allocation);
-      const isSelected = state.activePresetId === preset.id;
+  function getTierHint(subtotalSar) {
+    if (subtotalSar < 5000) {
+      return `أضف ${formatMoney(5000 - subtotalSar)} لفتح خصم 6% + شحن مجاني.`;
+    }
+    if (subtotalSar < 10000) {
+      return `خصم 6% مفعّل. متبقي ${formatMoney(10000 - subtotalSar)} لشريحة 12%.`;
+    }
+    if (subtotalSar < 25000) {
+      return `شريحة المعارض (12%) مفعلة. متبقي ${formatMoney(25000 - subtotalSar)} لأعلى خصم 18%.`;
+    }
+    return 'تم تفعيل أعلى شريحة خصم للموزعين (18%) مع أولوية التجهيز الجاف المؤمن.';
+  }
+
+  function renderCurrencyMilestones() {
+    if (els.lblMinOrder) els.lblMinOrder.textContent = formatMoney(WHOLESALE_CONFIG.minOrderAmount);
+    if (els.lblTier6) els.lblTier6.textContent = formatMoney(5000);
+    if (els.lblTier12) els.lblTier12.textContent = formatMoney(10000);
+    if (els.lblTier18) els.lblTier18.textContent = formatMoney(25000);
+  }
+
+  function renderAssortments() {
+    if (!els.assortmentsGrid) return;
+    els.assortmentsGrid.innerHTML = OPENING_ASSORTMENTS.map((assort) => {
+      const stats = computeTotals(assort.allocation);
+      const isSelected = state.activeAssortmentId === assort.id;
+      const pct = Math.round(stats.tier.discount * 100);
       return `
-      <article class="preset-card ${isSelected ? 'selected' : ''}">
-        <div class="preset-top">
-          <span class="preset-code" dir="ltr">${preset.code}</span>
-          <span class="preset-tier">${preset.tierNote}</span>
+      <article class="assortment-card ${isSelected ? 'selected' : ''}">
+        <div class="assort-top">
+          <span class="assort-kind" dir="ltr">${assort.kind}</span>
+          <span class="assort-tier">خصم ${pct}% مفعّل</span>
         </div>
-        <h3>${preset.title}</h3>
-        <p class="preset-desc">${preset.subtitle}</p>
-        <div class="preset-metrics">
+        <h3>${assort.title}</h3>
+        <p>${assort.subtitle}</p>
+        <div class="assort-stats">
           <div>
             <span>الصافي بعد الخصم</span>
             <strong>${formatMoney(stats.netPayableSar)}</strong>
           </div>
           <div>
-            <span>الربح المتوقع (${stats.netMarginPct}%)</span>
+            <span>الربح المتوقع بالتجزئة</span>
             <strong>${formatMoney(stats.netProfitSar)}</strong>
           </div>
         </div>
-        <div class="preset-cats">
+        <div class="assort-meta">
           <span>${stats.totalCartons} كرتون</span>
           <span>${stats.totalUnits} قطعة</span>
-          ${preset.categoriesCovered.map((c) => `<span>${c}</span>`).join('')}
+          <span>${stats.totalWeightKg} كجم</span>
         </div>
-        <button type="button" class="btn btn-champagne btn-block preset-btn" data-preset-id="${preset.id}">
-          ${isSelected ? 'تمت التعبئة — أعد التطبيق' : 'تعبئة المانيفست بهذه الباقة'}
+        <button type="button" class="btn ${isSelected ? 'btn-amber' : 'btn-forest'} btn-block apply-assortment-btn" data-assort-id="${assort.id}">
+          ${isSelected ? 'التشكيلة مطبقة حالياً' : 'اعتماد هذه التشكيلة'}
         </button>
       </article>`;
     }).join('');
   }
 
   function renderCategoryTabs() {
-    if (!els.vipCategoryTabs) return;
-    els.vipCategoryTabs.innerHTML = (DATA.categories || [])
+    if (!els.composerCategoryTabs) return;
+    els.composerCategoryTabs.innerHTML = (DATA.categories || [])
       .map((cat) => {
-        const count =
-          cat.id === 'all'
-            ? products.length
-            : products.filter((p) => p.category === cat.id).length;
+        const count = cat.id === 'all' ? products.length : products.filter((p) => p.category === cat.id).length;
         const active = state.category === cat.id ? 'active' : '';
-        return `<button type="button" class="vip-cat-btn ${active}" data-cat="${cat.id}">${
-          cat.id === 'all' ? `الكل (${count})` : `${cat.name} (${count})`
-        }</button>`;
+        const label = cat.id === 'all' ? `الكل (${count})` : `${cat.name} (${count})`;
+        return `<button type="button" class="comp-cat-btn ${active}" data-cat="${cat.id}" role="tab" aria-selected="${state.category === cat.id}">${label}</button>`;
       })
       .join('');
   }
@@ -279,34 +284,35 @@
         !q ||
         p.title.toLowerCase().includes(q) ||
         p.skuCode.toLowerCase().includes(q) ||
-        p.categoryName.toLowerCase().includes(q);
+        p.categoryName.toLowerCase().includes(q) ||
+        p.material.toLowerCase().includes(q);
       return catOk && searchOk;
     });
   }
 
-  function renderCatalogBuilder() {
-    if (!els.vipCatalogContainer) return;
+  function renderCatalog() {
+    if (!els.composerCatalogContainer) return;
     const list = getFilteredProducts();
 
     if (list.length === 0) {
-      els.vipCatalogContainer.innerHTML =
-        '<div class="manifest-empty">لا توجد أصناف مطابقة للبحث الحالي.</div>';
+      els.composerCatalogContainer.innerHTML =
+        '<div class="atelier-empty">لا توجد أصناف مطابقة للبحث الحالي.</div>';
       return;
     }
 
     if (state.viewMode === 'table') {
-      els.vipCatalogContainer.innerHTML = `
+      els.composerCatalogContainer.innerHTML = `
       <div class="trade-table-wrap">
         <table class="trade-table">
           <thead>
             <tr>
-              <th>الصنف والباركود</th>
-              <th>الوحدات/كرتون</th>
+              <th>الصنف والرمز</th>
+              <th>التعبئة</th>
               <th>سعر الكرتون</th>
               <th>البيع المقترح</th>
               <th>الهامش</th>
-              <th>الكمية (كرتون)</th>
-              <th>إجمالي السطر</th>
+              <th>الكراتين</th>
+              <th>الإجمالي</th>
             </tr>
           </thead>
           <tbody>
@@ -317,7 +323,7 @@
                 const lineTotal = qty * price;
                 return `
               <tr>
-                <td>
+                <td data-label="الصنف">
                   <div class="table-sku-cell">
                     <img src="${p.img}" alt="${p.title}" loading="lazy" />
                     <div>
@@ -326,14 +332,14 @@
                     </div>
                   </div>
                 </td>
-                <td>${p.unitsPerCarton} ${p.unitLabel}</td>
-                <td dir="ltr">${formatMoney(price)}</td>
-                <td dir="ltr">${formatMoney(p.suggestedRetail)}</td>
-                <td>+${p.marginPct}%</td>
-                <td>
+                <td data-label="التعبئة">${p.unitsPerCarton} ${p.unitLabel}</td>
+                <td data-label="سعر الكرتون" dir="ltr">${formatMoney(price)}</td>
+                <td data-label="البيع المقترح" dir="ltr">${formatMoney(p.suggestedRetail)}</td>
+                <td data-label="الهامش">+${p.marginPct}%</td>
+                <td data-label="الكراتين">
                   <input type="number" min="0" max="500" class="table-qty-input" data-table-qty-id="${p.id}" value="${qty}" aria-label="كمية ${p.skuCode}" />
                 </td>
-                <td dir="ltr"><strong>${formatMoney(lineTotal)}</strong></td>
+                <td data-label="الإجمالي" dir="ltr"><strong>${formatMoney(lineTotal)}</strong></td>
               </tr>`;
               })
               .join('')}
@@ -343,26 +349,27 @@
       return;
     }
 
-    els.vipCatalogContainer.innerHTML = `
-    <div class="vip-grid">
+    els.composerCatalogContainer.innerHTML = `
+    <div class="sku-grid">
       ${list
         .map((p) => {
           const qty = state.manifest[p.id] || 0;
           const price = getCartonPriceSar(p, qty || 1);
           const lineTotal = qty * price;
           return `
-        <article class="vip-sku-card">
-          <div class="vip-sku-media">
+        <article class="sku-card">
+          <div class="sku-media">
             <img src="${p.img}" alt="${p.title}" loading="lazy" />
-            <span class="vip-sku-code" dir="ltr">${p.skuCode}</span>
-            <span class="vip-sku-margin">هامش +${p.marginPct}%</span>
+            <span class="sku-code" dir="ltr">${p.skuCode}</span>
+            <span class="sku-margin">هامش +${p.marginPct}%</span>
           </div>
-          <div class="vip-sku-body">
+          <div class="sku-body">
+            <span class="sku-cat">${p.categoryName}</span>
             <h3>${p.title}</h3>
-            <div class="vip-sku-meta">${p.unitsPerCarton} ${p.unitLabel}/كرتون &bull; ${p.weightKg}</div>
-            <div class="vip-price-strip">
+            <div class="sku-meta">${p.unitsPerCarton} ${p.unitLabel}/كرتون &bull; ${p.weightKg}</div>
+            <div class="sku-prices">
               <div>
-                <span>كرتون جملة</span>
+                <span>الكرتون</span>
                 <strong>${formatMoney(price)}</strong>
               </div>
               <div>
@@ -370,17 +377,17 @@
                 <strong>${formatMoney(p.tier20Price)}</strong>
               </div>
               <div>
-                <span>تجزئة مقترح</span>
+                <span>التجزئة</span>
                 <strong>${formatMoney(p.suggestedRetail)}</strong>
               </div>
             </div>
-            <div class="vip-card-actions">
-              <div class="trade-stepper">
-                <button type="button" class="vip-qty-dec" data-id="${p.id}" aria-label="إنقاص">-</button>
+            <div class="sku-actions">
+              <div class="qty-stepper">
+                <button type="button" class="qty-dec" data-id="${p.id}" aria-label="إنقاص">-</button>
                 <span>${qty}</span>
-                <button type="button" class="vip-qty-inc" data-id="${p.id}" aria-label="زيادة">+</button>
+                <button type="button" class="qty-inc" data-id="${p.id}" aria-label="زيادة">+</button>
               </div>
-              <span class="vip-line-total">${qty > 0 ? formatMoney(lineTotal) : '0 كرتون'}</span>
+              <span class="line-total">${qty > 0 ? formatMoney(lineTotal) : '0 كرتون'}</span>
             </div>
           </div>
         </article>`;
@@ -389,57 +396,50 @@
     </div>`;
   }
 
-  function renderManifestPanel() {
-    const summary = computeAllocationTotals(state.manifest);
-
-    if (els.headerManifestCount) {
-      els.headerManifestCount.textContent = summary.totalCartons;
-    }
-
+  function renderSummaries() {
+    const summary = computeTotals(state.manifest);
+    const pct = Math.round(summary.tier.discount * 100);
     const progressPct = Math.min(100, Math.round((summary.subtotalSar / 25000) * 100));
-    if (els.manifestTierLabel) els.manifestTierLabel.textContent = summary.tier.label;
-    if (els.manifestTierRate) els.manifestTierRate.textContent = `${Math.round(summary.tier.discount * 100)}%`;
-    if (els.manifestTierFill) els.manifestTierFill.style.width = `${progressPct}%`;
+    const hint = getTierHint(summary.subtotalSar);
 
-    if (els.manifestTierNextHint) {
-      if (summary.subtotalSar < 5000) {
-        els.manifestTierNextHint.textContent = `أضف ${formatMoney(5000 - summary.subtotalSar)} لفتح خصم 6% + شحن مجاني.`;
-      } else if (summary.subtotalSar < 10000) {
-        els.manifestTierNextHint.textContent = `متبقي ${formatMoney(10000 - summary.subtotalSar)} للوصول إلى خصم المعارض 12%.`;
-      } else if (summary.subtotalSar < 25000) {
-        els.manifestTierNextHint.textContent = `متبقي ${formatMoney(25000 - summary.subtotalSar)} لتفعيل أقصى خصم للموزعين 18%.`;
-      } else {
-        els.manifestTierNextHint.textContent = 'تم تفعيل أقصى خصم تجاري (18%) مع أولوية التجهيز والشحن.';
-      }
-    }
+    if (els.headerCartCount) els.headerCartCount.textContent = summary.totalCartons;
+    if (els.tierActiveBadge) els.tierActiveBadge.textContent = summary.tier.label;
+    if (els.tierProgressHint) els.tierProgressHint.textContent = hint;
+    if (els.stripCartonsCount) els.stripCartonsCount.textContent = `${summary.totalCartons} كرتون`;
+    if (els.stripWeightTotal) els.stripWeightTotal.textContent = `${summary.totalWeightKg.toLocaleString('en-US')} كجم`;
+    if (els.stripNetPayable) els.stripNetPayable.textContent = formatMoney(summary.netPayableSar);
+    if (els.tierProgressFill) els.tierProgressFill.style.width = `${progressPct}%`;
 
-    // Weight & pallet load estimation (1 standard pallet ~ 750 kg)
-    const palletPct = Math.min(100, Math.round((summary.totalWeightKg / 1500) * 100));
-    if (els.manifestLoadText) {
-      els.manifestLoadText.textContent = `${summary.totalWeightKg.toLocaleString('en-US')} كجم • ${palletPct}% سعة شحنة`;
-    }
-    if (els.manifestLoadFill) {
-      els.manifestLoadFill.style.width = `${palletPct}%`;
-    }
+    // Drawer updates
+    if (els.drawerTierLabel) els.drawerTierLabel.textContent = summary.tier.label;
+    if (els.drawerTierPct) els.drawerTierPct.textContent = `${pct}%`;
+    if (els.drawerTierFill) els.drawerTierFill.style.width = `${progressPct}%`;
+    if (els.drawerTierHint) els.drawerTierHint.textContent = hint;
 
-    // Line items
-    if (els.manifestItemsList) {
-      if (summary.items.length === 0) {
-        els.manifestItemsList.innerHTML =
-          '<div class="manifest-empty">اختر باقة افتتاح جاهزة أو أضف كراتين من الأصناف لتجهيز المانيفست.</div>';
-      } else {
-        els.manifestItemsList.innerHTML = summary.items
+    if (summary.items.length === 0) {
+      if (els.drawerEmpty) els.drawerEmpty.hidden = false;
+      if (els.drawerItemsList) els.drawerItemsList.innerHTML = '';
+    } else {
+      if (els.drawerEmpty) els.drawerEmpty.hidden = true;
+      if (els.drawerItemsList) {
+        els.drawerItemsList.innerHTML = summary.items
           .map(
             (it) => `
-          <div class="manifest-line-item">
-            <div>
-              <strong>${it.product.title}</strong>
-              <small dir="ltr">${it.product.skuCode} &times; ${it.cartons} كرتون (${it.totalUnits} قطعة)</small>
+          <div class="drawer-item">
+            <div class="di-top">
+              <div>
+                <strong>${it.product.title}</strong>
+                <small dir="ltr">${it.product.skuCode} &bull; ${it.totalUnits} ${it.product.unitLabel}</small>
+              </div>
+              <button type="button" class="di-remove" data-remove-id="${it.product.id}">حذف</button>
             </div>
-            <div class="trade-stepper">
-              <button type="button" class="vip-qty-dec" data-id="${it.product.id}" aria-label="إنقاص">-</button>
-              <span>${it.cartons}</span>
-              <button type="button" class="vip-qty-inc" data-id="${it.product.id}" aria-label="زيادة">+</button>
+            <div class="di-bottom">
+              <div class="qty-stepper">
+                <button type="button" class="qty-dec" data-id="${it.product.id}" aria-label="إنقاص">-</button>
+                <span>${it.cartons}</span>
+                <button type="button" class="qty-inc" data-id="${it.product.id}" aria-label="زيادة">+</button>
+              </div>
+              <strong>${formatMoney(it.lineSubtotalSar)}</strong>
             </div>
           </div>`
           )
@@ -447,27 +447,22 @@
       }
     }
 
-    if (els.manifestCounts) {
-      els.manifestCounts.textContent = `${summary.items.length} صنف • ${summary.totalCartons} كرتون`;
-    }
-    if (els.manifestSubtotal) els.manifestSubtotal.textContent = formatMoney(summary.subtotalSar);
-    if (els.manifestDiscount) {
-      els.manifestDiscount.textContent = `- ${formatMoney(summary.discountSar)} (${Math.round(summary.tier.discount * 100)}%)`;
-    }
-    if (els.manifestNetPayable) els.manifestNetPayable.textContent = formatMoney(summary.netPayableSar);
-    if (els.manifestRetailRevenue) els.manifestRetailRevenue.textContent = formatMoney(summary.retailRevenueSar);
-    if (els.manifestProfitSummary) {
-      els.manifestProfitSummary.textContent = `${formatMoney(summary.netProfitSar)} (${summary.netMarginPct}%)`;
-    }
+    if (els.drawerCounts) els.drawerCounts.textContent = `${summary.totalCartons} كرتون (${summary.totalUnits} قطعة)`;
+    if (els.drawerWeight) els.drawerWeight.textContent = `${summary.totalWeightKg.toLocaleString('en-US')} كجم`;
+    if (els.drawerSubtotal) els.drawerSubtotal.textContent = formatMoney(summary.subtotalSar);
+    if (els.drawerDiscountPct) els.drawerDiscountPct.textContent = `${pct}%`;
+    if (els.drawerDiscount) els.drawerDiscount.textContent = `- ${formatMoney(summary.discountSar)}`;
+    if (els.drawerNetTotal) els.drawerNetTotal.textContent = formatMoney(summary.netPayableSar);
+    if (els.drawerProfit) els.drawerProfit.textContent = formatMoney(summary.netProfitSar);
   }
 
-  function renderOperationsAndFaq() {
-    if (els.vipStandardsGrid) {
-      els.vipStandardsGrid.innerHTML = (DATA.standards || [])
+  function renderStaticSections() {
+    if (els.standardsGrid) {
+      els.standardsGrid.innerHTML = (DATA.standards || [])
         .map(
           (s) => `
-        <div class="ops-std-card">
-          <div class="ops-std-icon" aria-hidden="true">${s.icon}</div>
+        <div class="std-card">
+          <div class="std-icon" aria-hidden="true">${s.icon}</div>
           <div>
             <strong>${s.name}</strong>
             <span>${s.desc}</span>
@@ -477,24 +472,24 @@
         .join('');
     }
 
-    if (els.vipProcessGrid) {
-      els.vipProcessGrid.innerHTML = (DATA.processSteps || [])
+    if (els.processGrid) {
+      els.processGrid.innerHTML = (DATA.processSteps || [])
         .map(
-          (step) => `
-        <article class="ops-step-card">
-          <span dir="ltr">${step.step}</span>
-          <h3>${step.title}</h3>
-          <p>${step.desc}</p>
+          (st) => `
+        <article class="process-card">
+          <span dir="ltr">${st.step}</span>
+          <h3>${st.title}</h3>
+          <p>${st.desc}</p>
         </article>`
         )
         .join('');
     }
 
-    if (els.vipFaqList) {
-      els.vipFaqList.innerHTML = (DATA.faqs || [])
+    if (els.faqGrid) {
+      els.faqGrid.innerHTML = (DATA.faqs || [])
         .map(
           (f) => `
-        <article class="vip-faq-card">
+        <article class="faq-card">
           <h3>${f.q}</h3>
           <p>${f.a}</p>
         </article>`
@@ -503,155 +498,128 @@
     }
   }
 
-  function populateProformaSheet() {
-    const summary = computeAllocationTotals(state.manifest);
+  function openDrawer() {
+    if (!els.quoteDrawer || !els.drawerBackdrop) return;
+    els.drawerBackdrop.hidden = false;
+    els.quoteDrawer.classList.add('open');
+    els.quoteDrawer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    if (!els.quoteDrawer || !els.drawerBackdrop) return;
+    els.quoteDrawer.classList.remove('open');
+    els.quoteDrawer.setAttribute('aria-hidden', 'true');
+    els.drawerBackdrop.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function adjustItem(skuId, delta) {
+    const next = Math.max(0, (state.manifest[skuId] || 0) + delta);
+    if (next === 0) delete state.manifest[skuId];
+    else state.manifest[skuId] = next;
+
+    state.activeAssortmentId = null;
+    if (els.activeAssortmentLabel) els.activeAssortmentLabel.textContent = 'تخصيص حر للأصناف';
+    renderAssortments();
+    renderCatalog();
+    renderSummaries();
+  }
+
+  function applyAssortment(assortId) {
+    const assort = OPENING_ASSORTMENTS.find((a) => a.id === assortId);
+    if (!assort) return;
+    state.activeAssortmentId = assort.id;
+    state.manifest = { ...assort.allocation };
+    if (els.activeAssortmentLabel) els.activeAssortmentLabel.textContent = assort.title;
+    renderAssortments();
+    renderCatalog();
+    renderSummaries();
+    showToast(`تم تطبيق تشكيلة (${assort.title}) بنجاح.`);
+  }
+
+  function buildWhatsappSummaryText() {
+    const summary = computeTotals(state.manifest);
     const cur = CURRENCIES[state.currency];
-    const company = (els.pfCompanyInput?.value || '').trim() || 'عميل التوريد المؤسسي';
-    const vat = (els.pfVatInput?.value || '').trim() || 'قيد التحديث';
-    const city = (els.pfCityInput?.value || '').trim() || 'غير محددة';
-
-    if (els.pfRefNumber) els.pfRefNumber.textContent = state.refCode;
-    if (els.pfDate) els.pfDate.textContent = new Date().toISOString().slice(0, 10);
-    if (els.pfCurrency) els.pfCurrency.textContent = cur.code;
-    if (els.pfCompanyDisplay) els.pfCompanyDisplay.textContent = company;
-    if (els.pfVatCityDisplay) {
-      els.pfVatCityDisplay.textContent = `المدينة: ${city} • السجل/الرقم الضريبي: ${vat}`;
-    }
-
-    if (els.pfTableBody) {
-      els.pfTableBody.innerHTML = summary.items
-        .map(
-          (it, idx) => `
-        <tr>
-          <td>${idx + 1}</td>
-          <td dir="ltr"><strong>${it.product.skuCode}</strong></td>
-          <td>${it.product.title}</td>
-          <td dir="ltr">${it.cartons}</td>
-          <td dir="ltr">${it.totalUnits}</td>
-          <td dir="ltr">${formatMoney(it.unitCartonPrice)}</td>
-          <td dir="ltr"><strong>${formatMoney(it.lineSubtotalSar)}</strong></td>
-          <td dir="ltr">${formatMoney(it.lineRetailSar)}</td>
-        </tr>`
-        )
-        .join('');
-    }
-
-    if (els.pfSubtotal) els.pfSubtotal.textContent = formatMoney(summary.subtotalSar);
-    if (els.pfTierPct) els.pfTierPct.textContent = `${Math.round(summary.tier.discount * 100)}%`;
-    if (els.pfDiscount) els.pfDiscount.textContent = `- ${formatMoney(summary.discountSar)}`;
-    if (els.pfNetPayable) els.pfNetPayable.textContent = formatMoney(summary.netPayableSar);
-    if (els.pfRetailRevenue) els.pfRetailRevenue.textContent = formatMoney(summary.retailRevenueSar);
-    if (els.pfNetMargin) {
-      els.pfNetMargin.textContent = `${formatMoney(summary.netProfitSar)} (${summary.netMarginPct}%)`;
-    }
-  }
-
-  function openProformaModal() {
-    const summary = computeAllocationTotals(state.manifest);
-    if (summary.items.length === 0) {
-      showToast('اختر باقة افتتاح أو أضف كراتين أولاً لإصدار عرض السعر الرسمي.');
-      return;
-    }
-    populateProformaSheet();
-    if (els.proformaBackdrop) {
-      els.proformaBackdrop.hidden = false;
-      document.body.style.overflow = 'hidden';
-    }
-  }
-
-  function closeProformaModal() {
-    if (els.proformaBackdrop) {
-      els.proformaBackdrop.hidden = true;
-      document.body.style.overflow = '';
-    }
-  }
-
-  function buildWhatsappText() {
-    const summary = computeAllocationTotals(state.manifest);
-    const cur = CURRENCIES[state.currency];
-    const company = (els.pfCompanyInput?.value || '').trim() || 'شريك توريد مؤسسي';
-    const vat = (els.pfVatInput?.value || '').trim() || 'غير مرفق';
-    const city = (els.pfCityInput?.value || '').trim() || 'غير محددة';
-    const presetObj = OPENING_PRESETS.find((p) => p.id === state.activePresetId);
+    const buyer = (els.buyerNameInput?.value || '').trim() || 'عميل جملة';
+    const city = (els.buyerCityInput?.value || '').trim() || 'غير محددة';
+    const assortObj = OPENING_ASSORTMENTS.find((a) => a.id === state.activeAssortmentId);
 
     const lines = [
-      'السلام عليكم إدارة كبار العملاء — دار الأواني للتجارة والجملة',
-      'اعتماد أمر توريد تنفيذي (الفئة الملكية VIP)',
-      `رقم المرجع: ${state.refCode}`,
+      'السلام عليكم فريق مبيعات دار الأواني للتجارة والجملة',
+      'بيان طلبية توريد وتجهيز معرض',
       '--------------------------------',
-      `المنشأة / المشتري: ${company}`,
-      `الرقم الضريبي / السجل: ${vat}`,
-      `المدينة / وجهة التسليم: ${city}`,
-      `الباقة / الوضع: ${presetObj ? presetObj.title : 'بناء حاوية مخصصة'}`,
+      `العميل / المعرض: ${buyer}`,
+      `المدينة / الوجهة: ${city}`,
+      `التشكيلة: ${assortObj ? assortObj.title : 'تشكيلة مخصصة'}`,
       `العملة: ${cur.code}`,
       '',
-      'بيان الأصناف (SKU):'
+      'تفاصيل الكراتين:'
     ];
 
     summary.items.forEach((it, idx) => {
       lines.push(
-        `${idx + 1}. [${it.product.skuCode}] ${it.product.title} — ${it.cartons} كرتون (${it.totalUnits} قطعة) = ${formatMoney(it.lineSubtotalSar)}`
+        `${idx + 1}. [${it.product.skuCode}] ${it.product.title} — ${it.cartons} كرتون (${it.totalUnits} ${it.product.unitLabel}) = ${formatMoney(it.lineSubtotalSar)}`
       );
     });
 
     lines.push('--------------------------------');
     lines.push(`إجمالي الكراتين: ${summary.totalCartons} كرتون (${summary.totalUnits} قطعة)`);
-    lines.push(`الوزن التقديري: ${summary.totalWeightKg} كجم`);
-    lines.push(`إجمالي الجملة: ${formatMoney(summary.subtotalSar)}`);
+    lines.push(`الوزن التقديري للشحن الجاف: ${summary.totalWeightKg} كجم`);
+    lines.push(`الإجمالي قبل الخصم: ${formatMoney(summary.subtotalSar)}`);
     lines.push(`خصم الشريحة (${Math.round(summary.tier.discount * 100)}%): - ${formatMoney(summary.discountSar)}`);
-    lines.push(`صافي الفاتورة المستحق: ${formatMoney(summary.netPayableSar)}`);
-    lines.push(`عائد التجزئة المتوقع: ${formatMoney(summary.retailRevenueSar)}`);
-    lines.push(`صافي ربح التاجر المتوقع: ${formatMoney(summary.netProfitSar)} (${summary.netMarginPct}%)`);
+    lines.push(`الصافي المستحق: ${formatMoney(summary.netPayableSar)}`);
+    lines.push(`صافي الربح المتوقع بالتجزئة: ${formatMoney(summary.netProfitSar)}`);
 
     return lines.join('\n');
   }
 
-  function dispatchVipWhatsapp() {
-    const summary = computeAllocationTotals(state.manifest);
+  function dispatchWhatsapp() {
+    const summary = computeTotals(state.manifest);
     if (summary.items.length === 0) {
-      showToast('قائمة التوريد فارغة. اختر باقة أو أضف أصنافاً أولاً.');
+      showToast('اختر تشكيلة أو أضف كراتين من الأصناف أولاً.');
       return;
     }
-    const text = buildWhatsappText();
-    const url = `https://wa.me/${WHOLESALE_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+    const url = `https://wa.me/${WHOLESALE_CONFIG.whatsappNumber}?text=${encodeURIComponent(buildWhatsappSummaryText())}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   }
 
-  function copyProformaToClipboard() {
-    const text = buildWhatsappText();
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard
-        .writeText(text)
-        .then(() => showToast('تم نسخ نص عرض السعر التجاري إلى الحافظة بنجاح.'))
-        .catch(() => showToast('تعذر النسخ التلقائي — يمكنك استخدام زر الطباعة أو واتساب.'));
-    } else {
-      showToast('المتصفح لا يدعم النسخ التلقائي.');
+  function populatePrintSheet() {
+    const summary = computeTotals(state.manifest);
+    const cur = CURRENCIES[state.currency];
+    const buyer = (els.buyerNameInput?.value || '').trim() || 'عميل جملة';
+    const city = (els.buyerCityInput?.value || '').trim() || 'غير محددة';
+
+    if (els.printDate) els.printDate.textContent = new Date().toISOString().slice(0, 10);
+    if (els.printCurrency) els.printCurrency.textContent = cur.code;
+    if (els.printBuyer) els.printBuyer.textContent = buyer;
+    if (els.printCity) els.printCity.textContent = city;
+
+    if (els.printTableBody) {
+      els.printTableBody.innerHTML = summary.items
+        .map(
+          (it, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td dir="ltr">${it.product.skuCode}</td>
+          <td>${it.product.title}</td>
+          <td>${it.cartons}</td>
+          <td>${it.totalUnits}</td>
+          <td dir="ltr">${formatMoney(it.unitCartonPrice)}</td>
+          <td dir="ltr">${formatMoney(it.lineSubtotalSar)}</td>
+        </tr>`
+        )
+        .join('');
     }
-  }
 
-  function adjustManifestItem(skuId, delta) {
-    const current = state.manifest[skuId] || 0;
-    const next = Math.max(0, current + delta);
-    if (next === 0) delete state.manifest[skuId];
-    else state.manifest[skuId] = next;
-
-    state.activePresetId = null;
-    if (els.activePresetName) els.activePresetName.textContent = 'تخصيص يدوي مفتوح';
-    renderPresets();
-    renderCatalogBuilder();
-    renderManifestPanel();
-  }
-
-  function applyPreset(presetId) {
-    const preset = OPENING_PRESETS.find((p) => p.id === presetId);
-    if (!preset) return;
-    state.activePresetId = preset.id;
-    state.manifest = { ...preset.allocation };
-    if (els.activePresetName) els.activePresetName.textContent = preset.title;
-    renderPresets();
-    renderCatalogBuilder();
-    renderManifestPanel();
-    showToast(`تمت تعبئة المانيفست تلقائياً بباقة (${preset.title}).`);
+    if (els.printTotals) {
+      els.printTotals.innerHTML = `
+        <div>الإجمالي قبل الخصم: <strong>${formatMoney(summary.subtotalSar)}</strong></div>
+        <div>خصم الشريحة (${Math.round(summary.tier.discount * 100)}%): <strong>- ${formatMoney(summary.discountSar)}</strong></div>
+        <div>الصافي المستحق: <strong>${formatMoney(summary.netPayableSar)}</strong></div>
+        <div>الوزن التقديري للشحن الجاف: <strong>${summary.totalWeightKg} كجم</strong></div>
+      `;
+    }
   }
 
   function bindEvents() {
@@ -662,19 +630,19 @@
         if (!CURRENCIES[cur]) return;
         state.currency = cur;
         document.querySelectorAll('.curr-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        renderPresets();
-        renderCatalogBuilder();
-        renderManifestPanel();
-        if (els.proformaBackdrop && !els.proformaBackdrop.hidden) populateProformaSheet();
+        renderCurrencyMilestones();
+        renderAssortments();
+        renderCatalog();
+        renderSummaries();
       });
     });
 
     // Mobile drawer
     if (els.mobileMenuBtn && els.mobileNav) {
       els.mobileMenuBtn.addEventListener('click', () => {
-        const open = !els.mobileNav.hidden;
-        els.mobileNav.hidden = open;
-        els.mobileMenuBtn.setAttribute('aria-expanded', String(!open));
+        const isOpen = !els.mobileNav.hidden;
+        els.mobileNav.hidden = isOpen;
+        els.mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
       });
       els.mobileNav.querySelectorAll('a').forEach((a) => {
         a.addEventListener('click', () => {
@@ -684,12 +652,41 @@
       });
     }
 
-    // Presets click
-    if (els.presetsGrid) {
-      els.presetsGrid.addEventListener('click', (e) => {
-        const btn = e.target.closest('.preset-btn');
+    // Department jump buttons
+    document.querySelectorAll('[data-jump-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.category = btn.dataset.jumpCat;
+        renderCategoryTabs();
+        renderCatalog();
+        document.getElementById('composer')?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Turnkey Assortment selection
+    if (els.assortmentsGrid) {
+      els.assortmentsGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.apply-assortment-btn');
         if (!btn) return;
-        applyPreset(btn.dataset.presetId);
+        applyAssortment(btn.dataset.assortId);
+      });
+    }
+
+    // Category tabs
+    if (els.composerCategoryTabs) {
+      els.composerCategoryTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.comp-cat-btn');
+        if (!btn) return;
+        state.category = btn.dataset.cat;
+        renderCategoryTabs();
+        renderCatalog();
+      });
+    }
+
+    // Search
+    if (els.composerSearchInput) {
+      els.composerSearchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderCatalog();
       });
     }
 
@@ -698,107 +695,113 @@
       btn.addEventListener('click', () => {
         state.viewMode = btn.dataset.view;
         document.querySelectorAll('.view-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        renderCatalogBuilder();
+        renderCatalog();
       });
     });
 
-    // Category tabs
-    if (els.vipCategoryTabs) {
-      els.vipCategoryTabs.addEventListener('click', (e) => {
-        const btn = e.target.closest('.vip-cat-btn');
-        if (!btn) return;
-        state.category = btn.dataset.cat;
-        renderCategoryTabs();
-        renderCatalogBuilder();
-      });
-    }
-
-    // Search
-    if (els.vipSearchInput) {
-      els.vipSearchInput.addEventListener('input', (e) => {
-        state.search = e.target.value;
-        renderCatalogBuilder();
-      });
-    }
-
-    // Catalog builder interactions (steppers + table numeric inputs)
-    if (els.vipCatalogContainer) {
-      els.vipCatalogContainer.addEventListener('click', (e) => {
-        const dec = e.target.closest('.vip-qty-dec');
-        const inc = e.target.closest('.vip-qty-inc');
-        if (dec) adjustManifestItem(dec.dataset.id, -1);
-        else if (inc) adjustManifestItem(inc.dataset.id, 1);
+    // Catalog grid & table controls
+    if (els.composerCatalogContainer) {
+      els.composerCatalogContainer.addEventListener('click', (e) => {
+        const dec = e.target.closest('.qty-dec');
+        const inc = e.target.closest('.qty-inc');
+        if (dec) adjustItem(dec.dataset.id, -1);
+        else if (inc) adjustItem(inc.dataset.id, 1);
       });
 
-      els.vipCatalogContainer.addEventListener('change', (e) => {
+      els.composerCatalogContainer.addEventListener('change', (e) => {
         const input = e.target.closest('.table-qty-input');
         if (!input) return;
         const id = input.dataset.tableQtyId;
         const val = Math.max(0, parseInt(input.value, 10) || 0);
         if (val === 0) delete state.manifest[id];
         else state.manifest[id] = val;
-        state.activePresetId = null;
-        if (els.activePresetName) els.activePresetName.textContent = 'تخصيص يدوي مفتوح';
-        renderPresets();
-        renderCatalogBuilder();
-        renderManifestPanel();
+        state.activeAssortmentId = null;
+        if (els.activeAssortmentLabel) els.activeAssortmentLabel.textContent = 'تخصيص حر للأصناف';
+        renderAssortments();
+        renderCatalog();
+        renderSummaries();
       });
     }
 
-    // Manifest panel steppers
-    if (els.manifestItemsList) {
-      els.manifestItemsList.addEventListener('click', (e) => {
-        const dec = e.target.closest('.vip-qty-dec');
-        const inc = e.target.closest('.vip-qty-inc');
-        if (dec) adjustManifestItem(dec.dataset.id, -1);
-        else if (inc) adjustManifestItem(inc.dataset.id, 1);
+    // Drawer controls
+    if (els.openDrawerBtn) els.openDrawerBtn.addEventListener('click', openDrawer);
+    if (els.openSummaryBtn) els.openSummaryBtn.addEventListener('click', openDrawer);
+    if (els.closeDrawerBtn) els.closeDrawerBtn.addEventListener('click', closeDrawer);
+    if (els.drawerBackdrop) els.drawerBackdrop.addEventListener('click', closeDrawer);
+
+    if (els.drawerItemsList) {
+      els.drawerItemsList.addEventListener('click', (e) => {
+        const dec = e.target.closest('.qty-dec');
+        const inc = e.target.closest('.qty-inc');
+        const rem = e.target.closest('.di-remove');
+        if (dec) adjustItem(dec.dataset.id, -1);
+        else if (inc) adjustItem(inc.dataset.id, 1);
+        else if (rem) {
+          delete state.manifest[rem.dataset.removeId];
+          state.activeAssortmentId = null;
+          if (els.activeAssortmentLabel) els.activeAssortmentLabel.textContent = 'تخصيص حر للأصناف';
+          renderAssortments();
+          renderCatalog();
+          renderSummaries();
+        }
       });
     }
 
-    if (els.clearManifestBtn) {
-      els.clearManifestBtn.addEventListener('click', () => {
+    if (els.clearDrawerBtn) {
+      els.clearDrawerBtn.addEventListener('click', () => {
         state.manifest = {};
-        state.activePresetId = null;
-        if (els.activePresetName) els.activePresetName.textContent = 'تخصيص يدوي مفتوح';
-        renderPresets();
-        renderCatalogBuilder();
-        renderManifestPanel();
-        showToast('تم تفريغ المانيفست.');
+        state.activeAssortmentId = null;
+        if (els.activeAssortmentLabel) els.activeAssortmentLabel.textContent = 'تخصيص حر للأصناف';
+        renderAssortments();
+        renderCatalog();
+        renderSummaries();
+        showToast('تم تفريغ ملخص الطلبية.');
       });
     }
 
-    // Modals & dispatches
-    if (els.openProformaModalBtn) els.openProformaModalBtn.addEventListener('click', openProformaModal);
-    if (els.headerProformaBtn) els.headerProformaBtn.addEventListener('click', openProformaModal);
-    if (els.closeProformaModalBtn) els.closeProformaModalBtn.addEventListener('click', closeProformaModal);
-    if (els.proformaBackdrop) {
-      els.proformaBackdrop.addEventListener('click', (e) => {
-        if (e.target === els.proformaBackdrop) closeProformaModal();
-      });
+    if (els.dispatchWhatsappBtn) {
+      els.dispatchWhatsappBtn.addEventListener('click', dispatchWhatsapp);
     }
 
-    [els.pfCompanyInput, els.pfVatInput, els.pfCityInput].forEach((inp) => {
-      if (inp) inp.addEventListener('input', populateProformaSheet);
-    });
-
-    if (els.printProformaBtn) {
-      els.printProformaBtn.addEventListener('click', () => {
-        populateProformaSheet();
+    if (els.printSummaryBtn) {
+      els.printSummaryBtn.addEventListener('click', () => {
+        if (Object.keys(state.manifest).length === 0) {
+          showToast('أضف أصنافاً أولاً لطباعة الملخص.');
+          return;
+        }
+        populatePrintSheet();
         window.print();
       });
     }
 
-    if (els.copyProformaBtn) els.copyProformaBtn.addEventListener('click', copyProformaToClipboard);
-    if (els.manifestWhatsappBtn) els.manifestWhatsappBtn.addEventListener('click', dispatchVipWhatsapp);
-    if (els.proformaWhatsappBtn) els.proformaWhatsappBtn.addEventListener('click', dispatchVipWhatsapp);
+    if (els.copySummaryBtn) {
+      els.copySummaryBtn.addEventListener('click', () => {
+        if (Object.keys(state.manifest).length === 0) {
+          showToast('أضف أصنافاً أولاً لنسخ البيان.');
+          return;
+        }
+        const text = buildWhatsappSummaryText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(text)
+            .then(() => showToast('تم نسخ بيان الكراتين والأسعار بنجاح.'))
+            .catch(() => showToast('تعذر النسخ التلقائي.'));
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+    });
   }
 
   function init() {
-    renderPresets();
+    renderCurrencyMilestones();
+    renderAssortments();
     renderCategoryTabs();
-    renderCatalogBuilder();
-    renderManifestPanel();
-    renderOperationsAndFaq();
+    renderCatalog();
+    renderSummaries();
+    renderStaticSections();
     bindEvents();
   }
 

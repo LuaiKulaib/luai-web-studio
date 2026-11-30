@@ -1,6 +1,6 @@
 /* =========================================================
-   style.css — حلويات وآيسكريم البطريق (الفئة الفاخرة Pro)
-   Design Identity: Patisserie Couture Boutique
+   style.css — حلويات وآيسكريم البطريق (مخبز ومعمل البطريق)
+   Design Identity: Warm Arabic Bakery & Gelato Salon
    Palette: Parisian Rose Cream (#FDF7F9)
             Velvet Berry Plum (#431026)
             Warm Champagne (#C98E4B)
@@ -24,7 +24,6 @@
   --radius-md: 14px;
   --radius-lg: 22px;
   --font-ar: 'Tajawal', sans-serif;
-  --font-serif: 'Cormorant Garamond', serif;
   --font-ui: 'Outfit', sans-serif;
 }
 
@@ -169,20 +168,33 @@ button, input, select {
   display: flex;
   flex-direction: column;
   line-height: 1.15;
+  min-width: 0;
+}
+
+.brand-ar-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-wrap: wrap;
+}
+
+.brand-ar-wordmark {
+  height: 22px;
+  width: auto;
+  object-fit: contain;
 }
 
 .brand-titles strong {
-  font-size: 1.06rem;
+  font-size: 1.02rem;
   font-weight: 800;
   color: var(--plum);
 }
 
 .brand-titles small {
-  font-family: var(--font-ui);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  font-family: var(--font-ar);
+  font-size: 0.74rem;
   color: var(--champagne-dark);
-  font-weight: 600;
+  font-weight: 700;
   margin-top: 2px;
 }
 
@@ -320,7 +332,9 @@ button, input, select {
   top: 0;
   right: 0;
   width: min(320px, 86vw);
-  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow-y: auto;
   background: var(--rose-cream);
   z-index: 100;
   padding: 1.5rem;
@@ -683,8 +697,8 @@ button, input, select {
 }
 
 .metric-val {
-  font-family: var(--font-serif);
-  font-size: 2.15rem;
+  font-family: var(--font-ui);
+  font-size: 2.05rem;
   font-weight: 700;
   color: #F4D2A4;
   line-height: 1.1;
@@ -1679,6 +1693,28 @@ button, input, select {
   border-bottom: 1px solid rgba(253, 247, 249, 0.12);
 }
 
+.footer-wordmark-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.footer-wordmark-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--rose-cream);
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-champagne);
+}
+
+.footer-wordmark-pill img {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+}
+
 .footer-lockup .brand-titles strong {
   color: var(--rose-cream);
 }
@@ -1763,7 +1799,8 @@ button, input, select {
   top: 0;
   left: 0;
   width: min(440px, 94vw);
-  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
   background: var(--rose-cream);
   z-index: 110;
   display: flex;
@@ -1779,13 +1816,14 @@ button, input, select {
 }
 
 .cart-head {
-  padding: 1.25rem 1.4rem;
+  padding: 1.1rem 1.35rem;
   background: var(--plum);
   color: var(--rose-cream);
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
+  flex-shrink: 0;
 }
 
 .cart-head h2 {
@@ -1800,8 +1838,9 @@ button, input, select {
 
 .cart-body {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
-  padding: 1.2rem 1.4rem;
+  padding: 1.1rem 1.35rem;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -2041,14 +2080,35 @@ button, input, select {
     flex-shrink: 0;
   }
 
+  .announcement-inner {
+    justify-content: center;
+    text-align: center;
+    gap: 0.45rem;
+  }
+
+  .announcement-meta {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
   .header-inner {
     flex-wrap: wrap;
     gap: 0.75rem;
   }
 
+  .brand-ar-wordmark {
+    height: 19px;
+  }
+
   .header-controls {
     width: 100%;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .currency-switcher {
+    flex-shrink: 0;
   }
 
   .curr-btn {
@@ -2056,7 +2116,25 @@ button, input, select {
     font-size: 0.7rem;
   }
 
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions > a {
+    width: 100%;
+  }
+
+  .preview-price-bar,
+  .menu-card-foot {
+    flex-wrap: wrap;
+  }
+
   .checkout-inputs {
     grid-template-columns: 1fr;
+  }
+
+  .cart-checkout-form {
+    padding: 0.9rem 1.15rem 1.05rem;
+    gap: 0.65rem;
   }
 }

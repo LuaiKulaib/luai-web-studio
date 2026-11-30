@@ -1,924 +1,642 @@
 /* =========================================================
-   app.js — مجموعة السعيد للتجارة والتبريد (الفئة الملكية VIP)
-   Identity: Global Holding Logistics Command & Tender Builder
+   app.js — مجموعة السعيد للتجارة والتبريد (البوابة المؤسسية التنفيذية)
+   Synced with Heritage Corporate Silk UI & Reconciled 3,038 / 302 Ledger
    ========================================================= */
 'use strict';
 
-const VIP_SVG = {
-  truck: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
-  cold: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/></svg>',
-  depot: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/></svg>',
-};
-
-const VIP_SCENES = [
-  {
-    key: 'chambers',
-    label: 'مخازن التبريد (-18°C)',
-    tag: 'COLD CHAIN COMMAND · HUB-01',
-    image: '../assets/images/warehouse.jpg',
-    alt: 'مخازن التبريد المركزية لمجموعة السعيد',
-    title: 'وحدات التخزين والتبريد المركزية — 20,650 طن متري',
-    desc: 'تحكم رقمي بدرجات التجميد -18°C والتبريد +4°C عبر مساحة مخازن تبلغ 31,000 متر مربع.',
-  },
-  {
-    key: 'reefers',
-    label: 'الأسطول المبرّد (270+)',
-    tag: 'FLEET DISPATCH · 270+ UNITS',
-    image: '../assets/images/truck.jpg',
-    alt: 'أسطول النقل المبرّد لمجموعة السعيد',
-    title: 'قوافل النقل المبرّد عبر المحافظات — أكثر من 270 شاحنة',
-    desc: 'ربط يومي متصل بين الموانئ البحرية والمستودعات الرئيسية في صنعاء وعدن والحديدة وتعز والمكلا وإب.',
-  },
-  {
-    key: 'wholesale',
-    label: 'التموين والجملة (432)',
-    tag: 'WHOLESALE MATRIX · 70% COVERAGE',
-    image: '../assets/images/logistics.jpg',
-    alt: 'خدمات اللوجستيات والتوريد المؤسسي',
-    title: 'شبكة تجار الجملة والوكلاء — 432 تاجر و302 وكيل',
-    desc: 'مزيج استراتيجي يغطي 70% من السوق اليمني بواقع 40% توزيعاً مباشراً و30% عبر الوكلاء المعتمدين.',
-  },
-  {
-    key: 'deals',
-    label: 'الاتفاقيات الكبرى',
-    tag: 'STRATEGIC CONTRACTS · 2026',
-    image: '../assets/images/deal.jpg',
-    alt: 'اتفاقيات التوريد الاستراتيجية لمجموعة السعيد',
-    title: 'عقود توريد ومناقصات مؤسسية مضمونة المخزون',
-    desc: 'اتفاقيات استراتيجية طويلة الأجل لتأمين السلع المجمدة والأساسية للمنظمات والأسواق الكبرى.',
-  },
-  {
-    key: 'retail',
-    label: 'التوسّع في التجزئة (50%+)',
-    tag: 'RETAIL EXPANSION · 2,606 OUTLETS',
-    image: '../assets/images/supermarket.jpg',
-    alt: 'انتشار مجموعة السعيد في قطاع التجزئة والسوبرماركت',
-    title: 'حضور مباشر في 26 منفذ فئة (أ) و230 منفذ فئة (ب)',
-    desc: 'تجاوزت مشاركتنا في قطاع التجزئة والسوبرماركت 50% من المبيعات منذ عام 2020.',
-  },
-];
-
-const VIP_DEPOTS = {
-  'صنعاء': {
-    code: 'HUB-SAN-01',
-    role: 'مركز القيادة الرئيسية والتوزيع الإقليمي',
-    capacityMt: '6,200 MT',
-    areaSqm: '9,200 م²',
-    fleetUnits: '82 شاحنة وقاطرة مبرّدة',
-    channels: '9 فئة (أ) · 78 فئة (ب) · 148 تاجر جملة',
-    sla: '4 - 6 ساعات حضرياً / 24 ساعة للمحيط',
-    agents: '92 وكيل رئيسي وفرعي',
-  },
-  'عدن': {
-    code: 'HUB-ADE-02',
-    role: 'بوابة الاستيراد البحرية الجنوبية والتخليص',
-    capacityMt: '4,800 MT',
-    areaSqm: '7,400 م²',
-    fleetUnits: '64 شاحنة وقاطرة مبرّدة',
-    channels: '6 فئة (أ) · 54 فئة (ب) · 104 تاجر جملة',
-    sla: '3 - 5 ساعات من الميناء / نفس اليوم إقليمياً',
-    agents: '68 وكيل رئيسي وفرعي',
-  },
-  'الحديدة': {
-    code: 'HUB-HOD-03',
-    role: 'محطة الميناء الغربي ومنصة الترحيل المباشر',
-    capacityMt: '4,150 MT',
-    areaSqm: '6,100 م²',
-    fleetUnits: '52 شاحنة وقاطرة مبرّدة',
-    channels: '3 فئة (أ) · 28 فئة (ب) · 66 تاجر جملة',
-    sla: '3 - 6 ساعات محلياً / قوافل يومية للمرتفعات',
-    agents: '48 وكيل رئيسي وفرعي',
-  },
-  'تعز': {
-    code: 'HUB-TAZ-04',
-    role: 'المركز التجاري للقطاع الأوسط والتجزئة',
-    capacityMt: '2,300 MT',
-    areaSqm: '3,400 م²',
-    fleetUnits: '34 شاحنة وقاطرة مبرّدة',
-    channels: '4 فئة (أ) · 32 فئة (ب) · 52 تاجر جملة',
-    sla: '6 - 10 ساعات داخل المحافظة والمديريات',
-    agents: '40 وكيل رئيسي وفرعي',
-  },
-  'المكلا': {
-    code: 'HUB-MKL-05',
-    role: 'المحور الشرقي لإمداد حضرموت والوادي',
-    capacityMt: '1,750 MT',
-    areaSqm: '2,700 م²',
-    fleetUnits: '24 شاحنة وقاطرة مبرّدة',
-    channels: '2 فئة (أ) · 20 فئة (ب) · 34 تاجر جملة',
-    sla: '6 - 12 ساعة للساحل / 24 ساعة للوادي',
-    agents: '28 وكيل رئيسي وفرعي',
-  },
-  'إب': {
-    code: 'HUB-IBB-06',
-    role: 'مركز الإمداد المبرّد للمنطقة الوسطى',
-    capacityMt: '1,450 MT',
-    areaSqm: '2,200 م²',
-    fleetUnits: '20 شاحنة وقاطرة مبرّدة',
-    channels: '2 فئة (أ) · 18 فئة (ب) · 28 تاجر جملة',
-    sla: '4 - 8 ساعات داخل المحافظة والمحيط',
-    agents: '26 وكيل رئيسي وفرعي',
-  },
-};
-
-const BUYER_SEGMENTS = [
-  { id: 'ngo', label: 'المنظمات الدولية والإنسانية (NGOs)' },
-  { id: 'supermarket', label: 'سلاسل السوبرماركت الكبرى (فئة أ/ب)' },
-  { id: 'hotel', label: 'مجموعات الفنادق والضيافة والتموين' },
-  { id: 'distributor', label: 'الوكلاء الرئيسيون وكبار الموزعين' },
-];
-
-const DIVISION_SPECS = [
-  {
-    en: 'AL-ASALA',
-    name: 'الأصالة للدواجن',
-    cat: 'دواجن ولحوم مجمدة',
-    regimeKey: 'frozen',
-    regimeLabel: '-18°C Frozen',
-    fullPallets: 22,
-    fullMt: 24.0,
-    partialPallets: 11,
-    partialMt: 12.0,
-  },
-  {
-    en: 'GREEN MEADOW',
-    name: 'المراعي الخضراء',
-    cat: 'أجبان وزبدة طبيعية',
-    regimeKey: 'chilled',
-    regimeLabel: '+4°C Chilled',
-    fullPallets: 20,
-    fullMt: 18.5,
-    partialPallets: 10,
-    partialMt: 9.25,
-  },
-  {
-    en: 'PALM OIL',
-    name: 'نخلة التموين',
-    cat: 'زيوت طبخ ونباتية',
-    regimeKey: 'ambient',
-    regimeLabel: '+18°C Ambient',
-    fullPallets: 24,
-    fullMt: 21.6,
-    partialPallets: 12,
-    partialMt: 10.8,
-  },
-  {
-    en: 'SANABEL',
-    name: 'سنابل السعيد',
-    cat: 'أرز وسكر ومعكرونة',
-    regimeKey: 'ambient',
-    regimeLabel: '+18°C Ambient',
-    fullPallets: 24,
-    fullMt: 25.0,
-    partialPallets: 12,
-    partialMt: 12.5,
-  },
-  {
-    en: 'QUTOUF',
-    name: 'قطوف المجمدة',
-    cat: 'خضروات وفواكه مجمدة',
-    regimeKey: 'frozen',
-    regimeLabel: '-18°C Frozen',
-    fullPallets: 22,
-    fullMt: 20.0,
-    partialPallets: 11,
-    partialMt: 10.0,
-  },
-  {
-    en: 'DELTA SEA',
-    name: 'دلتا البحرية',
-    cat: 'أسماك ومأكولات بحرية',
-    regimeKey: 'frozen',
-    regimeLabel: '-18°C Frozen',
-    fullPallets: 20,
-    fullMt: 22.0,
-    partialPallets: 10,
-    partialMt: 11.0,
-  },
-];
-
-const PRESET_ALLOCATIONS = {
-  ngo: {
-    segment: 'ngo',
-    items: {
-      'AL-ASALA': { full: 1, partial: 0 },
-      'GREEN MEADOW': { full: 0, partial: 1 },
-      'PALM OIL': { full: 1, partial: 1 },
-      'SANABEL': { full: 2, partial: 0 },
-      'QUTOUF': { full: 0, partial: 0 },
-      'DELTA SEA': { full: 0, partial: 0 },
-    },
-  },
-  supermarket: {
-    segment: 'supermarket',
-    items: {
-      'AL-ASALA': { full: 1, partial: 1 },
-      'GREEN MEADOW': { full: 1, partial: 0 },
-      'PALM OIL': { full: 0, partial: 1 },
-      'SANABEL': { full: 1, partial: 0 },
-      'QUTOUF': { full: 0, partial: 1 },
-      'DELTA SEA': { full: 0, partial: 1 },
-    },
-  },
-  hotel: {
-    segment: 'hotel',
-    items: {
-      'AL-ASALA': { full: 1, partial: 0 },
-      'GREEN MEADOW': { full: 0, partial: 1 },
-      'PALM OIL': { full: 0, partial: 1 },
-      'SANABEL': { full: 0, partial: 1 },
-      'QUTOUF': { full: 0, partial: 1 },
-      'DELTA SEA': { full: 1, partial: 0 },
-    },
-  },
-};
-
-const vipState = {
-  sceneIndex: 0,
-  activeCity: 'صنعاء',
-  buyerSegment: 'ngo',
-  targetDepot: 'صنعاء',
-  allocations: {},
-  tenderRef: `ALS-VIP-2026-${Math.floor(1000 + Math.random() * 9000)}`,
-};
-
-DIVISION_SPECS.forEach(d => {
-  vipState.allocations[d.en] = { full: 0, partial: 0 };
-});
-// Initialize with an active baseline allocation so users immediately experience live telemetry
-vipState.allocations['AL-ASALA'] = { full: 1, partial: 0 };
-vipState.allocations['SANABEL'] = { full: 1, partial: 1 };
-
-function computeTotals() {
-  let fullContainers = 0;
-  let partialContainers = 0;
-  let pallets = 0;
-  let totalMt = 0;
-  const regimeMt = { frozen: 0, chilled: 0, ambient: 0 };
-  const rows = [];
-
-  DIVISION_SPECS.forEach(d => {
-    const qty = vipState.allocations[d.en] || { full: 0, partial: 0 };
-    const divPallets = qty.full * d.fullPallets + qty.partial * d.partialPallets;
-    const divMt = qty.full * d.fullMt + qty.partial * d.partialMt;
-
-    fullContainers += qty.full;
-    partialContainers += qty.partial;
-    pallets += divPallets;
-    totalMt += divMt;
-    regimeMt[d.regimeKey] += divMt;
-
-    if (qty.full > 0 || qty.partial > 0) {
-      rows.push({
-        ...d,
-        full: qty.full,
-        partial: qty.partial,
-        pallets: divPallets,
-        mt: divMt,
-      });
-    }
-  });
-
-  const trucksNeeded = totalMt > 0 ? Math.max(1, Math.ceil(totalMt / 22)) : 0;
-  return { fullContainers, partialContainers, pallets, totalMt, regimeMt, trucksNeeded, rows };
-}
-
-function initHeroViewport() {
-  const pillsEl = document.getElementById('vip-scene-pills');
-  const imgEl = document.getElementById('vip-hero-img');
-  const tagEl = document.getElementById('vp-tag');
-  const titleEl = document.getElementById('vp-title');
-  const descEl = document.getElementById('vp-desc');
-  if (!pillsEl) return;
-
-  function showScene(idx) {
-    vipState.sceneIndex = idx;
-    const s = VIP_SCENES[idx] || VIP_SCENES[0];
-    if (imgEl) {
-      imgEl.src = s.image;
-      imgEl.alt = s.alt;
-    }
-    if (tagEl) tagEl.textContent = s.tag;
-    if (titleEl) titleEl.textContent = s.title;
-    if (descEl) descEl.textContent = s.desc;
-
-    pillsEl.querySelectorAll('.scene-pill').forEach((btn, i) => {
-      btn.classList.toggle('is-active', i === idx);
-      btn.setAttribute('aria-selected', String(i === idx));
-    });
-  }
-
-  pillsEl.innerHTML = VIP_SCENES.map((s, idx) => `
-    <button type="button" class="scene-pill ${idx === 0 ? 'is-active' : ''}" data-scene="${idx}" role="tab" aria-selected="${idx === 0}">
-      ${s.label}
-    </button>
-  `).join('');
-
-  pillsEl.addEventListener('click', e => {
-    const btn = e.target.closest('.scene-pill');
-    if (!btn) return;
-    showScene(Number(btn.dataset.scene));
-  });
-
-  showScene(0);
-}
-
-function renderCityTelemetryPanel(city) {
-  vipState.activeCity = city;
-  const tabsEl = document.getElementById('vip-city-tabs');
-  const panelEl = document.getElementById('vip-city-panel');
-  if (!panelEl) return;
-
-  const info = VIP_DEPOTS[city] || VIP_DEPOTS['صنعاء'];
-
-  if (tabsEl) {
-    tabsEl.querySelectorAll('.gov-tab').forEach(tab => {
-      const active = tab.dataset.city === city;
-      tab.classList.toggle('is-active', active);
-      tab.setAttribute('aria-selected', String(active));
-    });
-  }
-
-  panelEl.innerHTML = `
-    <div class="gov-panel-head">
-      <div>
-        <h3>${city} — ${info.role}</h3>
-        <p>رمز المركز اللوجستي: <span class="num-font">${info.code}</span> · شبكة الوكلاء: ${info.agents}</p>
-      </div>
-      <button type="button" class="btn-gold-outline" id="sync-city-to-builder" style="display:inline-flex;">
-        <span>تعيين ${city} كمستودع تسليم بالمناقصة</span>
-      </button>
-    </div>
-
-    <div class="gov-metrics-grid">
-      <div class="gov-stat">
-        <span>السعة التبريدية</span>
-        <strong class="num-font">${info.capacityMt}</strong>
-        <small>ضمن 20,650 طن متري</small>
-      </div>
-      <div class="gov-stat">
-        <span>مساحة المخازن</span>
-        <strong class="num-font">${info.areaSqm}</strong>
-        <small>ضمن 31,000 متر مربع</small>
-      </div>
-      <div class="gov-stat">
-        <span>الأسطول المبرّد</span>
-        <strong>${info.fleetUnits}</strong>
-        <small>تجهيز -18°C و +4°C</small>
-      </div>
-      <div class="gov-stat">
-        <span>قنوات التوزيع النشطة</span>
-        <strong style="font-size:0.94rem;">${info.channels}</strong>
-        <small>تزويد مباشر يومي</small>
-      </div>
-      <div class="gov-stat">
-        <span>زمن التوصيل المعتمد</span>
-        <strong style="font-size:0.94rem;">${info.sla}</strong>
-        <small>معيار التزام الإمداد</small>
-      </div>
-    </div>
-  `;
-
-  const syncBtn = document.getElementById('sync-city-to-builder');
-  if (syncBtn) {
-    syncBtn.addEventListener('click', () => {
-      vipState.targetDepot = city;
-      renderDepotPills();
-      updateConsoleTelemetry();
-      document.getElementById('tender-builder')?.scrollIntoView({ behavior: 'smooth' });
-    });
-  }
-}
-
-function initCityMatrix() {
-  const tabsEl = document.getElementById('vip-city-tabs');
-  if (!tabsEl || typeof TRADE_DATA === 'undefined') return;
-
-  tabsEl.innerHTML = TRADE_DATA.cities.map(c => {
-    const info = VIP_DEPOTS[c];
-    return `
-      <button type="button" class="gov-tab ${c === vipState.activeCity ? 'is-active' : ''}" data-city="${c}" role="tab" aria-selected="${c === vipState.activeCity}">
-        <strong>${c}</strong>
-        <small>${info ? info.capacityMt : ''}</small>
-      </button>
-    `;
-  }).join('');
-
-  tabsEl.addEventListener('click', e => {
-    const tab = e.target.closest('.gov-tab');
-    if (!tab) return;
-    renderCityTelemetryPanel(tab.dataset.city);
-  });
-
-  renderCityTelemetryPanel(vipState.activeCity);
-}
-
-function renderBuyerSegments() {
-  const el = document.getElementById('vip-buyer-segments');
-  if (!el) return;
-  el.innerHTML = BUYER_SEGMENTS.map(seg => `
-    <button type="button" class="seg-pill ${seg.id === vipState.buyerSegment ? 'is-active' : ''}" data-seg="${seg.id}">
-      ${seg.label}
-    </button>
-  `).join('');
-}
-
-function renderDepotPills() {
-  const el = document.getElementById('vip-depot-pills');
-  if (!el || typeof TRADE_DATA === 'undefined') return;
-  el.innerHTML = TRADE_DATA.cities.map(c => `
-    <button type="button" class="depot-pill ${c === vipState.targetDepot ? 'is-active' : ''}" data-depot="${c}">
-      ${c}
-    </button>
-  `).join('');
-}
-
-function renderDivisionsGrid() {
-  const grid = document.getElementById('vip-division-grid');
-  if (!grid) return;
-
-  grid.innerHTML = DIVISION_SPECS.map(d => {
-    const qty = vipState.allocations[d.en] || { full: 0, partial: 0 };
-    const subPallets = qty.full * d.fullPallets + qty.partial * d.partialPallets;
-    const subMt = qty.full * d.fullMt + qty.partial * d.partialMt;
-    const hasQty = qty.full > 0 || qty.partial > 0;
-
-    return `
-      <article class="division-card ${hasQty ? 'has-qty' : ''}" data-div-card="${d.en}">
-        <div>
-          <div class="div-head">
-            <span class="div-code">${d.en}</span>
-            <span class="div-regime">${d.regimeLabel}</span>
-          </div>
-          <div class="div-title">
-            <h3>${d.name}</h3>
-            <p>${d.cat}</p>
-          </div>
-          <div class="div-spec-line">
-            حاوية 40 قدم: <span class="num-font">${d.fullPallets}</span> باليت (<span class="num-font">${d.fullMt} MT</span>) · جزئي: <span class="num-font">${d.partialPallets}</span> باليت (<span class="num-font">${d.partialMt} MT</span>)
-          </div>
-        </div>
-
-        <div class="stepper-row">
-          <div class="stepper-box">
-            <span>حاوية كاملة (40ft)</span>
-            <div class="stepper-ctrl">
-              <button type="button" class="step-btn" data-div="${d.en}" data-kind="full" data-delta="-1" aria-label="إنقاص حاوية كاملة ${d.name}">-</button>
-              <span class="step-val">${qty.full}</span>
-              <button type="button" class="step-btn" data-div="${d.en}" data-kind="full" data-delta="1" aria-label="زيادة حاوية كاملة ${d.name}">+</button>
-            </div>
-          </div>
-
-          <div class="stepper-box">
-            <span>تخصيص جزئي (نصف)</span>
-            <div class="stepper-ctrl">
-              <button type="button" class="step-btn" data-div="${d.en}" data-kind="partial" data-delta="-1" aria-label="إنقاص حاوية جزئية ${d.name}">-</button>
-              <span class="step-val">${qty.partial}</span>
-              <button type="button" class="step-btn" data-div="${d.en}" data-kind="partial" data-delta="1" aria-label="زيادة حاوية جزئية ${d.name}">+</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="div-subtotal">
-          <span>مخصص هذا القسم:</span>
-          <strong class="num-font">${subPallets} باليت · ${subMt.toFixed(1)} MT</strong>
-        </div>
-      </article>
-    `;
-  }).join('');
-}
-
-function updateConsoleTelemetry() {
-  const totals = computeTotals();
-
-  const headerTon = document.getElementById('vip-header-tonnage');
-  const depotLbl = document.getElementById('console-depot-label');
-  const sumFull = document.getElementById('sum-full');
-  const sumPartial = document.getElementById('sum-partial');
-  const sumPallets = document.getElementById('sum-pallets');
-  const sumTonnage = document.getElementById('sum-tonnage');
-  const sumTrucks = document.getElementById('sum-trucks');
-  const splitText = document.getElementById('split-summary-text');
-
-  const barFrozen = document.getElementById('bar-frozen');
-  const barChilled = document.getElementById('bar-chilled');
-  const barAmbient = document.getElementById('bar-ambient');
-  const mtFrozen = document.getElementById('mt-frozen');
-  const mtChilled = document.getElementById('mt-chilled');
-  const mtAmbient = document.getElementById('mt-ambient');
-
-  if (headerTon) headerTon.textContent = `${totals.totalMt.toFixed(1)} MT`;
-  if (depotLbl) depotLbl.textContent = `مستودع ${vipState.targetDepot}`;
-  if (sumFull) sumFull.textContent = String(totals.fullContainers);
-  if (sumPartial) sumPartial.textContent = String(totals.partialContainers);
-  if (sumPallets) sumPallets.textContent = String(totals.pallets);
-  if (sumTonnage) sumTonnage.textContent = totals.totalMt.toFixed(1);
-  if (sumTrucks) sumTrucks.textContent = `${totals.trucksNeeded} شاحنة / قاطرة مبرّدة`;
-  if (splitText) splitText.textContent = `${totals.totalMt.toFixed(1)} MT`;
-
-  const denom = totals.totalMt > 0 ? totals.totalMt : 1;
-  if (barFrozen) barFrozen.style.width = `${((totals.regimeMt.frozen / denom) * 100).toFixed(1)}%`;
-  if (barChilled) barChilled.style.width = `${((totals.regimeMt.chilled / denom) * 100).toFixed(1)}%`;
-  if (barAmbient) barAmbient.style.width = `${((totals.regimeMt.ambient / denom) * 100).toFixed(1)}%`;
-
-  if (mtFrozen) mtFrozen.textContent = totals.regimeMt.frozen.toFixed(1);
-  if (mtChilled) mtChilled.textContent = totals.regimeMt.chilled.toFixed(1);
-  if (mtAmbient) mtAmbient.textContent = totals.regimeMt.ambient.toFixed(1);
-}
-
-function buildTenderManifestData() {
-  const totals = computeTotals();
-  const segObj = BUYER_SEGMENTS.find(s => s.id === vipState.buyerSegment) || BUYER_SEGMENTS[0];
-  const depotInfo = VIP_DEPOTS[vipState.targetDepot] || VIP_DEPOTS['صنعاء'];
-
-  const orgName = (document.getElementById('vip-org-name')?.value || '').trim();
-  const contactPerson = (document.getElementById('vip-contact-person')?.value || '').trim();
-  const orgPhone = (document.getElementById('vip-org-phone')?.value || '').trim();
-  const schedule = document.getElementById('vip-schedule')?.value || 'توريد عاجل خلال 72 ساعة';
-  const notes = (document.getElementById('vip-tender-notes')?.value || '').trim();
-
-  return {
-    ref: vipState.tenderRef,
-    date: new Date().toISOString().slice(0, 10),
-    segmentLabel: segObj.label,
-    depotCity: vipState.targetDepot,
-    depotCode: depotInfo.code,
-    depotSla: depotInfo.sla,
-    orgName: orgName || 'جهة مؤسسية / شريك تجاري (غير محدد بعد)',
-    contactPerson: contactPerson || 'إدارة المشتريات والمناقصات',
-    orgPhone: orgPhone || 'لم يُدرج بعد',
-    schedule,
-    notes: notes || 'تطبق معايير سلسلة التبريد المعتمدة (-18°C / +4°C / +18°C) أثناء الاستلام والتفريغ.',
-    totals,
+(function () {
+  const ICONS = {
+    truck: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
+    cold: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/></svg>',
+    depot: '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/></svg>',
+    supermarket: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/><path d="M9 21V13h6v8"/></svg>',
+    shop: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M2 10l2-6h16l2 6"/><path d="M9 20v-6h6v6"/></svg>',
+    warehouseTruck: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="14" height="10" rx="1.5"/><path d="M16 11h4l2 3v3h-6"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg>',
+    retailer: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+    handshakeCheck: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>',
+    handshake: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    plus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+    check: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+    x: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
   };
-}
 
-function buildTenderPlainText(manifest) {
-  const lines = [
-    'وثيقة تخصيص توريد ومناقصة مؤسسية — مجموعة السعيد للتجارة والتبريد (الفئة الملكية VIP)',
-    '============================================================',
-    `المرجع: ${manifest.ref} | التاريخ: ${manifest.date}`,
-    `تصنيف الجهة: ${manifest.segmentLabel}`,
-    `اسم الجهة: ${manifest.orgName}`,
-    `المفوض بالتوقيع: ${manifest.contactPerson} | الهاتف: ${manifest.orgPhone}`,
-    `مستودع التسليم: ${manifest.depotCity} (${manifest.depotCode})`,
-    `زمن الاستجابة المعتمد: ${manifest.depotSla}`,
-    `جدول التسليم: ${manifest.schedule}`,
-    '------------------------------------------------------------',
-    'تفاصيل تخصيص الحاويات والأقسام:',
+  const HUB_DOSSIERS = [
+    {
+      city: 'صنعاء',
+      code: 'HUB-SAN-01',
+      title: 'مركز القيادة الرئيسية والتوزيع الإقليمي',
+      capacity: '6,200 طن متري',
+      area: '9,200 م²',
+      fleet: '82 شاحنة مبرّدة',
+      outlets: '9 فئة (أ) · 78 فئة (ب) · 148 جملة · 710 تجزئة',
+      agents: '92 وكيل رئيسي وفرعي',
+      dispatch: 'توزيع يومي — 4 إلى 6 ساعات داخل الأمانة',
+      zone: 'المنطقة الصناعية — شارع تعز، صنعاء',
+      phone: '01-442810',
+    },
+    {
+      city: 'عدن',
+      code: 'HUB-ADE-02',
+      title: 'بوابة الاستيراد البحرية الجنوبية والتخليص',
+      capacity: '4,800 طن متري',
+      area: '7,400 م²',
+      fleet: '64 شاحنة مبرّدة',
+      outlets: '6 فئة (أ) · 54 فئة (ب) · 104 جملة · 520 تجزئة',
+      agents: '68 وكيل رئيسي وفرعي',
+      dispatch: 'تفريغ ميناء مباشر — تغطية يومية لمحافظات الجنوب',
+      zone: 'المنطقة الحرة — المنصورة، عدن',
+      phone: '02-345920',
+    },
+    {
+      city: 'تعز',
+      code: 'HUB-TAZ-04',
+      title: 'مركز التوزيع التجاري للقطاع الأوسط',
+      capacity: '2,300 طن متري',
+      area: '3,400 م²',
+      fleet: '34 شاحنة مبرّدة',
+      outlets: '4 فئة (أ) · 32 فئة (ب) · 52 جملة · 340 تجزئة',
+      agents: '40 وكيل رئيسي وفرعي',
+      dispatch: 'جداول يومية لمدينة تعز والحوبان والمديريات',
+      zone: 'الحوبان — الطريق التجاري، تعز',
+      phone: '04-261530',
+    },
+    {
+      city: 'الحديدة',
+      code: 'HUB-HOD-03',
+      title: 'محطة الميناء الغربي ومنصة الترحيل للمرتفعات',
+      capacity: '4,150 طن متري',
+      area: '6,100 م²',
+      fleet: '52 شاحنة مبرّدة',
+      outlets: '3 فئة (أ) · 28 فئة (ب) · 66 جملة · 360 تجزئة',
+      agents: '48 وكيل رئيسي وفرعي',
+      dispatch: 'رحلات مبرّدة متواصلة للساحل الغربي والمرتفعات',
+      zone: 'طريق الميناء التجاري، الحديدة',
+      phone: '03-218740',
+    },
+    {
+      city: 'المكلا',
+      code: 'HUB-MKX-05',
+      title: 'الفرع الشرقي — حضرموت الساحل والوادي',
+      capacity: '1,900 طن متري',
+      area: '2,800 م²',
+      fleet: '22 شاحنة مبرّدة',
+      outlets: '2 فئة (أ) · 22 فئة (ب) · 36 جملة · 230 تجزئة',
+      agents: '30 وكيل رئيسي وفرعي',
+      dispatch: 'خط إمداد شرقي منتظم للمكلا وسيئون والشحر',
+      zone: 'منطقة خلف التجارية، المكلا',
+      phone: '05-308410',
+    },
+    {
+      city: 'إب',
+      code: 'HUB-IBB-06',
+      title: 'مركز التوزيع للمنطقة الوسطى والمرتفعات',
+      capacity: '1,300 طن متري',
+      area: '2,100 م²',
+      fleet: '16 شاحنة مبرّدة',
+      outlets: '2 فئة (أ) · 16 فئة (ب) · 26 جملة · 190 تجزئة',
+      agents: '24 وكيل رئيسي وفرعي',
+      dispatch: 'توزيع محلي يومي يغطي إب ويريم والمديريات',
+      zone: 'الدائري الغربي — المنطقة التجارية، إب',
+      phone: '04-409280',
+    },
   ];
 
-  manifest.totals.rows.forEach((r, idx) => {
-    lines.push(
-      `${idx + 1}. ${r.name} (${r.en}) [${r.regimeLabel}]: ${r.full} حاوية كاملة + ${r.partial} جزئية = ${r.pallets} باليت (${r.mt.toFixed(1)} MT)`
-    );
-  });
+  const DIVISIONS = [
+    {
+      key: 'asala',
+      zone: 'frozen',
+      temp: '-18°C تجميد',
+      name: 'الأصالة للدواجن',
+      en: 'AL-ASALA POULTRY',
+      cat: 'دواجن ولحوم مجمدة مستوردة',
+      color: '#8B1A2B',
+      origin: 'البرازيل وأوروبا · ذبح حلال معتمد',
+      pack: 'دجاج كامل (900–1300 جم) · قطع ومفروم',
+      clients: 'الأسواق المركزية · الفنادق · التموين الحكومي',
+    },
+    {
+      key: 'meadow',
+      zone: 'chilled',
+      temp: '+2°C / +4°C تبريد',
+      name: 'المراعي الخضراء',
+      en: 'GREEN MEADOW DAIRY',
+      cat: 'أجبان طبيعية وزبدة ومشتقات ألبان',
+      color: '#1E3A8A',
+      origin: 'نيوزيلندا وأوروبا · مراقبة رطوبة',
+      pack: 'بلوك شيدر، موزاريلا، وزبدة بالوزن والكرتون',
+      clients: 'سلاسل السوبرماركت · المخابز · قطاع الضيافة',
+    },
+    {
+      key: 'palm',
+      zone: 'ambient',
+      temp: '+18°C تموين جاف',
+      name: 'نخلة التموين',
+      en: 'PALM OIL SUPPLY',
+      cat: 'زيوت الطبخ النباتية والمقرمشات',
+      color: '#B45309',
+      origin: 'مكرر نقي 100% وفق المعايير القياسية',
+      pack: 'عبوات 1.5 لتر إلى براميل 18 لتر للمطاعم',
+      clients: 'تجار الجملة · المطاعم · التوزيع المباشر',
+    },
+    {
+      key: 'sanabel',
+      zone: 'ambient',
+      temp: '+18°C تموين جاف',
+      name: 'سنابل السعيد',
+      en: 'SANABEL GRAINS',
+      cat: 'الأرز، السكر، المعكرونة، الفول والمربى',
+      color: '#0F766E',
+      origin: 'مصانع تغليف معتمدة دولياً',
+      pack: 'أكياس 5–25 كجم وكراتين معلبات استهلاكية',
+      clients: 'منافذ الفئة (أ) و(ب) · تموين المؤسسات',
+    },
+    {
+      key: 'qutouf',
+      zone: 'frozen',
+      temp: '-18°C تجميد IQF',
+      name: 'قطوف المجمدة',
+      en: 'QUTOUF FROZEN',
+      cat: 'الخضروات والفواكه والبطاطس المجمدة',
+      color: '#15803D',
+      origin: 'تجميد فردي فوري للحفاظ على الطزاجة',
+      pack: 'أكياس 400 جم إلى كراتين 10 كجم للمطاعم',
+      clients: 'المطابخ الفندقية · السوبرماركت · الوكلاء',
+    },
+    {
+      key: 'delta',
+      zone: 'frozen',
+      temp: '-18°C تجميد بحري',
+      name: 'دلتا البحرية',
+      en: 'DELTA SEAFOOD',
+      cat: 'الأسماك والمأكولات البحرية المستوردة',
+      color: '#1D4ED8',
+      origin: 'صادرات بحرية فائقة النضارة ومبردة آلياً',
+      pack: 'فيليه، روبيان، وأسماك كاملة مجمدة بالكرتون',
+      clients: 'الفنادق الكبرى · مطاعم المأكولات · التجزئة',
+    },
+  ];
 
-  lines.push('------------------------------------------------------------');
-  lines.push(
-    `الإجمالي العام: ${manifest.totals.fullContainers} حاوية كاملة (40ft) + ${manifest.totals.partialContainers} تخصيص جزئي`
-  );
-  lines.push(
-    `إجمالي الباليتات: ${manifest.totals.pallets} باليت | الحمولة الإجمالية: ${manifest.totals.totalMt.toFixed(1)} طن متري`
-  );
-  lines.push(
-    `الأسطول المبرّد المقدر للترحيل: ${manifest.totals.trucksNeeded} شاحنة / قاطرة مبرّدة`
-  );
-  lines.push(
-    `التوزيع الحراري: -18°C (${manifest.totals.regimeMt.frozen.toFixed(1)} MT) | +4°C (${manifest.totals.regimeMt.chilled.toFixed(1)} MT) | +18°C (${manifest.totals.regimeMt.ambient.toFixed(1)} MT)`
-  );
-  lines.push(`ملاحظات: ${manifest.notes}`);
-  return lines.join('\n');
-}
-
-function renderTenderModalSheet(manifest) {
-  const paper = document.getElementById('tender-sheet-paper');
-  if (!paper) return;
-
-  const rowsHtml = manifest.totals.rows.map((r, idx) => `
-    <tr>
-      <td class="num-font">${idx + 1}</td>
-      <td><strong>${r.name}</strong><br><small style="color:#64748B;">${r.cat} (${r.en})</small></td>
-      <td class="num-font">${r.regimeLabel}</td>
-      <td class="num-font">${r.full}</td>
-      <td class="num-font">${r.partial}</td>
-      <td class="num-font">${r.pallets}</td>
-      <td class="num-font">${r.mt.toFixed(1)} MT</td>
-    </tr>
-  `).join('');
-
-  paper.innerHTML = `
-    <div class="sheet-header">
-      <div>
-        <h4>مجموعة السعيد للتجارة والتبريد</h4>
-        <div class="sheet-sub">وثيقة تخصيص التوريد والمناقصات المؤسسية — الفئة الملكية VIP</div>
-      </div>
-      <div class="sheet-ref-box">
-        <strong>REF: ${manifest.ref}</strong>
-        <span>التاريخ: <span class="num-font">${manifest.date}</span></span>
-      </div>
-    </div>
-
-    <div class="sheet-meta-grid">
-      <div><span>اسم الجهة الطالبة:</span><strong>${manifest.orgName}</strong></div>
-      <div><span>تصنيف الجهة:</span><strong>${manifest.segmentLabel}</strong></div>
-      <div><span>المفوض بالتواصل:</span><strong>${manifest.contactPerson}</strong></div>
-      <div><span>رقم التواصل الرسمي:</span><strong class="num-font">${manifest.orgPhone}</strong></div>
-      <div><span>مستودع التسليم المعتمد:</span><strong>${manifest.depotCity} (${manifest.depotCode})</strong></div>
-      <div><span>جدول التسليم:</span><strong>${manifest.schedule}</strong></div>
-    </div>
-
-    <div class="sheet-table-wrap">
-      <table class="sheet-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>القسم والعلامة التجارية</th>
-            <th>النطاق الحراري</th>
-            <th>حاوية كاملة (40ft)</th>
-            <th>تخصيص جزئي</th>
-            <th>الباليتات</th>
-            <th>الحمولة (MT)</th>
-          </tr>
-        </thead>
-        <tbody>${rowsHtml}</tbody>
-        <tfoot>
-          <tr>
-            <td colspan="3">الإجمالي الكلي للتخصيص</td>
-            <td class="num-font">${manifest.totals.fullContainers}</td>
-            <td class="num-font">${manifest.totals.partialContainers}</td>
-            <td class="num-font">${manifest.totals.pallets}</td>
-            <td class="num-font">${manifest.totals.totalMt.toFixed(1)} MT</td>
-          </tr>
-        </tfoot>
-      </table>
-    </div>
-
-    <div class="sheet-notes-box">
-      <strong>مؤشرات التشغيل والترحيل:</strong>
-      الأسطول المبرّد المخصص للدفعة: <span class="num-font">${manifest.totals.trucksNeeded}</span> شاحنة/قاطرة مبرّدة ·
-      زمن الاستجابة للمستودع: ${manifest.depotSla} ·
-      التفصيل الحراري: -18°C (<span class="num-font">${manifest.totals.regimeMt.frozen.toFixed(1)} MT</span>)، +4°C (<span class="num-font">${manifest.totals.regimeMt.chilled.toFixed(1)} MT</span>)، +18°C (<span class="num-font">${manifest.totals.regimeMt.ambient.toFixed(1)} MT</span>).
-      <br>
-      <strong>اشتراطات وملاحظات:</strong> ${manifest.notes}
-    </div>
-  `;
-}
-
-function validateAndGetManifest(requireOrgFields) {
-  const feedback = document.getElementById('vip-console-feedback');
-  const totals = computeTotals();
-
-  if (totals.rows.length === 0) {
-    if (feedback) {
-      feedback.hidden = false;
-      feedback.className = 'console-feedback is-error';
-      feedback.textContent = 'يرجى تحديد حاوية كاملة أو تخصيص جزئي واحد على الأقل من أقسام المنتجات الستة.';
-    }
-    return null;
-  }
-
-  if (requireOrgFields) {
-    const orgName = (document.getElementById('vip-org-name')?.value || '').trim();
-    const orgPhone = (document.getElementById('vip-org-phone')?.value || '').trim();
-    if (!orgName || !orgPhone) {
-      if (feedback) {
-        feedback.hidden = false;
-        feedback.className = 'console-feedback is-error';
-        feedback.textContent = 'يرجى إدخال اسم الجهة الطالبة ورقم الهاتف الرسمي قبل الإرسال المباشر عبر واتساب.';
-      }
-      return null;
-    }
-  }
-
-  if (feedback) {
-    feedback.hidden = true;
-    feedback.className = 'console-feedback';
-  }
-  return buildTenderManifestData();
-}
-
-function dispatchWhatsAppManifest(manifest) {
-  const waNumber = typeof TRADE_CONFIG !== 'undefined' ? TRADE_CONFIG.whatsappNumber : '967782259937';
-  const text = buildTenderPlainText(manifest);
-  const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
-
-  const feedback = document.getElementById('vip-console-feedback');
-  if (feedback) {
-    feedback.hidden = false;
-    feedback.className = 'console-feedback is-success';
-    feedback.innerHTML = `
-      تم تجهيز وثيقة التخصيص (${manifest.totals.totalMt.toFixed(1)} MT) وإرسالها لبوابة واتساب VIP.
-      <a href="${waUrl}" target="_blank" rel="noopener" style="text-decoration:underline;margin-right:6px;">فتح المحادثة</a>
-    `;
-  }
-
-  window.open(waUrl, '_blank', 'noopener');
-}
-
-function initTenderBuilder() {
-  const segEl = document.getElementById('vip-buyer-segments');
-  const depotEl = document.getElementById('vip-depot-pills');
-  const presetsEl = document.getElementById('vip-presets');
-  const gridEl = document.getElementById('vip-division-grid');
-  const openModalBtn = document.getElementById('open-tender-modal-btn');
-  const directWaBtn = document.getElementById('vip-direct-wa-btn');
-
-  const modal = document.getElementById('tender-modal');
-  const closeModalBtn = document.getElementById('close-tender-modal-btn');
-  const printBtn = document.getElementById('modal-print-btn');
-  const copyBtn = document.getElementById('modal-copy-btn');
-  const modalWaBtn = document.getElementById('modal-wa-btn');
-  const copyStatus = document.getElementById('modal-copy-status');
-
-  renderBuyerSegments();
-  renderDepotPills();
-  renderDivisionsGrid();
-  updateConsoleTelemetry();
-
-  if (segEl) {
-    segEl.addEventListener('click', e => {
-      const btn = e.target.closest('.seg-pill');
-      if (!btn) return;
-      vipState.buyerSegment = btn.dataset.seg;
-      renderBuyerSegments();
-    });
-  }
-
-  if (depotEl) {
-    depotEl.addEventListener('click', e => {
-      const btn = e.target.closest('.depot-pill');
-      if (!btn) return;
-      vipState.targetDepot = btn.dataset.depot;
-      renderDepotPills();
-      updateConsoleTelemetry();
-    });
-  }
-
-  if (presetsEl) {
-    presetsEl.addEventListener('click', e => {
-      const btn = e.target.closest('.preset-btn');
-      if (!btn) return;
-      const key = btn.dataset.preset;
-      if (key === 'reset') {
-        DIVISION_SPECS.forEach(d => {
-          vipState.allocations[d.en] = { full: 0, partial: 0 };
-        });
-      } else if (PRESET_ALLOCATIONS[key]) {
-        const p = PRESET_ALLOCATIONS[key];
-        vipState.buyerSegment = p.segment;
-        DIVISION_SPECS.forEach(d => {
-          const item = p.items[d.en] || { full: 0, partial: 0 };
-          vipState.allocations[d.en] = { full: item.full, partial: item.partial };
-        });
-        renderBuyerSegments();
-      }
-      renderDivisionsGrid();
-      updateConsoleTelemetry();
-    });
-  }
-
-  if (gridEl) {
-    gridEl.addEventListener('click', e => {
-      const btn = e.target.closest('.step-btn');
-      if (!btn) return;
-      const divCode = btn.dataset.div;
-      const kind = btn.dataset.kind;
-      const delta = Number(btn.dataset.delta);
-      const current = vipState.allocations[divCode] || { full: 0, partial: 0 };
-      current[kind] = Math.max(0, Math.min(50, current[kind] + delta));
-      vipState.allocations[divCode] = current;
-      renderDivisionsGrid();
-      updateConsoleTelemetry();
-    });
-  }
-
-  function closeModal() {
-    if (modal) modal.hidden = true;
-    if (copyStatus) copyStatus.textContent = '';
-  }
-
-  if (openModalBtn) {
-    openModalBtn.addEventListener('click', () => {
-      const manifest = validateAndGetManifest(false);
-      if (!manifest || !modal) return;
-      renderTenderModalSheet(manifest);
-      modal.hidden = false;
-      if (copyStatus) copyStatus.textContent = '';
-    });
-  }
-
-  if (directWaBtn) {
-    directWaBtn.addEventListener('click', () => {
-      const manifest = validateAndGetManifest(true);
-      if (!manifest) return;
-      dispatchWhatsAppManifest(manifest);
-    });
-  }
-
-  if (closeModalBtn) {
-    closeModalBtn.addEventListener('click', closeModal);
-  }
-
-  if (modal) {
-    modal.addEventListener('click', e => {
-      if (e.target === modal) closeModal();
-    });
-  }
-
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && modal && !modal.hidden) closeModal();
-  });
-
-  if (printBtn) {
-    printBtn.addEventListener('click', () => {
-      window.print();
-    });
-  }
-
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      const manifest = buildTenderManifestData();
-      const plain = buildTenderPlainText(manifest);
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(plain);
-        } else {
-          const ta = document.createElement('textarea');
-          ta.value = plain;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-        }
-        if (copyStatus) copyStatus.textContent = 'تم نسخ بيان تخصيص المناقصة بنجاح إلى الحافظة.';
-      } catch (_err) {
-        if (copyStatus) copyStatus.textContent = 'تعذر النسخ التلقائي — يمكنك استخدام الطباعة أو الإرسال المباشر عبر واتساب.';
-      }
-    });
-  }
-
-  if (modalWaBtn) {
-    modalWaBtn.addEventListener('click', () => {
-      const manifest = buildTenderManifestData();
-      dispatchWhatsAppManifest(manifest);
-    });
-  }
-}
-
-function renderAssetsPillars() {
-  const el = document.getElementById('vip-infra-grid');
-  if (!el || typeof TRADE_DATA === 'undefined') return;
-  const imgMap = {
-    truck: '../assets/images/truck.jpg',
-    cold: '../assets/images/warehouse.jpg',
-    depot: '../assets/images/logistics.jpg',
+  const CHANNEL_META = {
+    wholesale: {
+      cta: 'تجهيز وإرسال طلب الجملة أو الوكالة',
+      emailKey: 'agencies',
+      options: ['اعتماد وكالة فرعية', 'طلب توريد تاجر جملة', 'اعتماد وكيل رئيسي في محافظة', 'كشف أسعار المقطورات والحاويات'],
+    },
+    supermarket: {
+      cta: 'تقديم طلب تزويد السوبرماركت والتجزئة',
+      emailKey: 'sales',
+      options: ['فتح حساب توريد سوبرماركت (فئة أ / ب)', 'جدولة تعبئة ثلاجات العرض', 'توريد أصناف الألبان والمجمدات', 'توريد تاجر تجزئة منتظم'],
+    },
+    tenders: {
+      cta: 'إرسال طلب مناقصة أو عقد توريد مؤسسي',
+      emailKey: 'tenders',
+      options: ['مناقصة توريد مؤسسة حكومية / مدنية', 'عقد تموين فنادق ومستشفيات', 'توريد مشاريع غذائية استراتيجية', 'طلب ملف المواصفات والشهادات الفنية'],
+    },
   };
 
-  el.innerHTML = TRADE_DATA.infrastructure.map(item => `
-    <article class="asset-pillar-card">
-      <div class="asset-pillar-img">
-        <img src="${imgMap[item.icon] || '../assets/images/warehouse.jpg'}" alt="${item.title}" loading="lazy">
-      </div>
-      <div class="asset-pillar-body">
-        <div class="asset-pillar-head">
-          ${VIP_SVG[item.icon] || ''}
-          <h3>${item.title}</h3>
+  const state = {
+    activeCity: HUB_DOSSIERS[0].city,
+    activeFilter: 'all',
+    activeChannel: 'wholesale',
+    attachedKeys: new Set(),
+  };
+
+  const el = (id) => document.getElementById(id);
+
+  function renderInfra() {
+    const grid = el('exec-infra-grid');
+    if (!grid || typeof TRADE_DATA === 'undefined') return;
+    const imgs = ['../assets/images/truck.jpg', '../assets/images/warehouse.jpg', '../assets/images/logistics.jpg'];
+    grid.innerHTML = TRADE_DATA.infrastructure.map((item, idx) => `
+      <article class="infra-pillar">
+        <div class="infra-pillar-img">
+          <img src="${imgs[idx] || '../assets/images/warehouse.jpg'}" alt="${item.title}" loading="lazy">
         </div>
-        <p>${item.desc}</p>
+        <div class="infra-pillar-body">
+          <div class="infra-pillar-title">
+            ${ICONS[item.icon] || ICONS.depot}
+            <h3>${item.title}</h3>
+          </div>
+          <p>${item.desc}</p>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function renderCityTabs() {
+    const tabsWrap = el('exec-city-tabs');
+    if (!tabsWrap) return;
+    tabsWrap.innerHTML = HUB_DOSSIERS.map((hub) => {
+      const isActive = hub.city === state.activeCity;
+      return `
+        <button type="button" class="hub-tab-btn${isActive ? ' is-active' : ''}" role="tab" aria-selected="${isActive}" data-city="${hub.city}">
+          <span class="hub-tab-top">${hub.city}</span>
+          <small>${hub.capacity}</small>
+        </button>
+      `;
+    }).join('');
+  }
+
+  function renderCityPanel() {
+    const panel = el('exec-city-panel');
+    if (!panel) return;
+    const hub = HUB_DOSSIERS.find((h) => h.city === state.activeCity) || HUB_DOSSIERS[0];
+    panel.innerHTML = `
+      <div class="hub-dossier-head">
+        <div>
+          <h3>فرع ومستودع ${hub.city} — ${hub.title}</h3>
+          <p>${hub.zone}</p>
+        </div>
+        <span class="ledger-equation num-font">${hub.code}</span>
       </div>
-    </article>
-  `).join('');
-}
+      <div class="hub-metrics-grid">
+        <div class="hub-stat-card">
+          <span>قدرة التبريد والتخزين</span>
+          <strong class="num-font">${hub.capacity}</strong>
+          <small>مساحة ${hub.area}</small>
+        </div>
+        <div class="hub-stat-card">
+          <span>الأسطول التشغيلي</span>
+          <strong class="num-font">${hub.fleet}</strong>
+          <small>تتبع حراري -18°C / +4°C</small>
+        </div>
+        <div class="hub-stat-card">
+          <span>شبكة الوكلاء بالمحافظة</span>
+          <strong>${hub.agents}</strong>
+          <small>رئيسي وفرعي معتمد</small>
+        </div>
+        <div class="hub-stat-card">
+          <span>نطاق المنافذ المخدومة</span>
+          <strong>منافذ المباشر</strong>
+          <small>${hub.outlets}</small>
+        </div>
+        <div class="hub-stat-card">
+          <span>كفاءة الوصول والجدولة</span>
+          <strong>تشغيل يومي</strong>
+          <small>${hub.dispatch}</small>
+        </div>
+      </div>
+      <div class="hub-dossier-foot">
+        <span class="hub-office-inline">الهاتف الإقليمي لفرع ${hub.city}: <span class="num-font" dir="ltr">${hub.phone}</span></span>
+        <button type="button" class="btn-heritage-sm" id="hub-select-city-btn">تحديد فرع ${hub.city} في طلب التوريد</button>
+      </div>
+    `;
 
-function initVipNavigation() {
-  const menuBtn = document.getElementById('vip-menu-btn');
-  const drawer = document.getElementById('vip-mobile-drawer');
-  if (!menuBtn || !drawer) return;
-
-  menuBtn.addEventListener('click', () => {
-    const isHidden = drawer.hasAttribute('hidden');
-    if (isHidden) {
-      drawer.removeAttribute('hidden');
-      menuBtn.setAttribute('aria-expanded', 'true');
-    } else {
-      drawer.setAttribute('hidden', '');
-      menuBtn.setAttribute('aria-expanded', 'false');
+    const selectBtn = el('hub-select-city-btn');
+    if (selectBtn) {
+      selectBtn.addEventListener('click', () => {
+        const citySel = el('exec-city');
+        if (citySel) citySel.value = hub.city;
+        const target = el('accreditation');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     }
-  });
+  }
 
-  drawer.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      drawer.setAttribute('hidden', '');
-      menuBtn.setAttribute('aria-expanded', 'false');
-    });
-  });
-}
+  function renderNetworkLedger() {
+    const directEl = el('exec-direct-grid');
+    const indirectEl = el('exec-indirect-grid');
+    if (typeof TRADE_DATA === 'undefined') return;
 
-document.addEventListener('DOMContentLoaded', () => {
-  initVipNavigation();
-  initHeroViewport();
-  initCityMatrix();
-  initTenderBuilder();
-  renderAssetsPillars();
-});
+    if (directEl) {
+      directEl.innerHTML = TRADE_DATA.directNetwork.map((m) => `
+        <div class="ledger-metric-box">
+          <div class="lm-icon">${ICONS[m.icon] || ICONS.shop}</div>
+          <div class="lm-val num-font">${m.value}</div>
+          <div class="lm-lbl">${m.label}</div>
+        </div>
+      `).join('');
+    }
+    if (indirectEl) {
+      indirectEl.innerHTML = TRADE_DATA.indirectNetwork.map((m) => `
+        <div class="ledger-metric-box">
+          <div class="lm-icon">${ICONS[m.icon] || ICONS.handshake}</div>
+          <div class="lm-val num-font">${m.value}</div>
+          <div class="lm-lbl">${m.label}</div>
+        </div>
+      `).join('');
+    }
+  }
+
+  function renderDivisions() {
+    const grid = el('exec-divisions-grid');
+    if (!grid) return;
+    const list = state.activeFilter === 'all' ? DIVISIONS : DIVISIONS.filter((d) => d.zone === state.activeFilter);
+    grid.innerHTML = list.map((d) => {
+      const attached = state.attachedKeys.has(d.key);
+      return `
+        <article class="division-card${attached ? ' is-attached' : ''}" style="--div-color:${d.color};">
+          <div>
+            <div class="div-card-top">
+              <span class="div-en-pill">${d.en}</span>
+              <span class="div-temp-pill num-font">${d.temp}</span>
+            </div>
+            <h3>${d.name}</h3>
+            <div class="div-cat">${d.cat}</div>
+            <ul class="div-specs-list">
+              <li><span>المصدر والجودة</span><strong>${d.origin}</strong></li>
+              <li><span>وحدات التعبئة</span><strong>${d.pack}</strong></li>
+              <li><span>القطاعات المخدومة</span><strong>${d.clients}</strong></li>
+            </ul>
+          </div>
+          <button type="button" class="div-attach-btn" data-div-key="${d.key}" aria-pressed="${attached}">
+            ${attached ? ICONS.check : ICONS.plus}
+            <span>${attached ? 'مرفق في ملف التوريد' : 'إرفاق لطلب التوريد / الوكالة'}</span>
+          </button>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function syncBriefAndCheckboxes() {
+    const count = state.attachedKeys.size;
+    const headerCount = el('exec-brief-count');
+    const dockCount = el('exec-dock-count');
+    const formCount = el('exec-form-brand-count');
+    if (headerCount) headerCount.textContent = String(count);
+    if (dockCount) dockCount.textContent = String(count);
+    if (formCount) formCount.textContent = String(count);
+
+    const clearBtn = el('exec-clear-brief-btn');
+    if (clearBtn) clearBtn.hidden = count === 0;
+
+    const chipsEl = el('exec-dock-chips');
+    if (chipsEl) {
+      if (count === 0) {
+        chipsEl.innerHTML = '<span class="brief-empty">يمكنك اختيار أي علامة من الأعلى لإرفاقها تلقائياً في نموذج الوكالة أو التوريد أدناه.</span>';
+      } else {
+        chipsEl.innerHTML = [...state.attachedKeys].map((k) => {
+          const item = DIVISIONS.find((d) => d.key === k);
+          if (!item) return '';
+          return `
+            <span class="brief-chip">
+              <span>${item.name}</span>
+              <button type="button" data-remove-div="${item.key}" aria-label="إزالة ${item.name}">${ICONS.x}</button>
+            </span>
+          `;
+        }).join('');
+      }
+    }
+
+    const checksWrap = el('exec-form-brands');
+    if (checksWrap) {
+      checksWrap.querySelectorAll('input[type="checkbox"]').forEach((inp) => {
+        inp.checked = state.attachedKeys.has(inp.value);
+      });
+    }
+  }
+
+  function renderFormChecksAndSelects() {
+    const checksWrap = el('exec-form-brands');
+    if (checksWrap) {
+      checksWrap.innerHTML = DIVISIONS.map((d) => `
+        <label class="fd-check-pill">
+          <input type="checkbox" value="${d.key}" ${state.attachedKeys.has(d.key) ? 'checked' : ''}>
+          <span>${d.name}</span>
+        </label>
+      `).join('');
+
+      checksWrap.addEventListener('change', (e) => {
+        const inp = e.target.closest('input[type="checkbox"]');
+        if (!inp) return;
+        if (inp.checked) state.attachedKeys.add(inp.value);
+        else state.attachedKeys.delete(inp.value);
+        renderDivisions();
+        syncBriefAndCheckboxes();
+      });
+    }
+
+    const citySel = el('exec-city');
+    if (citySel) {
+      citySel.innerHTML = HUB_DOSSIERS.map((h) => `<option value="${h.city}">${h.city} — ${h.zone}</option>`).join('') +
+        '<option value="جميع المحافظات">جميع المحافظات (اتفاقية وطنية شاملة)</option>';
+    }
+
+    updateChannelSelects();
+  }
+
+  function updateChannelSelects() {
+    const meta = CHANNEL_META[state.activeChannel] || CHANNEL_META.wholesale;
+    const reqSel = el('exec-request-type');
+    if (reqSel) {
+      reqSel.innerHTML = meta.options.map((o) => `<option value="${o}">${o}</option>`).join('');
+    }
+    const submitLabel = el('exec-submit-label');
+    if (submitLabel) submitLabel.textContent = meta.cta;
+  }
+
+  function renderOffices() {
+    const wrap = el('exec-offices-grid');
+    if (!wrap || typeof TRADE_CONFIG === 'undefined') return;
+    wrap.innerHTML = TRADE_CONFIG.regionalOffices.map((o) => `
+      <div class="exec-office-card">
+        <strong>فرع ${o.city} — ${o.title}</strong>
+        <p>${o.address}</p>
+        <div class="exec-office-links">
+          <a href="tel:+967${o.phone.replace(/\D/g, '')}" dir="ltr">${o.phone}</a>
+          <a href="mailto:${o.email}" dir="ltr">${o.email}</a>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function buildOrderSummary() {
+    const org = (el('exec-org-name')?.value || '').trim();
+    const contact = (el('exec-contact-name')?.value || '').trim();
+    const phone = (el('exec-phone')?.value || '').trim();
+    const email = (el('exec-email')?.value || '').trim();
+    const city = el('exec-city')?.value || 'صنعاء';
+    const reqType = el('exec-request-type')?.value || '';
+    const cadence = el('exec-cadence')?.value || '';
+    const storage = (el('exec-storage')?.value || '').trim();
+    const notes = (el('exec-notes')?.value || '').trim();
+    const chosenDivs = [...state.attachedKeys].map((k) => DIVISIONS.find((d) => d.key === k)?.name).filter(Boolean);
+
+    const lines = [
+      'طلب توريد / اعتماد وكالة — مجموعة السعيد للتجارة والتبريد (منذ 1979)',
+      `تصنيف الجهة: ${state.activeChannel === 'wholesale' ? 'تاجر جملة / وكيل' : state.activeChannel === 'supermarket' ? 'سوبرماركت وتجزئة' : 'لجنة مناقصات / ضيافة'}`,
+      `اسم المنشأة: ${org || 'غير محدد'}`,
+      contact ? `المسؤول / المفوض: ${contact}` : '',
+      `الهاتف / الواتساب: ${phone || 'غير محدد'}`,
+      email ? `البريد الإلكتروني: ${email}` : '',
+      `المحافظة / الفرع المورّد: ${city}`,
+      `طبيعة الطلب: ${reqType}`,
+      `دورية التوريد: ${cadence}`,
+      `الأقسام والعلامات المختارة: ${chosenDivs.length ? chosenDivs.join('، ') : 'كافة الأقسام حسب المناقصة'}`,
+      storage ? `السجل والتبريد المتاح: ${storage}` : '',
+      notes ? `تفاصيل الأصناف والملاحظات: ${notes}` : '',
+    ].filter(Boolean);
+
+    return lines.join('\n');
+  }
+
+  function bindEvents() {
+    const tabsWrap = el('exec-city-tabs');
+    if (tabsWrap) {
+      tabsWrap.addEventListener('click', (e) => {
+        const btn = e.target.closest('.hub-tab-btn');
+        if (!btn) return;
+        state.activeCity = btn.dataset.city;
+        renderCityTabs();
+        renderCityPanel();
+      });
+    }
+
+    const filtersWrap = el('exec-brand-filters');
+    if (filtersWrap) {
+      filtersWrap.addEventListener('click', (e) => {
+        const btn = e.target.closest('.div-filter');
+        if (!btn) return;
+        filtersWrap.querySelectorAll('.div-filter').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        state.activeFilter = btn.dataset.filter || 'all';
+        renderDivisions();
+      });
+    }
+
+    const divGrid = el('exec-divisions-grid');
+    if (divGrid) {
+      divGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.div-attach-btn');
+        if (!btn) return;
+        const key = btn.dataset.divKey;
+        if (!key) return;
+        if (state.attachedKeys.has(key)) state.attachedKeys.delete(key);
+        else state.attachedKeys.add(key);
+        renderDivisions();
+        syncBriefAndCheckboxes();
+      });
+    }
+
+    const dockChips = el('exec-dock-chips');
+    if (dockChips) {
+      dockChips.addEventListener('click', (e) => {
+        const rm = e.target.closest('[data-remove-div]');
+        if (!rm) return;
+        state.attachedKeys.delete(rm.dataset.removeDiv);
+        renderDivisions();
+        syncBriefAndCheckboxes();
+      });
+    }
+
+    const clearBtn = el('exec-clear-brief-btn');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        state.attachedKeys.clear();
+        renderDivisions();
+        syncBriefAndCheckboxes();
+      });
+    }
+
+    const headerBriefBtn = el('exec-brief-btn');
+    if (headerBriefBtn) {
+      headerBriefBtn.addEventListener('click', () => {
+        const target = state.attachedKeys.size > 0 ? el('accreditation') : el('divisions');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    const chTabs = el('exec-channel-tabs');
+    if (chTabs) {
+      chTabs.addEventListener('click', (e) => {
+        const tab = e.target.closest('.channel-tab');
+        if (!tab) return;
+        chTabs.querySelectorAll('.channel-tab').forEach((t) => {
+          t.classList.remove('is-active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('is-active');
+        tab.setAttribute('aria-selected', 'true');
+        state.activeChannel = tab.dataset.channel || 'wholesale';
+        updateChannelSelects();
+      });
+    }
+
+    const form = el('exec-inquiry-form');
+    const feedback = el('exec-form-feedback');
+    if (form && feedback) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const org = (el('exec-org-name')?.value || '').trim();
+        const phone = (el('exec-phone')?.value || '').trim();
+        if (!org || phone.replace(/\D/g, '').length < 7) {
+          feedback.hidden = false;
+          feedback.className = 'exec-form-feedback is-error';
+          feedback.textContent = 'يرجى إدخال اسم المنشأة ورقم الهاتف الرسمي الصحيح (7 أرقام على الأقل) قبل إرسال الطلب.';
+          return;
+        }
+
+        const summary = buildOrderSummary();
+        const meta = CHANNEL_META[state.activeChannel] || CHANNEL_META.wholesale;
+        const emailAddr = meta.emailKey === 'agencies'
+          ? (TRADE_CONFIG.agenciesEmail || 'agencies@alsaeed-group.ye')
+          : meta.emailKey === 'tenders'
+            ? (TRADE_CONFIG.tendersEmail || 'tenders@alsaeed-group.ye')
+            : (TRADE_CONFIG.email || 'sales@alsaeed-group.ye');
+
+        const waNum = (typeof TRADE_CONFIG !== 'undefined' ? TRADE_CONFIG.whatsappNumber : '967782259937');
+        const waUrl = `https://wa.me/${waNum}?text=${encodeURIComponent(summary)}`;
+        const mailUrl = `mailto:${emailAddr}?subject=${encodeURIComponent('طلب توريد / اعتماد وكالة — ' + org)}&body=${encodeURIComponent(summary)}`;
+
+        feedback.hidden = false;
+        feedback.className = 'exec-form-feedback is-success';
+        feedback.innerHTML = `
+          <div>تم تجهيز ملف طلب التوريد بنجاح باسم <strong>${org}</strong>. اختر قناة الإرسال المباشر للمكتب المختص:</div>
+          <div class="feedback-links">
+            <a href="${waUrl}" target="_blank" rel="noopener">إرسال فوري عبر واتساب المبيعات</a>
+            <a href="${mailUrl}">إرسال عبر البريد المؤسسي (${emailAddr})</a>
+          </div>
+        `;
+      });
+    }
+
+    const copyBtn = el('exec-copy-summary-btn');
+    if (copyBtn && feedback) {
+      copyBtn.addEventListener('click', () => {
+        const summary = buildOrderSummary();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).then(() => {
+            feedback.hidden = false;
+            feedback.className = 'exec-form-feedback is-success';
+            feedback.textContent = 'تم نسخ ملخص طلب التوريد المؤسسي إلى الحافظة بنجاح.';
+          }).catch(() => {});
+        }
+      });
+    }
+
+    const menuBtn = el('exec-menu-btn');
+    const drawer = el('exec-mobile-drawer');
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener('click', () => {
+        const open = drawer.hasAttribute('hidden');
+        if (open) drawer.removeAttribute('hidden');
+        else drawer.setAttribute('hidden', '');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+      drawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          drawer.setAttribute('hidden', '');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  }
+
+  function init() {
+    renderInfra();
+    renderCityTabs();
+    renderCityPanel();
+    renderNetworkLedger();
+    renderDivisions();
+    renderFormChecksAndSelects();
+    renderOffices();
+    syncBriefAndCheckboxes();
+    bindEvents();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

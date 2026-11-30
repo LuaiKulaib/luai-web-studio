@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مؤسسة ركن العمران للمقاولات والتشطيبات — بوابة المقايسة والمشاريع | الرياض</title>
+  <meta name="description" content="تنفيذ وتشطيب وترميم الفلل والمباني بالرياض: دهانات، عوازل، ديكورات، مجالس، بناء ملاحق، سواتر ومظلات مع حاسبة مقايسة متعددة البنود." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="pro-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-box" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>ركن العمران للمقاولات</strong>
+          <small>الرياض · تشطيبات · ترميم · عوازل · مظلات</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#services">المجالات السبع</a>
+        <a href="#boq-builder">حاسبة المقايسة</a>
+        <a href="#materials">الخامات المعتمدة</a>
+        <a href="#projects">مشاريع الرياض</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="boq-pill-btn" id="openBoqBtn">
+          <span>كشف المقايسة</span>
+          <span class="pill-count mono" id="boqCount">0</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="القائمة" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="13" x2="21" y2="13" />
+            <line x1="3" y1="19" x2="21" y2="19" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#services">المجالات السبع</a>
+      <a href="#boq-builder">حاسبة المقايسة متعددة البنود</a>
+      <a href="#materials">مواصفات الخامات والضمان</a>
+      <a href="#projects">مشاريع الرياض</a>
+      <a href="#visit">طلب معاينة ورفع مقاسات</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Architectural Slate & Plaster Hero -->
+    <section class="hero-band">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="kicker-row">
+            <span class="kicker-tag">الرياض — تغطية كافة الأحياء</span>
+            <span class="kicker-sep">/</span>
+            <span class="mono" dir="ltr">055 954 0170</span>
+          </div>
+          <h1>أعمال المقاولات والتشطيبات بمقايسة بنود واضحة وعقود موثقة</h1>
+          <p class="hero-lead">
+            من دهانات الفلل والعوازل المائية والحرارية حتى بناء الملاحق وتجهيز المجالس والسواتر والمظلات؛ كوّن مقايسة مبدئية لبنودك وأرسلها للمعاينة الميدانية المجانية.
+          </p>
+          <div class="hero-cta">
+            <a href="#boq-builder" class="btn-solid">إعداد مقايسة متعددة البنود</a>
+            <a href="#visit" class="btn-outline">حجز معاينة مجانية</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <span class="mono" dir="ltr">07</span>
+              <small>تخصصات تنفيذية متكاملة</small>
+            </div>
+            <div>
+              <span class="mono" dir="ltr">5 – 15</span>
+              <small>سنوات ضمان فني مكتوب</small>
+            </div>
+            <div>
+              <span class="mono" dir="ltr">24H</span>
+              <small>زمن الاستجابة للمعاينة بالرياض</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="../assets/images/finishes-paint.jpg" alt="تشطيبات دهانات داخلية وخامات معمولة في الرياض" />
+          <div class="visual-caption">
+            <strong>مواصفات التشطيب المعتمدة</strong>
+            <span>تأسيس معجون 3 أوجه، فحص إضاءة جانبية، ودهانات مقاومة للغسيل والرطوبة.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 Disciplines Grid -->
+    <section class="section-block" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="sec-code mono">01 / DISCIPLINES</span>
+            <h2>التخصصات السبعة مع إضافة سريعة للمقايسة</h2>
+          </div>
+          <p class="sec-sub">اختر أي بند لإضافته مباشرة إلى كشف المقايسة المبدئي وتحديد مساحته.</p>
+        </div>
+
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Multi-Item BOQ Builder -->
+    <section class="section-block band-stone" id="boq-builder">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="sec-code mono">02 / MULTI-ITEM BOQ</span>
+            <h2>حاسبة المقايسة متعددة البنود</h2>
+          </div>
+          <div class="currency-toggle" role="group" aria-label="عملة العرض">
+            <button type="button" class="curr-btn active" data-curr="SAR">ريال سعودي (SAR)</button>
+            <button type="button" class="curr-btn" data-curr="USD">دولار (USD)</button>
+          </div>
+        </div>
+
+        <div class="boq-layout">
+          <div class="boq-controls">
+            <div class="field-row">
+              <label for="boqServiceSelect">اختر البند</label>
+              <select id="boqServiceSelect"></select>
+            </div>
+
+            <div class="field-row">
+              <div class="label-split">
+                <label for="boqAreaInput">المساحة المطلوبة (م²)</label>
+                <strong class="mono" id="boqAreaDisplay" dir="ltr">100 m²</strong>
+              </div>
+              <input type="range" id="boqAreaInput" min="15" max="700" step="5" value="100" />
+            </div>
+
+            <div class="field-row">
+              <span class="field-lbl">فئة التنفيذ والخامات</span>
+              <div class="grade-tabs">
+                <button type="button" class="grade-btn active" data-grade="standard">قياسي معتمد</button>
+                <button type="button" class="grade-btn" data-grade="engineered">نخب أول هندسي</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn-solid full-btn" id="addBoqItemBtn">إضافة البند إلى كشف المقايسة</button>
+          </div>
+
+          <div class="boq-summary-panel">
+            <div class="boq-panel-head">
+              <h3>بنود المقايسة المختارة</h3>
+              <button type="button" class="text-btn" id="clearBoqBtn">مسح الكشف</button>
+            </div>
+            <div class="boq-list" id="boqList"></div>
+            <div class="boq-totals">
+              <div>
+                <span>التقدير الإجمالي</span>
+                <strong class="mono" id="boqTotalCost" dir="ltr">0 SAR</strong>
+              </div>
+              <div>
+                <span>المدة المتوقعة</span>
+                <strong id="boqTotalDays">0 أيام</strong>
+              </div>
+            </div>
+            <button type="button" class="btn-dark full-btn" id="sendBoqToFormBtn">
+              اعتماد المقايسة في طلب المعاينة
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Material Standards Matrix -->
+    <section class="section-block" id="materials">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="sec-code mono">03 / SPECIFICATIONS</span>
+            <h2>مواصفات الخامات والضمانات المعتمدة</h2>
+          </div>
+        </div>
+
+        <div class="specs-table-wrap">
+          <table class="specs-table">
+            <thead>
+              <tr>
+                <th>البند التنفيذي</th>
+                <th>الخامات المعتمدة</th>
+                <th>آلية الفحص والاستلام</th>
+                <th>مدة الضمان</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>الدهانات الداخلية والخارجية</strong></td>
+                <td>دهانات جوتن / الجزيرة + معجون 3 أوجه</td>
+                <td>فحص استواء الجدران بالإضاءة الجانبية قبل الوجه النهائي</td>
+                <td class="mono">5 سنوات</td>
+              </tr>
+              <tr>
+                <td><strong>العوازل المائية والحرارية</strong></td>
+                <td>فوم بولي يوريثان أو لفائف بيتومين + أكريليك</td>
+                <td>اختبار غمر مائي لمدة 48 ساعة للأسطح ودورات المياه</td>
+                <td class="mono">10 – 15 سنة</td>
+              </tr>
+              <tr>
+                <td><strong>الديكورات والجبس بورد</strong></td>
+                <td>ألواح كناوف 12.5 مم + صاج مجلفن ثقيل</td>
+                <td>شريط فايبر للفواصل ومعالجة الزوايا المعدنية</td>
+                <td class="mono">5 سنوات</td>
+              </tr>
+              <tr>
+                <td><strong>السواتر والمظلات</strong></td>
+                <td>حديد سابك دهان فرن + أغطية PVC 1100 جم / لكسان</td>
+                <td>تثبيت ببراغي كيميائية وفحص ميول تصريف المياه</td>
+                <td class="mono">10 سنوات</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Portfolio -->
+    <section class="section-block band-stone" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="sec-code mono">04 / RIYADH PORTFOLIO</span>
+            <h2>نماذج أعمال منفذة بالرياض</h2>
+          </div>
+          <div class="proj-filters" id="projFilters">
+            <button type="button" class="pf-btn active" data-cat="all">الكل</button>
+            <button type="button" class="pf-btn" data-cat="facade">واجهات وترميم</button>
+            <button type="button" class="pf-btn" data-cat="majlis">مجالس وديكورات</button>
+            <button type="button" class="pf-btn" data-cat="shades">سواتر ومظلات</button>
+          </div>
+        </div>
+        <div class="proj-grid" id="projGrid"></div>
+      </div>
+    </section>
+
+    <!-- Visit Form -->
+    <section class="section-block" id="visit">
+      <div class="container visit-grid">
+        <div class="visit-copy">
+          <span class="sec-code mono">05 / SITE VISIT</span>
+          <h2>حجز معاينة ورفع مقاسات مجانية</h2>
+          <p>نصل إليك في أي حي بالرياض لمعاينة الموقع ميدانياً وتسليم عرض سعر مفصل مع جدول زمني واضح.</p>
+          <div class="visit-direct">
+            <div><span>رقم المباشر والواتساب</span><strong class="mono" dir="ltr">055 954 0170</strong></div>
+            <div><span>أيام العمل</span><strong>السبت – الخميس · 8 ص – 9 م</strong></div>
+          </div>
+        </div>
+
+        <form class="visit-form" id="visitForm" novalidate>
+          <div class="form-2">
+            <div class="inp-box">
+              <label for="vName">الاسم *</label>
+              <input type="text" id="vName" placeholder="الاسم الكامل" required />
+            </div>
+            <div class="inp-box">
+              <label for="vPhone">رقم الجوال *</label>
+              <input type="tel" id="vPhone" dir="ltr" placeholder="05X XXX XXXX" required />
+            </div>
+          </div>
+          <div class="form-2">
+            <div class="inp-box">
+              <label for="vDistrict">الحي بالرياض *</label>
+              <input type="text" id="vDistrict" placeholder="مثال: حي حطين / النرجس" required />
+            </div>
+            <div class="inp-box">
+              <label for="vScope">نطاق العمل</label>
+              <input type="text" id="vScope" placeholder="مثال: ترميم فيلا + عزل سطح" />
+            </div>
+          </div>
+          <div class="inp-box">
+            <label for="vNotes">تفاصيل المقايسة أو الملاحظات</label>
+            <textarea id="vNotes" rows="3" placeholder="تُعبأ تلقائياً عند اعتماد كشف المقايسة أعلاه أو اكتب ملاحظاتك..."></textarea>
+          </div>
+          <button type="submit" class="btn-solid full-btn">إرسال الطلب عبر واتساب</button>
+          <div class="form-status" id="visitStatus" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOQ Drawer -->
+  <aside class="boq-drawer" id="boqDrawer" hidden>
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <strong>ملخص المقايسة الحالية</strong>
+        <button type="button" class="close-btn" id="closeDrawerBtn" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot">
+        <div class="drawer-total">
+          <span>الإجمالي التقديري</span>
+          <strong class="mono" id="drawerTotalCost" dir="ltr">0 SAR</strong>
+        </div>
+        <button type="button" class="btn-solid full-btn" id="drawerApplyBtn">نقل إلى نموذج المعاينة</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="pro-footer">
+    <div class="container footer-row">
+      <span>مؤسسة ركن العمران للمقاولات العامة والتشطيبات — الرياض</span>
+      <span class="mono" dir="ltr">055 954 0170 · © 2026</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

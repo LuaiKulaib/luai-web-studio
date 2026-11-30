@@ -1,7 +1,7 @@
 /* =========================================================
-   style.css — دار نورة للعناية والتجميل والسبا (الفئة الفاخرة Pro)
-   Parisian Atelier Beauty Boutique
-   Palette: Parisian Blush Ivory (#FCF8F7), Velvet Mauve Noir (#2C1420),
+   style.css — دار نورة للعناية والتجميل والسبا
+   Noura Ladies Sanctuary & Beauty Lounge
+   Palette: Satin Pearl Ivory (#FCF8F7), Velvet Mauve Noir (#2C1420),
             Rose Champagne Gold (#C68A6E)
    Typography: Tajawal + Cormorant Garamond + Outfit
    ========================================================= */
@@ -1570,4 +1570,8 @@ button {
     bottom: 12px;
     left: 12px;
   }
+}
+
+.pro-footer {
+  padding-bottom: 4.5rem;
 }

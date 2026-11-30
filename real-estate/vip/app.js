@@ -1,5 +1,5 @@
 /* ==========================================================================
-   app.js — VIP Tier ($250) Ultra-Private Sovereign Concierge
+   Limestone Architectural Monograph & Residence Salon
    Al-Sahab Developments (إعمار السحاب العقارية — أفق السحاب ريزيدنس)
    ========================================================================== */
 'use strict';
@@ -9,205 +9,192 @@
     return;
   }
 
-  const MARBLE_PALETTES = {
-    calacatta: {
-      name: 'Calacatta Gold',
-      arName: 'رخام كلكتا الذهبي الإيطالي',
-      pctAdd: 0,
-      img: '../assets/images/interior.jpg',
-      tag: 'CALACATTA GOLD EDITION',
-      desc: 'تناغم الرخام الأبيض العاجي بعروق ذهبية ناعمة مع إنارة معمارية دافئة ونحاس مصقول.',
-    },
-    marquina: {
-      name: 'Nero Marquina',
-      arName: 'رخام نيرو ماركينا الأسود الملكي',
-      pctAdd: 0.025,
-      img: '../assets/images/finishing.jpg',
-      tag: 'NERO MARQUINA SOVEREIGN EDITION',
-      desc: 'رخام داكن عميق بعروق بيضاء حادة يمنح الصالات حضوراً ليلياً مهيباً وفخامة استثنائية.',
-    },
+  const MATERIALS = {
     travertine: {
-      name: 'Warm Travertine',
-      arName: 'ترافرتين روماني دافئ غير لامع',
-      pctAdd: 0.015,
-      img: '../assets/images/villa.jpg',
-      tag: 'WARM TRAVERTINE ARCHITECTURAL',
-      desc: 'ملمس حجري طبيعي مطفي مع خشب البلوط الأوروبي لإحساس منتجعي هادئ ومتصل بالطبيعة.',
+      code: 'PLATE · WARM TRAVERTINE',
+      status: 'مشمول قياسي',
+      title: 'ترافرتين روماني دافئ وخشب البلوط العسلي',
+      label: 'Warm Travertine & Honeyed Oak (ترافرتين دافئ)',
+      img: '../assets/images/travertine.jpg',
+      desc: 'أرضيات وجدران من الحجر الجيري الطبيعي بمسامية مطفية تمتص وهج الشمس وتمنح الصالات سكوناً بصرياً متصلاً بالحديقة.',
+      origin: 'محاجر تيفولي — قصّ عرضي غير لامع (Honed)',
+      application: 'الصالات الرئيسية، المداخل، وأجنحة الماستر',
+    },
+    calacatta: {
+      code: 'PLATE · CALACATTA GOLD',
+      status: 'مشمول قياسي',
+      title: 'رخام كلكتا الإيطالي وصالات الإضاءة الطبيعية',
+      label: 'Calacatta Gold & Daylight Salon (رخام كلكتا)',
+      img: '../assets/images/interior.jpg',
+      desc: 'ألواح رخام كلكتا الفاتح بعروق ذهبية هادئة تنعكس مع الواجهات الزجاجية الممتدة لإبراز رحابة المساحات الداخلية.',
+      origin: 'كارارا الإيطالية — فرز معماري عالي النقاء',
+      application: 'المجالس البانورامية، الجزر المطبخية، والحمامات الرئيسية',
+    },
+    bronze: {
+      code: 'PLATE · BRUSHED BRONZE',
+      status: 'مواصفة معتمدة',
+      title: 'النحاس المعماري المصقول والنجارة الخاصة',
+      label: 'Brushed Bronze & Bespoke Joinery (نحاس مصقول)',
+      img: '../assets/images/finishing.jpg',
+      desc: 'إكسسوارات معدنية من البرونز المصقول يدوياً، خزائن مدمجة من قشرة البلوط المدخّن، وإضاءة خطية غاطسة هادئة.',
+      origin: 'تشطيبات معدنية مقاومة للأكسدة وخشب أوروبي معالج',
+      application: 'إطارات الأبواب، المقابض، الخزائن، والتجهيزات الصحية',
     },
   };
 
   const MASTERPLAN_ZONES = {
     lagoon: {
       title: 'البحيرة الكريستالية ومسابح الإنفينيتي',
-      desc: 'مسطحات مائية بإدارة فندقية على مدار العام تحيط بالفلل والمساكن الرئيسية مع شاطئ رملي خاص.',
+      desc: 'مسطحات مائية بإدارة فندقية على مدار العام تحيط بالفلل والمساكن الرئيسية.',
     },
     villas: {
-      title: 'جناح الفلل الملكية المستقلة والتاون هاوس',
-      desc: 'ارتدادات خضراء واسعة ومجالس ضيافة منفصلة تمنح العائلة أقصى درجات الخصوصية والأمان.',
+      title: 'جناح الفلل المستقلة والتاون هاوس',
+      desc: 'ارتدادات خضراء واسعة ومجالس ضيافة منفصلة تمنح العائلة أقصى درجات الخصوصية.',
     },
     towers: {
       title: 'أبراج البنتهاوس وأجنحة الداون تاون',
-      desc: 'مصاعد خاصة سريعة، واجهات زجاجية 270 درجة، ومسابح سماوية مطلّة على الأفق.',
+      desc: 'مصاعد سريعة، واجهات زجاجية بارتفاع كامل، وتراسات مفتوحة على الأفق.',
     },
     club: {
       title: 'الممشى الأخضر 4 كم والنادي الصحي البوتيك',
-      desc: 'أكثر من 45% مساحات خضراء متصلة بنادٍ صحي، سبا متكامل، ومطاعم بوتيك منتقاة.',
+      desc: 'أكثر من 45% مساحات خضراء متصلة بنادٍ صحي، سبا، ومقاهٍ ومطاعم بوتيك.',
     },
-  };
-
-  const UPGRADE_LABELS = {
-    knx: 'نظام KNX الذكي',
-    kitchen: 'مطبخ إيطالي مدمج',
-    pool: 'تدفئة وتبريد المسبح',
-    acoustic: 'تنقية الهواء والعزل الصوتي',
   };
 
   const state = {
     currency: 'sar',
     selectedUnitId: ESTATE_DATA.units[0].id,
-    strategy: 'long-term', // 'long-term' | 'holiday-home'
-    years: 5,
-    appreciationPct: 8.0,
-    baseYieldPct: 8.4,
-    marble: 'calacatta',
-    selectedUpgrades: ['knx'],
-    upgradesSarTotal: 85000,
-    customTotalSar: 0,
-    lastNetReturnFmt: '',
-    lastRoiPctText: '',
+    selectedMaterial: 'travertine',
+    activeRoomIdx: 0,
   };
 
   const els = {
-    currSwitch: document.getElementById('vip-currency-switch'),
-    menuBtn: document.getElementById('vip-menu-btn'),
-    mobileDrawer: document.getElementById('vip-mobile-drawer'),
+    currencySwitch: document.getElementById('currency-switch'),
+    menuBtn: document.getElementById('menu-btn'),
+    mobileDrawer: document.getElementById('mobile-drawer'),
     heroSpotlightImg: document.getElementById('hero-spotlight-img'),
     spotlightCode: document.getElementById('spotlight-code'),
     spotlightTitle: document.getElementById('spotlight-title'),
     spotlightThumbs: document.getElementById('spotlight-thumbs'),
-    vipHeroStartPrice: document.getElementById('vip-hero-start-price'),
-    vipTrackRecord: document.getElementById('vip-track-record'),
-    vipUnitSelector: document.getElementById('vip-unit-selector'),
-    termUnitImg: document.getElementById('term-unit-img'),
-    termUnitTitle: document.getElementById('term-unit-title'),
-    termUnitPrice: document.getElementById('term-unit-price'),
-    termUnitSubtitle: document.getElementById('term-unit-subtitle'),
-    termUnitArea: document.getElementById('term-unit-area'),
-    termUnitTerrace: document.getElementById('term-unit-terrace'),
-    termUnitRooms: document.getElementById('term-unit-rooms'),
-    termUnitParking: document.getElementById('term-unit-parking'),
-    strategyToggle: document.getElementById('strategy-toggle'),
-    roiYears: document.getElementById('roi-years'),
-    roiYearsVal: document.getElementById('roi-years-val'),
-    roiAppreciation: document.getElementById('roi-appreciation'),
-    roiAppreciationVal: document.getElementById('roi-appreciation-val'),
-    roiYield: document.getElementById('roi-yield'),
-    roiYieldVal: document.getElementById('roi-yield-val'),
-    roiExitValue: document.getElementById('roi-exit-value'),
-    roiNetRent: document.getElementById('roi-net-rent'),
-    roiCapGain: document.getElementById('roi-cap-gain'),
-    roiTotalReturn: document.getElementById('roi-total-return'),
-    roiTotalPct: document.getElementById('roi-total-pct'),
-    roiSvgChart: document.getElementById('roi-svg-chart'),
-    customTotalPrice: document.getElementById('custom-total-price'),
-    marbleCards: document.getElementById('marble-cards'),
-    upgradesList: document.getElementById('upgrades-list'),
-    marblePreviewImg: document.getElementById('marble-preview-img'),
-    marblePreviewTag: document.getElementById('marble-preview-tag'),
-    marblePreviewDesc: document.getElementById('marble-preview-desc'),
-    bespokeDeltaLabel: document.getElementById('bespoke-delta-label'),
-    bespokeMilestones: document.getElementById('bespoke-milestones'),
-    vipLocationSummary: document.getElementById('vip-location-summary'),
-    masterplanCanvas: document.getElementById('masterplan-canvas'),
+    heroStartPrice: document.getElementById('hero-start-price'),
+    residenceTabs: document.getElementById('residence-tabs'),
+    unitPhoto: document.getElementById('unit-photo'),
+    unitTabBadge: document.getElementById('unit-tab-badge'),
+    unitPriceBadge: document.getElementById('unit-price-badge'),
+    unitTitle: document.getElementById('unit-title'),
+    unitSubtitle: document.getElementById('unit-subtitle'),
+    unitArea: document.getElementById('unit-area'),
+    unitTerrace: document.getElementById('unit-terrace'),
+    unitRooms: document.getElementById('unit-rooms'),
+    unitParking: document.getElementById('unit-parking'),
+    blueprintTotalArea: document.getElementById('blueprint-total-area'),
+    blueprintCanvas: document.getElementById('blueprint-canvas'),
+    blueprintReadout: document.getElementById('blueprint-readout'),
+    materialTabs: document.getElementById('material-tabs'),
+    materialImg: document.getElementById('material-img'),
+    materialCode: document.getElementById('material-code'),
+    materialStatus: document.getElementById('material-status'),
+    materialTitle: document.getElementById('material-title'),
+    materialDesc: document.getElementById('material-desc'),
+    materialOrigin: document.getElementById('material-origin'),
+    materialApplication: document.getElementById('material-application'),
+    milestoneUnitSelect: document.getElementById('milestone-unit-select'),
+    msUnitPrice: document.getElementById('ms-unit-price'),
+    msQuarterlyAmount: document.getElementById('ms-quarterly-amount'),
+    milestonesGrid: document.getElementById('milestones-grid'),
+    locationSummary: document.getElementById('location-summary'),
+    trackRecordGrid: document.getElementById('track-record-grid'),
+    masterplanSvgWrap: document.getElementById('masterplan-svg-wrap'),
     masterplanReadout: document.getElementById('masterplan-readout'),
-    vipAmenitiesStack: document.getElementById('vip-amenities-stack'),
-    vipConnList: document.getElementById('vip-conn-list'),
-    dosUnit: document.getElementById('dos-unit'),
-    dosMarble: document.getElementById('dos-marble'),
-    dosUpgrades: document.getElementById('dos-upgrades'),
-    dosTotalPrice: document.getElementById('dos-total-price'),
-    dosStrategy: document.getElementById('dos-strategy'),
-    dosHorizon: document.getElementById('dos-horizon'),
-    dosRoi: document.getElementById('dos-roi'),
-    conciergeForm: document.getElementById('concierge-form'),
-    vipName: document.getElementById('vip-name'),
-    vipPhone: document.getElementById('vip-phone'),
-    vipService: document.getElementById('vip-service'),
-    vipCity: document.getElementById('vip-city'),
-    vipDate: document.getElementById('vip-date'),
-    vipTime: document.getElementById('vip-time'),
-    vipPickup: document.getElementById('vip-pickup'),
-    vipNotes: document.getElementById('vip-notes'),
-    vipFeedback: document.getElementById('vip-feedback'),
+    amenitiesGrid: document.getElementById('amenities-grid'),
+    connectivityGrid: document.getElementById('connectivity-grid'),
+    dossierUnit: document.getElementById('dossier-unit'),
+    dossierMaterial: document.getElementById('dossier-material'),
+    dossierPrice: document.getElementById('dossier-price'),
+    dossierBooking: document.getElementById('dossier-booking'),
+    dossierHandover: document.getElementById('dossier-handover'),
+    viewingForm: document.getElementById('viewing-form'),
+    leadName: document.getElementById('lead-name'),
+    leadPhone: document.getElementById('lead-phone'),
+    leadUnit: document.getElementById('lead-unit'),
+    leadMaterial: document.getElementById('lead-material'),
+    leadCity: document.getElementById('lead-city'),
+    leadRequestType: document.getElementById('lead-request-type'),
+    leadDate: document.getElementById('lead-date'),
+    leadNotes: document.getElementById('lead-notes'),
+    formFeedback: document.getElementById('form-feedback'),
   };
 
-  function getUnit() {
+  function getSelectedUnit() {
     return ESTATE_DATA.units.find((u) => u.id === state.selectedUnitId) || ESTATE_DATA.units[0];
   }
 
   function formatMoney(sarAmount) {
     const rate = ESTATE_CONFIG.rates[state.currency] || ESTATE_CONFIG.rates.sar;
-    const val = Math.round(sarAmount * rate.mult);
-    const numStr = val.toLocaleString('en-US');
+    const converted = Math.round(sarAmount * rate.mult);
+    const numStr = converted.toLocaleString('en-US');
     return rate.code === 'USD' ? '$' + numStr : numStr + ' ' + rate.label;
   }
 
-  function formatCompact(sarAmount) {
-    const rate = ESTATE_CONFIG.rates[state.currency] || ESTATE_CONFIG.rates.sar;
-    const val = sarAmount * rate.mult;
-    if (val >= 1000000) {
-      return (val / 1000000).toFixed(2) + 'M ' + (rate.code === 'USD' ? '$' : rate.label);
-    }
-    return Math.round(val / 1000) + 'K';
-  }
-
-  function resolveImage(rel) {
-    return rel.startsWith('../') ? rel : '../' + rel.replace(/^\/+/, '');
+  function resolveImg(relPath) {
+    if (relPath.startsWith('../')) return relPath;
+    return '../' + relPath.replace(/^\/+/, '');
   }
 
   function getAmenitySvg(iconName) {
     switch (iconName) {
       case 'water':
-        return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>';
+        return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 10c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 16c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>';
       case 'trees':
-        return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22v-7"/><path d="M7 15h10l-3-6h2l-4-6-4 6h2l-3 6z"/></svg>';
+        return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-6"/><path d="M7 16h10l-3-6h2l-4-6-4 6h2l-3 6z"/></svg>';
       case 'shield':
-        return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/></svg>';
+        return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><polyline points="9 12 11 14 15 10"/></svg>';
       default:
-        return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="8" width="18" height="12"/><path d="M7 8V5a5 5 0 0 1 10 0v3"/></svg>';
+        return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12"/><path d="M7 8V5a5 5 0 0 1 10 0v3"/></svg>';
     }
   }
 
-  function renderStaticCollections() {
-    els.vipTrackRecord.innerHTML = ESTATE_DATA.trackRecord
+  function populateSelects() {
+    const unitOptions = ESTATE_DATA.units
+      .map((u) => `<option value="${u.id}">${u.title}</option>`)
+      .join('');
+    els.milestoneUnitSelect.innerHTML = unitOptions;
+    els.leadUnit.innerHTML = unitOptions;
+    els.milestoneUnitSelect.value = state.selectedUnitId;
+    els.leadUnit.value = state.selectedUnitId;
+  }
+
+  function renderHeroAndStatic() {
+    const minPriceSar = Math.min(...ESTATE_DATA.units.map((u) => u.priceSar));
+    els.heroStartPrice.textContent = formatMoney(minPriceSar);
+    els.locationSummary.textContent = ESTATE_CONFIG.locationSummary;
+    els.dossierHandover.textContent = ESTATE_CONFIG.handover;
+
+    els.trackRecordGrid.innerHTML = ESTATE_DATA.trackRecord
       .map(
         (t) => `
-      <div class="vip-kpi-cell">
+      <div class="track-cell">
         <strong>${t.value}</strong>
         <span>${t.label}</span>
       </div>`
       )
       .join('');
 
-    els.vipLocationSummary.textContent = ESTATE_CONFIG.locationSummary;
-
-    els.vipAmenitiesStack.innerHTML = ESTATE_DATA.amenities
+    els.amenitiesGrid.innerHTML = ESTATE_DATA.amenities
       .map(
         (a) => `
-      <article class="vip-amenity-row">
-        <div class="vip-amenity-ico">${getAmenitySvg(a.icon)}</div>
-        <div>
-          <h4>${a.title}</h4>
-          <p>${a.desc}</p>
-        </div>
+      <article class="amenity-card">
+        <div class="amenity-ico">${getAmenitySvg(a.icon)}</div>
+        <h3>${a.title}</h3>
+        <p>${a.desc}</p>
       </article>`
       )
       .join('');
 
-    els.vipConnList.innerHTML = ESTATE_DATA.connectivity
+    els.connectivityGrid.innerHTML = ESTATE_DATA.connectivity
       .map(
         (c) => `
-      <div class="vip-conn-item">
+      <div class="conn-row">
         <span>${c.place}</span>
         <strong>${c.time}</strong>
       </div>`
@@ -215,186 +202,138 @@
       .join('');
   }
 
-  function renderUnitSelectorAndPreview() {
-    const minPrice = Math.min(...ESTATE_DATA.units.map((u) => u.priceSar));
-    els.vipHeroStartPrice.textContent = formatMoney(minPrice);
-
-    els.vipUnitSelector.innerHTML = ESTATE_DATA.units
+  function renderResidenceTabs() {
+    els.residenceTabs.innerHTML = ESTATE_DATA.units
       .map((u) => {
-        const active = u.id === state.selectedUnitId;
+        const isActive = u.id === state.selectedUnitId;
         return `
-      <button type="button" class="vip-unit-tab ${active ? 'is-active' : ''}" data-unit="${u.id}" role="tab" aria-selected="${active}">
+      <button type="button" class="res-tab-btn ${isActive ? 'is-active' : ''}" data-unit="${u.id}" role="tab" aria-selected="${isActive}">
         <span>${u.tabLabel}</span>
         <strong>${u.title}</strong>
         <em>${formatMoney(u.priceSar)}</em>
       </button>`;
       })
       .join('');
-
-    const unit = getUnit();
-    els.termUnitImg.src = resolveImage(unit.image);
-    els.termUnitImg.alt = unit.title;
-    els.termUnitTitle.textContent = unit.title;
-    els.termUnitPrice.textContent = formatMoney(unit.priceSar);
-    els.termUnitSubtitle.textContent = unit.subtitle;
-    els.termUnitArea.textContent = unit.areaTotal;
-    els.termUnitTerrace.textContent = unit.areaTerrace;
-    els.termUnitRooms.textContent = unit.rooms;
-    els.termUnitParking.textContent = unit.parking;
   }
 
-  function renderRoiTerminal() {
-    const unit = getUnit();
-    const basePrice = state.customTotalSar > 0 ? state.customTotalSar : unit.priceSar;
-    const isHoliday = state.strategy === 'holiday-home';
-    const grossYieldPct = isHoliday ? state.baseYieldPct + 2.4 : state.baseYieldPct;
-    const mgmtFeeRate = isHoliday ? 0.12 : 0.04;
-    const appRate = state.appreciationPct / 100;
-
-    els.roiYearsVal.textContent = state.years + (state.years === 1 ? ' سنة' : ' سنوات');
-    els.roiAppreciationVal.textContent = state.appreciationPct.toFixed(1) + '%';
-    els.roiYieldVal.textContent =
-      state.baseYieldPct.toFixed(1) + '%' + (isHoliday ? ' (+2.4% فندقي)' : '');
-
-    let runningValue = basePrice;
-    let cumulativeRent = 0;
-    const yearlyPoints = [];
-
-    for (let y = 1; y <= state.years; y += 1) {
-      const grossRent = runningValue * (grossYieldPct / 100);
-      const netRentYear = grossRent * (1 - mgmtFeeRate);
-      cumulativeRent += netRentYear;
-      runningValue = runningValue * (1 + appRate);
-      yearlyPoints.push({
-        year: y,
-        value: runningValue,
-        rent: cumulativeRent,
-      });
-    }
-
-    const capGain = runningValue - basePrice;
-    const totalNetReturn = capGain + cumulativeRent;
-    const totalRoiPct = (totalNetReturn / basePrice) * 100;
-
-    els.roiExitValue.textContent = formatMoney(runningValue);
-    els.roiNetRent.textContent = formatMoney(cumulativeRent);
-    els.roiCapGain.textContent = formatMoney(capGain);
-    state.lastNetReturnFmt = formatMoney(totalNetReturn);
-    state.lastRoiPctText = totalRoiPct.toFixed(1) + '%';
-    els.roiTotalReturn.textContent = state.lastNetReturnFmt;
-    els.roiTotalPct.textContent =
-      'ROI: ' + state.lastRoiPctText + ' خلال ' + state.years + ' سنوات';
-
-    // Render SVG Chart
-    const svgW = 520;
-    const svgH = 170;
-    const padX = 28;
-    const padTop = 18;
-    const padBottom = 28;
-    const chartH = svgH - padTop - padBottom;
-    const maxVal = Math.max(...yearlyPoints.map((p) => p.value + p.rent)) * 1.05;
-    const colW = (svgW - padX * 2) / yearlyPoints.length;
-
-    const barsHtml = yearlyPoints
-      .map((pt, i) => {
-        const valH = (pt.value / maxVal) * chartH;
-        const rentH = (pt.rent / maxVal) * chartH;
-        const x = padX + i * colW + colW * 0.18;
-        const barW = Math.max(12, colW * 0.64);
-        const yVal = padTop + (chartH - valH);
-        const yRent = yVal - rentH;
+  function renderBlueprint(unit) {
+    const roomsHtml = unit.blueprint
+      .map((room, idx) => {
+        const cx = room.x + room.w / 2;
+        const cy = room.y + room.h / 2;
+        const isActive = idx === state.activeRoomIdx;
         return `
-      <g>
-        <rect x="${x.toFixed(1)}" y="${yRent.toFixed(1)}" width="${barW.toFixed(1)}" height="${rentH.toFixed(1)}" fill="#4B5B76" rx="2"/>
-        <rect x="${x.toFixed(1)}" y="${yVal.toFixed(1)}" width="${barW.toFixed(1)}" height="${valH.toFixed(1)}" fill="#D4AF63" rx="2"/>
-        <text x="${(x + barW / 2).toFixed(1)}" y="${svgH - 8}" text-anchor="middle" fill="#9CA5B4" font-family="Outfit, sans-serif" font-size="10">Y${pt.year}</text>
+      <g class="bp-room ${isActive ? 'is-active' : ''}" data-room-idx="${idx}" tabindex="0" role="button" aria-label="${room.label} ${room.dim}">
+        <rect x="${room.x}" y="${room.y}" width="${room.w}" height="${room.h}" fill="rgba(251, 249, 244, 0.85)" stroke="#1E201E" stroke-width="1.2"/>
+        <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#1E201E" font-family="Tajawal, sans-serif" font-size="10.5" font-weight="700">${room.label}</text>
+        <text x="${cx}" y="${cy + 11}" text-anchor="middle" fill="#8C6D3F" font-family="Outfit, sans-serif" font-size="9.5" font-weight="600">${room.dim}</text>
       </g>`;
       })
       .join('');
 
-    const lastPt = yearlyPoints[yearlyPoints.length - 1];
-    els.roiSvgChart.innerHTML = `
-      <svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg">
-        <line x1="${padX}" y1="${padTop + chartH}" x2="${svgW - padX}" y2="${padTop + chartH}" stroke="rgba(247,244,236,0.16)" stroke-width="1"/>
-        ${barsHtml}
-        <text x="${svgW - padX}" y="13" text-anchor="end" fill="#EFE0B9" font-family="Outfit, sans-serif" font-size="10.5" font-weight="600">
-          ${formatCompact(lastPt.value + lastPt.rent)}
-        </text>
+    els.blueprintCanvas.innerHTML = `
+      <svg class="blueprint-svg" viewBox="0 0 300 252" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="المخطط الهندسي للوحدة">
+        <defs>
+          <pattern id="salonGrid" width="12" height="12" patternUnits="userSpaceOnUse">
+            <path d="M 12 0 L 0 0 0 12" fill="none" stroke="rgba(30,32,30,0.08)" stroke-width="0.6"/>
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="300" height="252" fill="url(#salonGrid)"/>
+        <rect x="6" y="6" width="288" height="240" fill="none" stroke="#8C6D3F" stroke-width="1.15" stroke-dasharray="4 3"/>
+        ${roomsHtml}
       </svg>`;
+
+    const activeRoom = unit.blueprint[state.activeRoomIdx] || unit.blueprint[0];
+    els.blueprintReadout.innerHTML = `<span>${activeRoom.label}</span><strong class="num-font">${activeRoom.dim}</strong>`;
   }
 
-  function renderCustomizer() {
-    const unit = getUnit();
-    const palette = MARBLE_PALETTES[state.marble] || MARBLE_PALETTES.calacatta;
+  function renderSelectedResidence() {
+    const unit = getSelectedUnit();
+    els.unitPhoto.src = resolveImg(unit.image);
+    els.unitPhoto.alt = unit.title;
+    els.unitTabBadge.textContent = unit.tabLabel;
+    els.unitPriceBadge.textContent = formatMoney(unit.priceSar);
+    els.unitTitle.textContent = unit.title;
+    els.unitSubtitle.textContent = unit.subtitle;
+    els.unitArea.textContent = unit.areaTotal;
+    els.unitTerrace.textContent = unit.areaTerrace;
+    els.unitRooms.textContent = unit.rooms;
+    els.unitParking.textContent = unit.parking;
+    els.blueprintTotalArea.textContent = unit.areaTotal + ' + ' + unit.areaTerrace + ' تراس';
+    renderBlueprint(unit);
+  }
 
-    // Update upgrade price labels dynamically in current currency
-    els.upgradesList.querySelectorAll('.upgrade-price').forEach((span) => {
-      const baseSar = Number(span.dataset.baseSar || 0);
-      span.textContent = '+' + formatMoney(baseSar);
-    });
+  function renderMaterials() {
+    const mat = MATERIALS[state.selectedMaterial] || MATERIALS.travertine;
+    els.materialImg.src = mat.img;
+    els.materialImg.alt = mat.title;
+    els.materialCode.textContent = mat.code;
+    els.materialStatus.textContent = mat.status;
+    els.materialTitle.textContent = mat.title;
+    els.materialDesc.textContent = mat.desc;
+    els.materialOrigin.textContent = mat.origin;
+    els.materialApplication.textContent = mat.application;
+  }
 
-    const marbleAddSar = Math.round(unit.priceSar * palette.pctAdd);
-    const totalDeltaSar = marbleAddSar + state.upgradesSarTotal;
-    state.customTotalSar = unit.priceSar + totalDeltaSar;
+  function renderMilestones() {
+    const unit = getSelectedUnit();
+    els.msUnitPrice.textContent = formatMoney(unit.priceSar);
+    els.msQuarterlyAmount.textContent = formatMoney(unit.priceSar * 0.05);
 
-    els.customTotalPrice.textContent = formatMoney(state.customTotalSar);
-    els.bespokeDeltaLabel.textContent = 'إضافة التخصيص: +' + formatMoney(totalDeltaSar);
-
-    els.marblePreviewImg.src = palette.img;
-    els.marblePreviewTag.textContent = palette.tag;
-    els.marblePreviewDesc.textContent = palette.desc;
-
-    els.bespokeMilestones.innerHTML = ESTATE_DATA.paymentMilestones
+    els.milestonesGrid.innerHTML = ESTATE_DATA.paymentMilestones
       .map((m) => {
-        const amt = state.customTotalSar * (m.pct / 100);
+        const amountSar = unit.priceSar * (m.pct / 100);
         return `
-      <div class="b-milestone-row">
-        <span>${m.step} · ${m.title} (${m.pct}%)</span>
-        <strong>${formatMoney(amt)}</strong>
-      </div>`;
+      <article class="milestone-card">
+        <div>
+          <div class="ms-card-top">
+            <span class="ms-step">STEP ${m.step}</span>
+            <span class="ms-pct">${m.pct}%</span>
+          </div>
+          <h3>${m.title}</h3>
+          <p>${m.timing}</p>
+        </div>
+        <div>
+          <div class="ms-progress">
+            <div class="ms-progress-bar" style="width:${m.pct}%"></div>
+          </div>
+          <div class="ms-amount-row">
+            <span>قيمة المرحلة</span>
+            <strong>${formatMoney(amountSar)}</strong>
+          </div>
+        </div>
+      </article>`;
       })
       .join('');
   }
 
-  function renderInvestorDossier() {
-    const unit = getUnit();
-    const palette = MARBLE_PALETTES[state.marble] || MARBLE_PALETTES.calacatta;
-    const upgradeNames = state.selectedUpgrades.length
-      ? state.selectedUpgrades.map((k) => UPGRADE_LABELS[k]).join(' + ')
-      : 'الباقة القياسية';
-
-    els.dosUnit.textContent = unit.title;
-    els.dosMarble.textContent = palette.name + ' (' + palette.arName + ')';
-    els.dosUpgrades.textContent = upgradeNames;
-    els.dosTotalPrice.textContent = formatMoney(state.customTotalSar);
-    els.dosStrategy.textContent =
-      state.strategy === 'holiday-home'
-        ? 'بيوت عطلات وإدارة فندقية'
-        : 'إيجار طويل الأمد';
-    els.dosHorizon.textContent = state.years + ' سنوات · نمو ' + state.appreciationPct.toFixed(1) + '%';
-    els.dosRoi.textContent = state.lastNetReturnFmt + ' (' + state.lastRoiPctText + ')';
+  function renderDossier() {
+    const unit = getSelectedUnit();
+    const mat = MATERIALS[state.selectedMaterial] || MATERIALS.travertine;
+    els.dossierUnit.textContent = unit.title;
+    els.dossierMaterial.textContent = mat.title;
+    els.dossierPrice.textContent = formatMoney(unit.priceSar);
+    els.dossierBooking.textContent = formatMoney(unit.priceSar * 0.1);
   }
 
   function refreshAll() {
-    renderUnitSelectorAndPreview();
-    renderCustomizer();
-    renderRoiTerminal();
-    renderInvestorDossier();
+    const minPriceSar = Math.min(...ESTATE_DATA.units.map((u) => u.priceSar));
+    els.heroStartPrice.textContent = formatMoney(minPriceSar);
+    renderResidenceTabs();
+    renderSelectedResidence();
+    renderMilestones();
+    renderDossier();
   }
 
-  function syncUpgradesState() {
-    const checked = Array.from(
-      els.upgradesList.querySelectorAll('input[type="checkbox"]:checked')
-    );
-    state.selectedUpgrades = checked.map((cb) => cb.value);
-    state.upgradesSarTotal = checked.reduce(
-      (sum, cb) => sum + Number(cb.dataset.sar || 0),
-      0
-    );
+  function selectUnit(unitId) {
+    state.selectedUnitId = unitId;
+    state.activeRoomIdx = 0;
+    els.milestoneUnitSelect.value = unitId;
+    els.leadUnit.value = unitId;
+    refreshAll();
   }
 
   function bindEvents() {
-    // Mobile nav
     els.menuBtn.addEventListener('click', () => {
       const isHidden = els.mobileDrawer.hidden;
       els.mobileDrawer.hidden = !isHidden;
@@ -408,18 +347,16 @@
       }
     });
 
-    // Currency switcher
-    els.currSwitch.addEventListener('click', (e) => {
-      const btn = e.target.closest('.v-curr-btn');
+    els.currencySwitch.addEventListener('click', (e) => {
+      const btn = e.target.closest('.curr-btn');
       if (!btn) return;
       state.currency = btn.dataset.curr;
-      els.currSwitch.querySelectorAll('.v-curr-btn').forEach((b) => {
+      els.currencySwitch.querySelectorAll('.curr-btn').forEach((b) => {
         b.classList.toggle('is-active', b === btn);
       });
       refreshAll();
     });
 
-    // Hero Gallery Spotlight
     els.spotlightThumbs.addEventListener('click', (e) => {
       const btn = e.target.closest('.thumb-btn');
       if (!btn) return;
@@ -431,132 +368,118 @@
       els.spotlightCode.textContent = btn.dataset.code;
     });
 
-    // Unit selector tabs
-    els.vipUnitSelector.addEventListener('click', (e) => {
-      const tab = e.target.closest('.vip-unit-tab');
-      if (!tab) return;
-      state.selectedUnitId = tab.dataset.unit;
-      refreshAll();
-    });
-
-    // Strategy toggle
-    els.strategyToggle.addEventListener('click', (e) => {
-      const btn = e.target.closest('.strat-btn');
+    els.residenceTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.res-tab-btn');
       if (!btn) return;
-      state.strategy = btn.dataset.strategy;
-      els.strategyToggle.querySelectorAll('.strat-btn').forEach((b) => {
-        b.classList.toggle('is-active', b === btn);
+      selectUnit(btn.dataset.unit);
+    });
+
+    els.blueprintCanvas.addEventListener('click', (e) => {
+      const room = e.target.closest('.bp-room');
+      if (!room) return;
+      state.activeRoomIdx = Number(room.dataset.roomIdx || 0);
+      renderBlueprint(getSelectedUnit());
+    });
+
+    els.materialTabs.addEventListener('click', (e) => {
+      const tab = e.target.closest('.material-tab');
+      if (!tab) return;
+      state.selectedMaterial = tab.dataset.material;
+      els.materialTabs.querySelectorAll('.material-tab').forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
       });
-      renderRoiTerminal();
-      renderInvestorDossier();
+      const mat = MATERIALS[state.selectedMaterial] || MATERIALS.travertine;
+      els.leadMaterial.value = mat.label;
+      renderMaterials();
+      renderDossier();
     });
 
-    // ROI sliders
-    els.roiYears.addEventListener('input', () => {
-      state.years = Number(els.roiYears.value);
-      renderRoiTerminal();
-      renderInvestorDossier();
-    });
-    els.roiAppreciation.addEventListener('input', () => {
-      state.appreciationPct = Number(els.roiAppreciation.value);
-      renderRoiTerminal();
-      renderInvestorDossier();
-    });
-    els.roiYield.addEventListener('input', () => {
-      state.baseYieldPct = Number(els.roiYield.value);
-      renderRoiTerminal();
-      renderInvestorDossier();
+    els.milestoneUnitSelect.addEventListener('change', () => {
+      selectUnit(els.milestoneUnitSelect.value);
     });
 
-    // Marble palette cards
-    els.marbleCards.addEventListener('click', (e) => {
-      const card = e.target.closest('.marble-card');
-      if (!card) return;
-      state.marble = card.dataset.marble;
-      els.marbleCards.querySelectorAll('.marble-card').forEach((c) => {
-        c.classList.toggle('is-active', c === card);
-      });
-      renderCustomizer();
-      renderRoiTerminal();
-      renderInvestorDossier();
+    els.leadUnit.addEventListener('change', () => {
+      selectUnit(els.leadUnit.value);
     });
 
-    // Smart Home upgrades
-    els.upgradesList.addEventListener('change', () => {
-      syncUpgradesState();
-      renderCustomizer();
-      renderRoiTerminal();
-      renderInvestorDossier();
+    els.leadMaterial.addEventListener('change', () => {
+      const matchKey = Object.keys(MATERIALS).find(
+        (key) => MATERIALS[key].label === els.leadMaterial.value
+      );
+      if (matchKey) {
+        state.selectedMaterial = matchKey;
+        els.materialTabs.querySelectorAll('.material-tab').forEach((t) => {
+          const active = t.dataset.material === matchKey;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        renderMaterials();
+        renderDossier();
+      }
     });
 
-    // Masterplan interactive SVG zones
-    els.masterplanCanvas.addEventListener('click', (e) => {
+    els.masterplanSvgWrap.addEventListener('click', (e) => {
       const zone = e.target.closest('.mp-zone');
       if (!zone) return;
       const info = MASTERPLAN_ZONES[zone.dataset.zone];
       if (!info) return;
-      els.masterplanCanvas.querySelectorAll('.mp-zone').forEach((z) => {
+      els.masterplanSvgWrap.querySelectorAll('.mp-zone').forEach((z) => {
         z.classList.toggle('is-active', z === zone);
       });
       els.masterplanReadout.innerHTML = `<strong>${info.title}</strong><span>${info.desc}</span>`;
     });
 
-    // Concierge Form -> WhatsApp Investor Brief
-    els.conciergeForm.addEventListener('submit', (e) => {
+    els.viewingForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = els.vipName.value.trim();
-      const phone = els.vipPhone.value.trim();
+      const name = els.leadName.value.trim();
+      const phone = els.leadPhone.value.trim();
 
       if (!name || !phone) {
-        els.vipFeedback.textContent = 'يرجى إدخال اسم المستثمر ورقم الهاتف المباشر لتأكيد حجز الديوان الخاص.';
-        els.vipFeedback.className = 'vip-feedback is-error';
+        els.formFeedback.textContent = 'يرجى إدخال الاسم الكامل ورقم الجوال لإرسال طلب المعاينة.';
+        els.formFeedback.className = 'form-feedback is-error';
         return;
       }
 
-      const unit = getUnit();
-      const palette = MARBLE_PALETTES[state.marble] || MARBLE_PALETTES.calacatta;
+      const unit = getSelectedUnit();
+      const mat = MATERIALS[state.selectedMaterial] || MATERIALS.travertine;
       const rateCode = ESTATE_CONFIG.rates[state.currency].code;
-      const upgradesText = state.selectedUpgrades.length
-        ? state.selectedUpgrades.map((k) => UPGRADE_LABELS[k]).join('، ')
-        : 'بدون إضافات';
-      const stratText =
-        state.strategy === 'holiday-home'
-          ? 'بيوت عطلات وإدارة فندقية'
-          : 'إيجار طويل الأمد';
+      const dateStr = els.leadDate.value || 'مرن حسب التنسيق';
+      const notes = els.leadNotes.value.trim() || 'لا توجد ملاحظات إضافية';
 
-      const briefLines = [
-        'ملف مستثمر تنفيذي وجدولة ديوان خاص — الفئة الملكية VIP',
-        'المشروع: ' + ESTATE_CONFIG.projectTitle + ' (' + ESTATE_CONFIG.developerName + ')',
-        'المستثمر: ' + name,
-        'الهاتف المباشر: ' + phone,
-        'الأصل العقاري: ' + unit.title,
-        'لوحة الرخام: ' + palette.name + ' (' + palette.arName + ')',
-        'الحزم الذكية: ' + upgradesText,
-        'القيمة المخصصة (' + rateCode + '): ' + formatMoney(state.customTotalSar),
-        'توقعات ROI (' + state.years + ' سنوات / ' + stratText + '): عائد صافي ' + state.lastNetReturnFmt + ' (' + state.lastRoiPctText + ')',
-        'الخدمة المطلوبة: ' + els.vipService.value,
-        'المدينة: ' + els.vipCity.value,
-        'التاريخ والفترة: ' + (els.vipDate.value || 'مرن') + ' · ' + els.vipTime.value,
-        'نقطة الانطلاق / التوصيل: ' + (els.vipPickup.value.trim() || 'سيتم التحديد مع الكونسيرج'),
-        'ملاحظات: ' + (els.vipNotes.value.trim() || 'لا توجد'),
+      const msgLines = [
+        'طلب معاينة خاصة والكتيّب المعماري — أفق السحاب ريزيدنس',
+        'المطور: ' + ESTATE_CONFIG.developerName,
+        'الاسم: ' + name,
+        'الجوال / واتساب: ' + phone,
+        'نوع الطلب: ' + els.leadRequestType.value,
+        'المدينة المفضّلة: ' + els.leadCity.value,
+        'الوحدة المختارة: ' + unit.title,
+        'السعر (' + rateCode + '): ' + formatMoney(unit.priceSar),
+        'طابع الخامات: ' + mat.title,
+        'خطة الدفعات: ' + ESTATE_CONFIG.planSummary + ' (دفعة الحجز 10%: ' + formatMoney(unit.priceSar * 0.1) + ')',
+        'الموعد المقترح: ' + dateStr,
+        'ملاحظات: ' + notes,
       ];
 
       const waUrl =
         'https://wa.me/' +
         ESTATE_CONFIG.whatsappNumber +
         '?text=' +
-        encodeURIComponent(briefLines.join('\n'));
+        encodeURIComponent(msgLines.join('\n'));
 
-      els.vipFeedback.textContent =
-        'تم إعداد الملف التنفيذي بنجاح وجاري توجيهك إلى مكتب الكونسيرج الخاص عبر واتساب.';
-      els.vipFeedback.className = 'vip-feedback is-success';
+      els.formFeedback.textContent =
+        'تم تجهيز ملف الطلب المعماري بنجاح، جاري فتح واتساب للتواصل مع المستشار العقاري.';
+      els.formFeedback.className = 'form-feedback is-success';
       window.open(waUrl, '_blank', 'noopener');
     });
   }
 
   function init() {
-    renderStaticCollections();
-    syncUpgradesState();
+    populateSelects();
+    renderHeroAndStatic();
+    renderMaterials();
     refreshAll();
     bindEvents();
   }

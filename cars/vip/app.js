@@ -1,5 +1,5 @@
 /* ============================================================
-   CHROME PRO — VIP Tier ($250): Monaco Supercar Vault
+   CHROME PRO — Stealth Wind-Tunnel Motorsport & Bespoke Armor Studio
    cars/vip/app.js
    ============================================================ */
 
@@ -8,392 +8,486 @@
 
   const WHATSAPP_NUMBER = '967782259937';
 
-  const VEHICLE_TIERS = {
-    sedan: { name: 'Sedan / Executive', ar: 'سيدان فاخرة وكوبيه', factor: 1.0 },
-    suv: { name: 'Luxury SUV', ar: 'دفع رباعي فارهة', factor: 1.28 },
-    supercar: { name: 'Supercar / Hypercar', ar: 'سوبركار / هايبركار', factor: 1.55 }
+  const CHASSIS_CLASSES = {
+    sedan: { name: 'سيدان / GT كوبيه', factor: 1.0 },
+    suv: { name: 'دفع رباعي فارهة SUV', factor: 1.28 },
+    supercar: { name: 'سوبركار / هايبركار', factor: 1.55 }
   };
 
   const PPF_FINISHES = {
-    'ultra-gloss': { name: 'Ultra-Gloss', ar: 'لمعان مرآتي فائق الشفافية', surcharge: 0 },
-    'stealth-matte': { name: 'Stealth Matte', ar: 'مطفي حريري خفي (Stealth)', surcharge: 1400 }
+    gloss: {
+      name: 'Gloss Ultra-Clear (8.5 mil)',
+      spec: 'سماكة 8.5 ميل (215+ ميكرون) — لمعان مرآتي',
+      surcharge: 0
+    },
+    stealth: {
+      name: 'Stealth Satin Matte (9.0 mil)',
+      spec: 'سماكة 9.0 ميل (225+ ميكرون) — مطفي ساتان',
+      surcharge: 1400
+    }
   };
 
-  const BASE_ZONES = {
-    front: { label: 'Front Impact Kit (واجهة + كبوت + مرايا + أنوار)', price: 2900, warranty: 5, days: 1.5 },
-    fullbody: { label: 'Full Body Wrap (تغليف كامل بدون فواصل)', price: 9200, warranty: 10, days: 4 },
-    ceramic: { label: 'Ceramic Coat 9H Double Layer (طبقتان)', price: 2100, warranty: 5, days: 1 },
-    leather: { label: 'Leather & Alcantara Shield (درع المقصورة)', price: 1250, warranty: 2, days: 0.5 }
+  const ZONE_BASE_PRICES = {
+    front: 2900,
+    fullbody: 9400,
+    wheels: 850,
+    interior: 1350,
+    ceramicTopCoat: 1850
   };
 
-  const LAB_CASES = {
+  const VLT_DATA = {
+    0:  { ir: '0%',    tser: '0%',  price: 0,    opacity: 0.06, note: 'بدون عازل حراري على النوافذ' },
+    5:  { ir: '98.5%', tser: '72%', price: 1850, opacity: 0.86, note: 'خصوصية قصوى وعزل حراري فائق للأشعة تحت الحمراء (99.9% UV)' },
+    10: { ir: '98.5%', tser: '71%', price: 1850, opacity: 0.80, note: 'عزل حراري عالٍ جداً مع خصوصية داكنة (99.9% UV)' },
+    15: { ir: '98.5%', tser: '70%', price: 1750, opacity: 0.72, note: 'درجة رياضية داكنة مع رفض حراري 98.5% IR' },
+    20: { ir: '98.5%', tser: '69%', price: 1750, opacity: 0.66, note: 'خصوصية رياضية مع عزل حراري نانو سيراميك 98.5% IR' },
+    25: { ir: '98.0%', tser: '68%', price: 1650, opacity: 0.58, note: 'توازن متقدم بين الخصوصية والعزل الحراري (99.9% UV)' },
+    30: { ir: '98.0%', tser: '67%', price: 1650, opacity: 0.52, note: 'وضوح عالٍ ليلاً مع عزل حراري 98% IR' },
+    35: { ir: '97.5%', tser: '66%', price: 1650, opacity: 0.45, note: 'رؤية ليلية واضحة مع عزل حراري متقدم لصيف الرياض (99.9% UV)' },
+    40: { ir: '97.0%', tser: '64%', price: 1600, opacity: 0.39, note: 'درجة نهارية مريحة للعين مع عزل حراري 97% IR' },
+    45: { ir: '96.5%', tser: '62%', price: 1600, opacity: 0.34, note: 'رؤية صافية وعزل حراري نانوي مستقر (99.9% UV)' },
+    50: { ir: '96.0%', tser: '60%', price: 1550, opacity: 0.28, note: 'تظليل خفيف يحفظ الإضاءة الداخلية مع عزل 96% IR' },
+    55: { ir: '95.5%', tser: '59%', price: 1550, opacity: 0.24, note: 'نفاذية ضوء عالية وحماية كاملة من الأشعة فوق البنفسجية' },
+    60: { ir: '95.0%', tser: '58%', price: 1500, opacity: 0.20, note: 'شفافية متقدمة مناسبة للزجاج الأمامي والجانبي' },
+    65: { ir: '94.5%', tser: '57%', price: 1500, opacity: 0.16, note: 'مظهر مصنعي شفاف مع حجب حراري نانوي فعال' },
+    70: { ir: '94.0%', tser: '56%', price: 1450, opacity: 0.12, note: 'فيلم شفاف فائق الوضوح يعزل الحرارة دون تعتيم الزجاج' }
+  };
+
+  const BA_CASES = {
     ppf: {
-      title: 'حماية كاملة بالفيلم الشفاف PPF',
-      desc: 'تغليف الهيكل كاملاً بفيلم حماية فائق الشفافية مع ثني الحواف للداخل وخاصية الالتئام الذاتي بالحرارة.',
+      badge: 'درع حماية ذاتي المعالجة',
+      title: 'تغليف كامل بفيلم PPF عالي النقاء',
+      desc: 'تغليف الهيكل بسماكة 8 إلى 10 ميل (mil) — 200+ ميكرون لامتصاص ضربات الحصى والترميل مع خاصية الالتئام الذاتي بالحرارة وثني الحواف للداخل.',
       beforeImg: '../assets/images/ba-ppf-before.jpg',
       afterImg: '../assets/images/ba-ppf-after.jpg',
       beforeLabel: 'قبل: معرض للترميل والحصى',
       afterLabel: 'بعد: درع التئام ذاتي',
-      pills: ['XPEL Ultimate Plus', 'ضمان 10 سنوات', 'ثني حواف مخفي']
+      specs: [
+        { label: 'سماكة الفيلم', val: '8 إلى 10 ميل (200+ ميكرون)' },
+        { label: 'مدة التنفيذ', val: '3 – 4 أيام عمل' },
+        { label: 'الضمان الرسمي', val: '10 سنوات معتمدة' },
+        { label: 'الخامة المعتمدة', val: 'XPEL Ultimate Plus / Stealth' }
+      ]
     },
     ceramic: {
-      title: 'نانو سيراميك 9H/10H مزدوج الطبقات',
-      desc: 'تصحيح طلاء متكامل مع تطبيق طبقتين كريستال سيراميك تمنحان لمعاناً زجاجياً عميقاً وطرداً مائياً.',
+      badge: 'تصحيح طلاء + سيراميك 9H',
+      title: 'معالجة وتلميع نانو سيراميك 9H',
+      desc: 'إزالة الخدوش الدائرية وبهتان الطلاء بنسبة 95% مع تطبيق طبقة نانو سيراميك هيدروفوبيك تمنح عمقاً لونياً فائقاً وسهولة غسيل.',
       beforeImg: '../assets/images/ba-ceramic-before.jpg',
       afterImg: '../assets/images/ba-ceramic-after.jpg',
       beforeLabel: 'قبل: دوائر غسيل وبهتان',
-      afterLabel: 'بعد: عمق لوني 100%',
-      pills: ['Gtechniq Crystal Serum', 'ضمان 5 سنوات', 'طرد مائي فائق']
+      afterLabel: 'بعد: لمعان وتصحيح 100%',
+      specs: [
+        { label: 'صلابة الطبقة', val: '9H / 10H Crystal' },
+        { label: 'مدة التنفيذ', val: 'يوم ونصف' },
+        { label: 'الضمان الرسمي', val: '5 سنوات معتمدة' },
+        { label: 'الخامة المعتمدة', val: 'Gtechniq Crystal Serum' }
+      ]
     },
     tint: {
-      title: 'عازل حراري نانو سيراميك IR 98%',
-      desc: 'تظليل نانو سيراميك بدرجة VLT مخصصة يحجب الأشعة تحت الحمراء بنسبة 98% مع رؤية ليلية صافية.',
+      badge: 'عزل حراري 98.5% IR',
+      title: 'تظليل نانو سيراميك مقاوم للحرارة',
+      desc: 'عزل حراري نانوي يحجب الأشعة تحت الحمراء بنسبة تصل إلى 98.5% والأشعة فوق البنفسجية بنسبة 99.9% مع رؤية ليلية واضحة.',
       beforeImg: '../assets/images/ba-tint-before.jpg',
       afterImg: '../assets/images/ba-tint-after.jpg',
-      beforeLabel: 'قبل: حرارة لافحة داخل المقصورة',
-      afterLabel: 'بعد: عزل 98% IR',
-      pills: ['3M Crystalline Series', 'حجب 99.9% UV', 'ضمان 10 سنوات']
+      beforeLabel: 'قبل: نفاذ حرارة وأشعة الشمس',
+      afterLabel: 'بعد: عزل حراري IR مستقر',
+      specs: [
+        { label: 'حجب الحرارة IR', val: 'حتى 98.5%' },
+        { label: 'مدة التنفيذ', val: '3 ساعات' },
+        { label: 'الضمان الرسمي', val: '10 سنوات استبدال' },
+        { label: 'الخامة المعتمدة', val: '3M Crystalline Series' }
+      ]
     },
     interior: {
-      title: 'حماية الجلود والألكانتارا والمقصورة',
-      desc: 'تعقيم بالبخار الحراري وتطبيق درع نانو يحمي المقاعد الجلدية والألكانتارا من التصبغ والتشقق.',
+      badge: 'حماية الجلود والألكانتارا',
+      title: 'عناية تفصيلية ودرع المقصورة',
+      desc: 'تعقيم بالبخار الحراري وإزالة البقع مع تغذية وحماية الجلود الطبيعية والألكانتارا وألياف الكاربون بمواد ألمانية أصلية.',
       beforeImg: '../assets/images/ba-interior-before.jpg',
       afterImg: '../assets/images/ba-interior-after.jpg',
-      beforeLabel: 'قبل: بهتان واتساخ الأنسجة',
-      afterLabel: 'بعد: نظافة ودرع حماية',
-      pills: ['Koch-Chemie German', 'حماية ضد التصبغات', 'تعقيم نانو']
+      beforeLabel: 'قبل: إجهاد وبهتان الأنسجة',
+      afterLabel: 'بعد: تعقيم وحماية نانو',
+      specs: [
+        { label: 'نوع المعالجة', val: 'بخار حراري + نانو جلود' },
+        { label: 'مدة التنفيذ', val: '6 ساعات' },
+        { label: 'الضمان الرسمي', val: 'حماية سنة ضد التصبغات' },
+        { label: 'الخامة المعتمدة', val: 'Koch-Chemie Leather Star' }
+      ]
     }
   };
 
-  const VAULT_GALLERY = [
-    { id: 1, category: 'ceramic', catName: 'نانو سيراميك', img: '../assets/images/g-1.jpg', label: 'بورش 911 GT3 RS', sub: 'تصحيح طلاء 3 مراحل + سيراميك مزدوج 10H', warranty: '5 سنوات' },
-    { id: 2, category: 'ppf', catName: 'تغليف PPF', img: '../assets/images/g-2.jpg', label: 'مرسيدس G63 AMG', sub: 'تغليف Stealth Matte كامل مع ثني الحواف', warranty: '10 سنوات' },
-    { id: 3, category: 'ceramic', catName: 'نانو سيراميك', img: '../assets/images/g-3.jpg', label: 'لامبورغيني هوراكان', sub: 'طلاء كريستال سيراميك + حماية الجنوط', warranty: '5 سنوات' },
-    { id: 4, category: 'tint', catName: 'عازل حراري', img: '../assets/images/g-4.jpg', label: 'بي إم دبليو M8 كومبيتيشن', sub: 'عازل حراري IR 98% بدرجة 30% VLT', warranty: '10 سنوات' },
-    { id: 5, category: 'interior', catName: 'مقصورة وتجليد', img: '../assets/images/g-5.jpg', label: 'رينج روفر أوتوبيوغرافي', sub: 'درع الجلود والألكانتارا + تعقيم بالبخار', warranty: 'سنتان' },
-    { id: 6, category: 'ppf', catName: 'تغليف PPF', img: '../assets/images/g-6.jpg', label: 'فيراري F8 تريبوتو', sub: 'تغليف كامل Ultra-Gloss ذاتي الالتئام', warranty: '10 سنوات' },
-    { id: 7, category: 'ppf', catName: 'تغليف PPF', img: '../assets/images/g-7.jpg', label: 'لكزس LX600 VIP', sub: 'حماية الواجهة الأمامية والبانوراما', warranty: '5 سنوات' },
-    { id: 8, category: 'ceramic', catName: 'نانو سيراميك', img: '../assets/images/g-8.jpg', label: 'أودي RS7 سبورتباك', sub: 'إزالة الدوائر بنسبة 95% + سيراميك 9H', warranty: '5 سنوات' },
-    { id: 9, category: 'ceramic', catName: 'نانو سيراميك', img: '../assets/images/g-9.jpg', label: 'لاندكروزر 300 GR', sub: 'نانو سيراميك للهيكل والجنوط والزجاج', warranty: '5 سنوات' },
-    { id: 10, category: 'interior', catName: 'مقصورة وتجليد', img: '../assets/images/g-10.jpg', label: 'ماكلارين 720S', sub: 'حماية الكاربون فايبر وتجليد السقف', warranty: '3 سنوات' },
-    { id: 11, category: 'ceramic', catName: 'نانو سيراميك', img: '../assets/images/g-11.jpg', label: 'مكابح وجنوط سيراميك', sub: 'طلاء حراري مقاوم لغبار المكابح والحرارة', warranty: '3 سنوات' },
-    { id: 12, category: 'ppf', catName: 'تغليف PPF', img: '../assets/images/g-12.jpg', label: 'فحص تشطيب الوكالة النهائي', sub: 'مراجعة شاملة تحت إضاءة الديتيلنج الطيفية', warranty: '10 سنوات' }
+  const GARAGE_ITEMS = [
+    { id: 1,  category: 'ceramic',  catName: 'نانو سيراميك',   img: '../assets/images/g-1.jpg',  label: 'بورش 911 GT3 RS',       sub: 'تصحيح طلاء 3 مراحل + سيراميك 9H/10H', duration: 'يومان',        warranty: '5 سنوات' },
+    { id: 2,  category: 'ppf',      catName: 'حماية PPF',      img: '../assets/images/g-2.jpg',  label: 'مرسيدس G63 AMG',        sub: 'تغليف Stealth Matte كامل بسماكة 9 ميل (225+ ميكرون)', duration: '4 أيام عمل',  warranty: '10 سنوات' },
+    { id: 3,  category: 'ceramic',  catName: 'نانو سيراميك',   img: '../assets/images/g-3.jpg',  label: 'لامبورغيني هوراكان',    sub: 'طلاء نانو كريستال فائق الطرد المائي', duration: 'يومان',        warranty: '5 سنوات' },
+    { id: 4,  category: 'tint',     catName: 'عازل حراري IR',  img: '../assets/images/g-4.jpg',  label: 'بي إم دبليو M8',        sub: 'عازل حراري نانو سيراميك 35% VLT (97.5% IR)', duration: '3 ساعات',      warranty: '10 سنوات' },
+    { id: 5,  category: 'interior', catName: 'مقصورة وتجليد',  img: '../assets/images/g-5.jpg',  label: 'رينج روفر أوتوبيوغرافي', sub: 'تعقيم بالبخار وحماية جلود المقصورة الفاخرة', duration: '6 ساعات',      warranty: 'سنة واحدة' },
+    { id: 6,  category: 'ppf',      catName: 'حماية PPF',      img: '../assets/images/g-6.jpg',  label: 'فيراري F8 تريبوتو',    sub: 'تغليف كامل بفيلم Gloss Ultra-Clear ثني حواف مخفي', duration: '4 أيام عمل',  warranty: '10 سنوات' },
+    { id: 7,  category: 'ppf',      catName: 'حماية PPF',      img: '../assets/images/g-7.jpg',  label: 'لكزس LX600',            sub: 'حماية الواجهة الأمامية والكبوت والمرايا (8–10 mil)', duration: 'يوم واحد',     warranty: '5 سنوات' },
+    { id: 8,  category: 'ceramic',  catName: 'نانو سيراميك',   img: '../assets/images/g-8.jpg',  label: 'أودي RS7 سبورتباك',     sub: 'معالجة الخدوش الدائرية بنسبة 95% + سيراميك', duration: 'يوم ونصف',     warranty: '5 سنوات' },
+    { id: 9,  category: 'ceramic',  catName: 'نانو سيراميك',   img: '../assets/images/g-9.jpg',  label: 'لاندكروزر 300',         sub: 'حماية الهيكل والجنوط والزجاج الأمامي', duration: 'يوم ونصف',     warranty: '5 سنوات' },
+    { id: 10, category: 'interior', catName: 'مقصورة وتجليد',  img: '../assets/images/g-10.jpg', label: 'ماكلارين 720S',         sub: 'حماية ألياف الكاربون وتجليد السقف الرياضي', duration: 'يومان',        warranty: '3 سنوات' },
+    { id: 11, category: 'ceramic',  catName: 'نانو سيراميك',   img: '../assets/images/g-11.jpg', label: 'جنوط ومكابح سيراميكية', sub: 'طلاء حراري مقاوم لغبار المكابح والحرارة', duration: '5 ساعات',      warranty: '3 سنوات' },
+    { id: 12, category: 'ppf',      catName: 'حماية PPF',      img: '../assets/images/g-12.jpg', label: 'تسليم بمعايير الوكالة',  sub: 'فحص نهائي تحت إضاءة الديتيلنج الطيفية', duration: '3 أيام عمل',  warranty: '10 سنوات' }
   ];
 
-  let activeTier = 'sedan';
-  let activeFinish = 'ultra-gloss';
-  let activeVaultFilter = 'all';
+  const FAQS = [
+    {
+      q: 'ما الفرق الهندسي بين حماية PPF بسماكة 8–10 ميل والنانو سيراميك؟',
+      a: 'فيلم PPF هو درع بولي يوريثين ملموس بسماكة 8 إلى 10 ميل (mil) — 200+ ميكرون يمتص ضربات الحصى والترميل والخدوش مع التئام ذاتي بالحرارة. أما النانو سيراميك (9H) فهو طبقة زجاجية نانوية تعزز العمق اللوني وتمنع التصاق الأوساخ والسوائل. الجمع بينهما يمنح أقصى حماية في مناخ الرياض.'
+    },
+    {
+      q: 'هل يترك ثني الحواف أو القص الإلكتروني أي أثر على طلاء السوبركار؟',
+      a: 'نعتمد القص الإلكتروني الدقيق بقوالب مخصصة لكل طراز دون استخدام شفرات على هيكل السيارة، مع ثني الحواف للداخل في الأجزاء الممكنة لتختفي خطوط الفيلم بصرياً وتبقى السيارة بمظهر المصنع الأصلي.'
+    },
+    {
+      q: 'ما فائدة اختيار درجة VLT% المناسبة في العازل الحراري؟',
+      a: 'نسبة VLT% تحدد نفاذية الضوء المرئي للراحة البصرية ليلاً، بينما تعتمد كفاءة العزل على تقنية النانو سيراميك التي تحجب الأشعة تحت الحمراء (IR) بنسبة 94% إلى 98.5% حتى في الدرجات الشفافة (50% و70%).'
+    },
+    {
+      q: 'كيف يتم تنسيق السطحة المغلقة لنقل السيارة من وإلى المنزل؟',
+      a: 'عند اختيار استلام السطحة المغلقة من حاسبة المواصفات، يتم تحديد الموعد والحي عبر واتساب وتصل سطحة مغلقة مؤمنة لنقل مركبتك إلى كابينة حي الملك فهد وإعادتها بعد الفحص النهائي دون قطع أي كيلومتر.'
+    }
+  ];
+
+  let activeChassis = 'sedan';
+  let activeFinish = 'gloss';
+  let activeVlt = 35;
+  let pickupMode = 'flatbed';
+  let activeGarageFilter = 'all';
 
   function waUrl(msg) {
     return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
   }
 
-  function formatSar(val) {
-    return Math.round(val).toLocaleString('en-US');
+  function fmt(num) {
+    return Math.round(num).toLocaleString('en-US');
   }
 
   function initHeader() {
-    const toggleBtn = document.getElementById('mobileToggleBtn');
-    const nav = document.getElementById('vaultNav');
-    const headerBtn = document.getElementById('headerConciergeBtn');
-    const footerBtn = document.getElementById('footerConciergeBtn');
+    const mobileBtn = document.getElementById('mobileNavBtn');
+    const studioNav = document.getElementById('studioNav');
+    const headerWa = document.getElementById('headerConciergeBtn');
+    const footerWa = document.getElementById('footerConciergeBtn');
 
-    const baseMsg = 'السلام عليكم، أود التواصل مع كونسيرج كروم برو — الفئة الملكية VIP لجدولة استلام سيارتي.';
-    if (headerBtn) headerBtn.href = waUrl(baseMsg);
-    if (footerBtn) footerBtn.href = waUrl(baseMsg);
+    const baseMsg = 'السلام عليكم، أود تنسيق موعد معاينة خاصة لمركبتي في استوديو كروم برو بالرياض.';
+    if (headerWa) headerWa.href = waUrl(baseMsg);
+    if (footerWa) footerWa.href = waUrl(baseMsg);
 
-    if (toggleBtn && nav) {
-      toggleBtn.addEventListener('click', function () {
-        const open = toggleBtn.getAttribute('aria-expanded') === 'true';
-        toggleBtn.setAttribute('aria-expanded', String(!open));
-        nav.classList.toggle('open');
+    if (mobileBtn && studioNav) {
+      mobileBtn.addEventListener('click', function () {
+        const isOpen = mobileBtn.getAttribute('aria-expanded') === 'true';
+        mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+        studioNav.classList.toggle('open');
       });
 
-      nav.querySelectorAll('a').forEach(function (link) {
+      studioNav.querySelectorAll('a').forEach(function (link) {
         link.addEventListener('click', function () {
-          nav.classList.remove('open');
-          toggleBtn.setAttribute('aria-expanded', 'false');
+          studioNav.classList.remove('open');
+          mobileBtn.setAttribute('aria-expanded', 'false');
         });
       });
     }
   }
 
-  /* ------------------------------------------------------------
-     Bespoke Spec Builder + Live Work-Order & Warranty Certificate
-     ------------------------------------------------------------ */
-  function initSpecBuilder() {
-    const tierBtns = document.querySelectorAll('#vehicleTierGroup .tier-card');
-    const finishBtns = document.querySelectorAll('#ppfFinishGroup .finish-card');
+  function initArmorMatrix() {
+    const chassisButtons = document.querySelectorAll('#chassisSelector .chassis-card');
+    const finishButtons = document.querySelectorAll('#finishSelector .finish-option');
+    const ceramicTopCoatCheck = document.getElementById('ceramicTopCoatCheck');
 
     const zoneFront = document.getElementById('zoneFront');
     const zoneFullBody = document.getElementById('zoneFullBody');
-    const zoneCeramic = document.getElementById('zoneCeramic');
-    const zoneLeather = document.getElementById('zoneLeather');
+    const zoneWheels = document.getElementById('zoneWheels');
+    const zoneInterior = document.getElementById('zoneInterior');
 
-    const priceZoneFront = document.getElementById('priceZoneFront');
-    const priceZoneFull = document.getElementById('priceZoneFull');
-    const priceZoneCeramic = document.getElementById('priceZoneCeramic');
-    const priceZoneLeather = document.getElementById('priceZoneLeather');
+    const priceFront = document.getElementById('priceFront');
+    const priceFullBody = document.getElementById('priceFullBody');
+    const priceWheels = document.getElementById('priceWheels');
+    const priceInterior = document.getElementById('priceInterior');
+    const priceCeramicTopCoat = document.getElementById('priceCeramicTopCoat');
 
-    const vltSlider = document.getElementById('vltSlider');
-    const tintVltBadge = document.getElementById('tintVltBadge');
-    const tintModeDesc = document.getElementById('tintModeDesc');
-    const tintIrSpec = document.getElementById('tintIrSpec');
-    const tintPriceSpec = document.getElementById('tintPriceSpec');
+    const vltPresets = document.querySelectorAll('#vltPresets .vlt-chip');
+    const vltRangeSlider = document.getElementById('vltRangeSlider');
+    const vltWindshieldOverlay = document.getElementById('vltWindshieldOverlay');
+    const vltHudPercent = document.getElementById('vltHudPercent');
+    const vltHudIr = document.getElementById('vltHudIr');
+    const vltHudTser = document.getElementById('vltHudTser');
+    const vltClarityNote = document.getElementById('vltClarityNote');
+    const vltPriceReadout = document.getElementById('vltPriceReadout');
 
-    const flatbedToggle = document.getElementById('flatbedToggle');
-    const flatbedSubText = document.getElementById('flatbedSubText');
-    const flatbedPriceBadge = document.getElementById('flatbedPriceBadge');
+    const pickupButtons = document.querySelectorAll('#pickupModeGroup .pickup-btn');
+    const vehicleModelInput = document.getElementById('vehicleModelInput');
+    const appointmentSlotSelect = document.getElementById('appointmentSlotSelect');
+    const clientDistrictInput = document.getElementById('clientDistrictInput');
 
-    const certSerial = document.getElementById('certSerial');
-    const woVehicleTier = document.getElementById('woVehicleTier');
-    const woPpfFinish = document.getElementById('woPpfFinish');
-    const woWarrantyYears = document.getElementById('woWarrantyYears');
-    const woDuration = document.getElementById('woDuration');
-    const woItemsList = document.getElementById('woItemsList');
-    const woTotalSar = document.getElementById('woTotalSar');
-    const woInstallmentSar = document.getElementById('woInstallmentSar');
-    const vipCarModelInput = document.getElementById('vipCarModelInput');
-    const conciergeDispatchBtn = document.getElementById('conciergeDispatchBtn');
+    const sumChassis = document.getElementById('sumChassis');
+    const sumFinish = document.getElementById('sumFinish');
+    const sumTopCoat = document.getElementById('sumTopCoat');
+    const sumTint = document.getElementById('sumTint');
+    const summaryWarrantyPill = document.getElementById('summaryWarrantyPill');
+    const summaryDurationNote = document.getElementById('summaryDurationNote');
+    const summaryItemsList = document.getElementById('summaryItemsList');
+    const summaryTotalSar = document.getElementById('summaryTotalSar');
+    const flatbedPolicyNote = document.getElementById('flatbedPolicyNote');
+    const dispatchWhatsAppBtn = document.getElementById('dispatchWhatsAppBtn');
 
-    function computeSerial(total) {
-      const tierCode = activeTier === 'supercar' ? 'SC' : activeTier === 'suv' ? 'SV' : 'SD';
-      const finCode = activeFinish === 'stealth-matte' ? 'SM' : 'UG';
-      const num = 7000 + (Math.round(total) % 2899);
-      return 'CP-VIP-' + tierCode + finCode + '-' + num;
+    function getVltSpec(vltVal) {
+      const snapped = Math.round(Number(vltVal) / 5) * 5;
+      return VLT_DATA[snapped] || VLT_DATA[35];
     }
 
-    function updateBuilder() {
-      const tier = VEHICLE_TIERS[activeTier] || VEHICLE_TIERS.sedan;
-      const finish = PPF_FINISHES[activeFinish] || PPF_FINISHES['ultra-gloss'];
+    function updateVltVisuals() {
+      const spec = getVltSpec(activeVlt);
+      if (vltWindshieldOverlay) {
+        vltWindshieldOverlay.setAttribute('fill', 'rgba(9,10,12,' + spec.opacity + ')');
+      }
+      if (vltHudPercent) vltHudPercent.textContent = activeVlt === 0 ? 'OFF' : activeVlt + '%';
+      if (vltHudIr) vltHudIr.textContent = spec.ir;
+      if (vltHudTser) vltHudTser.textContent = spec.tser;
+      if (vltClarityNote) vltClarityNote.textContent = spec.note;
+      if (vltPriceReadout) vltPriceReadout.textContent = spec.price > 0 ? '+' + fmt(spec.price) + ' SAR' : '0 SAR';
 
-      // Dynamic zone prices scaled by vehicle tier
-      const frontPrice = Math.round(BASE_ZONES.front.price * tier.factor);
-      const fullPrice = Math.round(BASE_ZONES.fullbody.price * tier.factor);
-      const ceramicPrice = Math.round(BASE_ZONES.ceramic.price * tier.factor);
-      const leatherPrice = Math.round(BASE_ZONES.leather.price * tier.factor);
+      vltPresets.forEach(function (btn) {
+        btn.classList.toggle('active', Number(btn.dataset.vlt) === Number(activeVlt));
+      });
+    }
 
-      if (priceZoneFront) priceZoneFront.textContent = formatSar(frontPrice) + ' SAR';
-      if (priceZoneFull) priceZoneFull.textContent = formatSar(fullPrice) + ' SAR';
-      if (priceZoneCeramic) priceZoneCeramic.textContent = formatSar(ceramicPrice) + ' SAR';
-      if (priceZoneLeather) priceZoneLeather.textContent = formatSar(leatherPrice) + ' SAR';
+    function updateMatrixSummary() {
+      const chassis = CHASSIS_CLASSES[activeChassis] || CHASSIS_CLASSES.sedan;
+      const finish = PPF_FINISHES[activeFinish] || PPF_FINISHES.gloss;
+      const vltSpec = getVltSpec(activeVlt);
 
-      const lineItems = [];
-      let subtotal = 0;
-      let maxWarranty = 1;
-      let totalDays = 0;
+      const frontCost = Math.round(ZONE_BASE_PRICES.front * chassis.factor);
+      const fullCost = Math.round(ZONE_BASE_PRICES.fullbody * chassis.factor) + finish.surcharge;
+      const wheelsCost = ZONE_BASE_PRICES.wheels;
+      const interiorCost = Math.round(ZONE_BASE_PRICES.interior * (activeChassis === 'suv' ? 1.15 : 1.0));
+      const ceramicCost = Math.round(ZONE_BASE_PRICES.ceramicTopCoat * chassis.factor);
 
-      // Mutual exclusivity: Full Body Wrap supersedes Front Impact Kit
+      if (priceFront) priceFront.textContent = fmt(frontCost) + ' SAR';
+      if (priceFullBody) priceFullBody.textContent = fmt(fullCost) + ' SAR';
+      if (priceWheels) priceWheels.textContent = fmt(wheelsCost) + ' SAR';
+      if (priceInterior) priceInterior.textContent = fmt(interiorCost) + ' SAR';
+      if (priceCeramicTopCoat) priceCeramicTopCoat.textContent = '+' + fmt(ceramicCost) + ' SAR';
+
+      const items = [];
+      let total = 0;
+
       if (zoneFullBody && zoneFullBody.checked) {
-        lineItems.push({ name: BASE_ZONES.fullbody.label, price: fullPrice });
-        subtotal += fullPrice;
-        maxWarranty = Math.max(maxWarranty, BASE_ZONES.fullbody.warranty);
-        totalDays += BASE_ZONES.fullbody.days;
+        items.push({ name: 'تغليف الهيكل الكامل (' + finish.name + ')', price: fullCost });
+        total += fullCost;
       } else if (zoneFront && zoneFront.checked) {
-        lineItems.push({ name: BASE_ZONES.front.label, price: frontPrice });
-        subtotal += frontPrice;
-        maxWarranty = Math.max(maxWarranty, BASE_ZONES.front.warranty);
-        totalDays += BASE_ZONES.front.days;
+        items.push({ name: 'حماية الواجهة الأمامية (' + finish.name + ')', price: frontCost });
+        total += frontCost;
       }
 
-      // PPF Finish surcharge applies only if a PPF zone is active
-      const hasPpf = (zoneFullBody && zoneFullBody.checked) || (zoneFront && zoneFront.checked);
-      if (hasPpf && finish.surcharge > 0) {
-        const finishCost = zoneFullBody && zoneFullBody.checked
-          ? Math.round(finish.surcharge * tier.factor)
-          : Math.round((finish.surcharge * 0.45) * tier.factor);
-        lineItems.push({ name: 'تشطيب ' + finish.name + ' (' + finish.ar + ')', price: finishCost });
-        subtotal += finishCost;
+      if (ceramicTopCoatCheck && ceramicTopCoatCheck.checked) {
+        items.push({ name: 'طبقة 9H Ceramic Top-Coat الهيدروفوبيك', price: ceramicCost });
+        total += ceramicCost;
       }
 
-      if (zoneCeramic && zoneCeramic.checked) {
-        lineItems.push({ name: BASE_ZONES.ceramic.label, price: ceramicPrice });
-        subtotal += ceramicPrice;
-        maxWarranty = Math.max(maxWarranty, BASE_ZONES.ceramic.warranty);
-        totalDays += BASE_ZONES.ceramic.days;
+      if (zoneWheels && zoneWheels.checked) {
+        items.push({ name: 'حماية الجنوط ومكابس المكابح 9H', price: wheelsCost });
+        total += wheelsCost;
       }
 
-      if (zoneLeather && zoneLeather.checked) {
-        lineItems.push({ name: BASE_ZONES.leather.label, price: leatherPrice });
-        subtotal += leatherPrice;
-        maxWarranty = Math.max(maxWarranty, BASE_ZONES.leather.warranty);
-        totalDays += BASE_ZONES.leather.days;
+      if (zoneInterior && zoneInterior.checked) {
+        items.push({ name: 'درع المقصورة والألكانتارا والكاربون', price: interiorCost });
+        total += interiorCost;
       }
 
-      // IR Nano-Tint VLT% slider
-      const vltVal = vltSlider ? Number(vltSlider.value) : 0;
-      let tintPrice = 0;
-      if (vltVal > 0) {
-        tintPrice = Math.round(1650 * (activeTier === 'suv' ? 1.18 : activeTier === 'supercar' ? 1.1 : 1.0));
-        const irReject = vltVal <= 20 ? '98% IR' : vltVal <= 40 ? '96% IR' : '93% IR';
-        if (tintVltBadge) tintVltBadge.textContent = vltVal + '% VLT';
-        if (tintModeDesc) tintModeDesc.textContent = 'تظليل نانو سيراميك IR بدرجة نفاذية ضوء ' + vltVal + '% وعزل للأشعة فوق البنفسجية 99.9%';
-        if (tintIrSpec) tintIrSpec.textContent = irReject;
-        if (tintPriceSpec) tintPriceSpec.textContent = formatSar(tintPrice) + ' SAR';
-        lineItems.push({ name: 'IR Nano-Tint (' + vltVal + '% VLT — ' + irReject + ')', price: tintPrice });
-        subtotal += tintPrice;
-        maxWarranty = Math.max(maxWarranty, 10);
-        totalDays += 0.5;
-      } else {
-        if (tintVltBadge) tintVltBadge.textContent = '0% (إيقاف)';
-        if (tintModeDesc) tintModeDesc.textContent = 'بدون تظليل حراري — حرّك المؤشر لاختيار نسبة الـ VLT المطلوبة';
-        if (tintIrSpec) tintIrSpec.textContent = 'غير مفعّل';
-        if (tintPriceSpec) tintPriceSpec.textContent = '0 SAR';
+      if (vltSpec.price > 0) {
+        items.push({ name: 'عازل حراري نانو سيراميك (' + activeVlt + '% VLT / ' + vltSpec.ir + ' IR)', price: vltSpec.price });
+        total += vltSpec.price;
       }
 
-      // Flatbed Tow Service (Complimentary >= 9,000 SAR)
-      const isComplimentaryTow = subtotal >= 9000;
-      const towCost = flatbedToggle && flatbedToggle.checked ? (isComplimentaryTow ? 0 : 350) : 0;
-      if (flatbedSubText) {
-        flatbedSubText.textContent = isComplimentaryTow
-          ? 'سطحة VIP مغلقة مجانية بالكامل (مشمولة لباقات فوق 9,000 ر.س)'
-          : 'استلام وتسليم السيارة عبر سطحة مغلقة مؤمنة بالكامل في الرياض';
-      }
-      if (flatbedPriceBadge) {
-        flatbedPriceBadge.textContent = isComplimentaryTow ? 'مجاناً (VIP)' : '+350 SAR';
-      }
-
-      if (flatbedToggle && flatbedToggle.checked) {
-        lineItems.push({
-          name: 'سطحة VIP مغلقة (استلام وتسليم)',
-          price: towCost,
-          freeLabel: isComplimentaryTow ? 'مجاناً' : null
+      const isComplimentaryFlatbed = Boolean(zoneFullBody && zoneFullBody.checked);
+      if (pickupMode === 'flatbed') {
+        const towPrice = isComplimentaryFlatbed ? 0 : 350;
+        items.push({
+          name: isComplimentaryFlatbed ? 'سطحة مغلقة مؤمنة (مشمولة مع التغليف الكامل)' : 'سطحة مغلقة مؤمنة (استلام وتسليم)',
+          price: towPrice
         });
-        subtotal += towCost;
+        total += towPrice;
       }
 
-      if (lineItems.length === 0) {
-        lineItems.push({ name: 'يرجى اختيار منطقة حماية واحدة على الأقل', price: 0 });
+      const hasFullPpf = Boolean(zoneFullBody && zoneFullBody.checked);
+      const hasFrontPpf = Boolean(zoneFront && zoneFront.checked);
+      const warrantyText = hasFullPpf ? '10 سنوات معتمدة' : (hasFrontPpf || (ceramicTopCoatCheck && ceramicTopCoatCheck.checked) ? '5 سنوات معتمدة' : '3 سنوات معتمدة');
+      const durationText = hasFullPpf ? '3 - 4 أيام عمل' : (hasFrontPpf || (ceramicTopCoatCheck && ceramicTopCoatCheck.checked) ? 'يومان عمل' : '4 - 6 ساعات');
+
+      if (sumChassis) sumChassis.textContent = chassis.name;
+      if (sumFinish) sumFinish.textContent = finish.name;
+      if (sumTopCoat) sumTopCoat.textContent = ceramicTopCoatCheck && ceramicTopCoatCheck.checked ? 'مشمولة (9H Top-Coat)' : 'غير مختارة';
+      if (sumTint) sumTint.textContent = activeVlt === 0 ? 'بدون تظليل' : activeVlt + '% VLT · ' + vltSpec.ir + ' IR';
+      if (summaryWarrantyPill) summaryWarrantyPill.textContent = 'ضمان ' + warrantyText.replace(' معتمدة', '');
+      if (summaryDurationNote) summaryDurationNote.textContent = 'مدة التنفيذ المتوقعة: ' + durationText;
+      if (summaryTotalSar) summaryTotalSar.textContent = fmt(total);
+
+      if (flatbedPolicyNote) {
+        if (pickupMode === 'studio') {
+          flatbedPolicyNote.textContent = 'سيتم تجهيز كابينة الفحص الضوئي لاستقبالكم في فرع حي الملك فهد بالرياض.';
+        } else if (isComplimentaryFlatbed) {
+          flatbedPolicyNote.textContent = 'سطحة مغلقة مؤمنة مجانية ذهاباً وإياباً داخل الرياض مع باقة تغليف الهيكل الكامل.';
+        } else {
+          flatbedPolicyNote.textContent = 'رسوم السطحة المغلقة داخل الرياض +350 ر.س (أو مجانية عند اختيار تغليف الهيكل الكامل).';
+        }
       }
 
-      const warrantyText = maxWarranty + (maxWarranty === 2 ? ' سنتان' : ' سنوات') + ' معتمدة';
-      const roundedDays = Math.max(1, Math.ceil(totalDays));
-      const durationText = roundedDays === 1 ? 'يوم عمل واحد' : roundedDays === 2 ? 'يومان عمل' : roundedDays + ' أيام عمل';
-      const installment = Math.round(subtotal / 4);
-      const serial = computeSerial(subtotal);
-
-      if (certSerial) certSerial.textContent = serial;
-      if (woVehicleTier) woVehicleTier.textContent = tier.name;
-      if (woPpfFinish) woPpfFinish.textContent = hasPpf ? finish.name : 'بدون PPF';
-      if (woWarrantyYears) woWarrantyYears.textContent = lineItems[0].price === 0 && subtotal === 0 ? '—' : warrantyText;
-      if (woDuration) woDuration.textContent = subtotal === 0 ? '—' : durationText;
-
-      if (woItemsList) {
-        woItemsList.innerHTML = lineItems.map(function (item) {
-          const rightVal = item.freeLabel ? item.freeLabel : formatSar(item.price) + ' SAR';
-          return '<li><span>' + item.name + '</span><strong>' + rightVal + '</strong></li>';
-        }).join('');
+      if (summaryItemsList) {
+        summaryItemsList.innerHTML = items.length
+          ? items.map(function (it) {
+              return '<li><span>' + it.name + '</span><strong>' + (it.price === 0 ? 'مشمول' : fmt(it.price)) + '</strong></li>';
+            }).join('')
+          : '<li><span>يرجى اختيار بند حماية واحد على الأقل</span><strong>0</strong></li>';
       }
 
-      if (woTotalSar) woTotalSar.textContent = formatSar(subtotal);
-      if (woInstallmentSar) woInstallmentSar.textContent = formatSar(installment) + ' SAR / mo';
+      if (dispatchWhatsAppBtn) {
+        const modelVal = vehicleModelInput && vehicleModelInput.value.trim() ? vehicleModelInput.value.trim() : 'سيتم التحديد عند التواصل';
+        const districtVal = clientDistrictInput && clientDistrictInput.value.trim() ? clientDistrictInput.value.trim() : 'غير محدد';
+        const slotVal = appointmentSlotSelect ? appointmentSlotSelect.value : 'تنسيق خاص';
+        const pickupLabel = pickupMode === 'flatbed' ? 'استلام عبر سطحة مغلقة مؤمنة' : 'حضور شخصي إلى كابينة حي الملك فهد';
 
-      if (conciergeDispatchBtn) {
-        const carModel = vipCarModelInput && vipCarModelInput.value.trim()
-          ? vipCarModelInput.value.trim()
-          : 'غير محدد';
-
-        const specLines = [
-          'طلب أمر عمل رسمي — كروم برو (الفئة الملكية VIP)',
-          'رقم الشهادة المبدئي: ' + serial,
-          'فئة المركبة: ' + tier.name + ' (' + tier.ar + ')',
-          'نوع وموديل السيارة: ' + carModel,
-          'تشطيب PPF: ' + (hasPpf ? finish.name + ' (' + finish.ar + ')' : 'غير مختار'),
-          'البنود المختارة:',
+        const lines = [
+          'السلام عليكم، أرغب في حجز موعد معاينة وتنفيذ في استوديو كروم برو بالرياض:',
+          '- فئة الهيكل: ' + chassis.name,
+          '- طراز المركبة: ' + modelVal,
+          '- تشطيب الفيلم: ' + finish.spec,
+          '- تفاصيل العازل الحراري: ' + (activeVlt === 0 ? 'بدون تظليل' : activeVlt + '% VLT (حجب ' + vltSpec.ir + ' IR)'),
+          '- البنود المختارة: ' + (items.length ? items.map(function (i) { return i.name; }).join(' + ') : 'معاينة أولية'),
+          '- طريقة الاستلام: ' + pickupLabel + (pickupMode === 'flatbed' ? ' (' + districtVal + ')' : ''),
+          '- الفترة المفضلة: ' + slotVal,
+          '- المدة المتوقعة: ' + durationText + ' | الضمان: ' + warrantyText,
+          '- الإجمالي التقديري: ' + fmt(total) + ' ر.س'
         ];
-
-        lineItems.forEach(function (it) {
-          specLines.push('  - ' + it.name + ': ' + (it.freeLabel || formatSar(it.price) + ' ر.س'));
-        });
-
-        specLines.push('مدة الضمان: ' + warrantyText + ' (تشمل فحص وصيانة سنوية مجانية)');
-        specLines.push('فترة التنفيذ المقدرة: ' + durationText);
-        specLines.push('الإجمالي النهائي: ' + formatSar(subtotal) + ' ر.س');
-        specLines.push('تقسيط تابي / تمارا: ' + formatSar(installment) + ' ر.س × 4 دفعات بدون فوائد');
-
-        conciergeDispatchBtn.href = waUrl(specLines.join('\n'));
+        dispatchWhatsAppBtn.href = waUrl(lines.join('\n'));
       }
     }
 
-    tierBtns.forEach(function (btn) {
+    chassisButtons.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        activeTier = btn.dataset.tier;
-        tierBtns.forEach(function (b) { b.classList.toggle('active', b.dataset.tier === activeTier); });
-        updateBuilder();
+        activeChassis = btn.dataset.chassis;
+        chassisButtons.forEach(function (b) {
+          b.classList.toggle('active', b.dataset.chassis === activeChassis);
+        });
+        updateMatrixSummary();
       });
     });
 
-    finishBtns.forEach(function (btn) {
+    finishButtons.forEach(function (btn) {
       btn.addEventListener('click', function () {
         activeFinish = btn.dataset.finish;
-        finishBtns.forEach(function (b) { b.classList.toggle('active', b.dataset.finish === activeFinish); });
-        updateBuilder();
+        finishButtons.forEach(function (b) {
+          b.classList.toggle('active', b.dataset.finish === activeFinish);
+        });
+        updateMatrixSummary();
       });
     });
 
-    // If user checks Full Body, uncheck Front Impact so selection stays intuitive
-    if (zoneFullBody && zoneFront) {
+    if (zoneFront && zoneFullBody) {
       zoneFullBody.addEventListener('change', function () {
         if (zoneFullBody.checked) zoneFront.checked = false;
-        updateBuilder();
+        updateMatrixSummary();
       });
       zoneFront.addEventListener('change', function () {
         if (zoneFront.checked) zoneFullBody.checked = false;
-        updateBuilder();
+        updateMatrixSummary();
       });
     }
 
-    if (zoneCeramic) zoneCeramic.addEventListener('change', updateBuilder);
-    if (zoneLeather) zoneLeather.addEventListener('change', updateBuilder);
-    if (vltSlider) vltSlider.addEventListener('input', updateBuilder);
-    if (flatbedToggle) flatbedToggle.addEventListener('change', updateBuilder);
-    if (vipCarModelInput) vipCarModelInput.addEventListener('input', updateBuilder);
+    [ceramicTopCoatCheck, zoneWheels, zoneInterior].forEach(function (el) {
+      if (el) el.addEventListener('change', updateMatrixSummary);
+    });
 
-    updateBuilder();
+    vltPresets.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeVlt = Number(btn.dataset.vlt);
+        if (vltRangeSlider) vltRangeSlider.value = String(activeVlt);
+        updateVltVisuals();
+        updateMatrixSummary();
+      });
+    });
+
+    if (vltRangeSlider) {
+      vltRangeSlider.addEventListener('input', function (e) {
+        activeVlt = Number(e.target.value);
+        updateVltVisuals();
+        updateMatrixSummary();
+      });
+    }
+
+    pickupButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        pickupMode = btn.dataset.mode;
+        pickupButtons.forEach(function (b) {
+          b.classList.toggle('active', b.dataset.mode === pickupMode);
+        });
+        updateMatrixSummary();
+      });
+    });
+
+    [vehicleModelInput, appointmentSlotSelect, clientDistrictInput].forEach(function (el) {
+      if (el) el.addEventListener('input', updateMatrixSummary);
+      if (el) el.addEventListener('change', updateMatrixSummary);
+    });
+
+    updateVltVisuals();
+    updateMatrixSummary();
   }
 
-  /* ------------------------------------------------------------
-     Optical Inspection Lab (Before/After Slider)
-     ------------------------------------------------------------ */
-  function initLab() {
-    const tabs = document.querySelectorAll('#labTabs .lab-tab');
-    const beforeImg = document.getElementById('labBeforeImg');
-    const afterImg = document.getElementById('labAfterImg');
-    const beforeLabel = document.getElementById('labBeforeLabel');
-    const afterLabel = document.getElementById('labAfterLabel');
-    const titleEl = document.getElementById('labTitle');
-    const descEl = document.getElementById('labDesc');
-    const specsEl = document.getElementById('labSpecs');
+  function initOpticalStudio() {
+    const tabs = document.querySelectorAll('#baTabs .ba-tab');
+    const beforeImg = document.getElementById('baBeforeImg');
+    const afterImg = document.getElementById('baAfterImg');
+    const beforeLabel = document.getElementById('baBeforeLabel');
+    const afterLabel = document.getElementById('baAfterLabel');
+    const badge = document.getElementById('baCaseBadge');
+    const title = document.getElementById('baCaseTitle');
+    const desc = document.getElementById('baCaseDesc');
+    const specTable = document.getElementById('baSpecTable');
+    const directWaBtn = document.getElementById('baDirectWaBtn');
 
-    const slider = document.getElementById('labSlider');
-    const beforeWrap = document.getElementById('labBeforeWrap');
-    const divider = document.getElementById('labDivider');
+    const slider = document.getElementById('baRangeSlider');
+    const beforeWrap = document.getElementById('baBeforeWrap');
+    const divider = document.getElementById('baDivider');
+    const readout = document.getElementById('baPercentReadout');
 
     function setPos(val) {
       const pct = Math.min(95, Math.max(5, Number(val) || 50));
       if (beforeWrap) beforeWrap.style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)';
       if (divider) divider.style.left = pct + '%';
+      if (readout) readout.textContent = pct + '%';
     }
 
-    function selectLab(id) {
-      const item = LAB_CASES[id] || LAB_CASES.ppf;
-      tabs.forEach(function (t) { t.classList.toggle('active', t.dataset.lab === id); });
-      if (beforeImg) beforeImg.src = item.beforeImg;
-      if (afterImg) afterImg.src = item.afterImg;
-      if (beforeLabel) beforeLabel.textContent = item.beforeLabel;
-      if (afterLabel) afterLabel.textContent = item.afterLabel;
-      if (titleEl) titleEl.textContent = item.title;
-      if (descEl) descEl.textContent = item.desc;
-      if (specsEl) {
-        specsEl.innerHTML = item.pills.map(function (p) {
-          return '<span class="lab-pill">' + p + '</span>';
+    function selectCase(caseId) {
+      const data = BA_CASES[caseId] || BA_CASES.ppf;
+      tabs.forEach(function (t) {
+        const active = t.dataset.case === caseId;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+
+      if (beforeImg) beforeImg.src = data.beforeImg;
+      if (afterImg) afterImg.src = data.afterImg;
+      if (beforeLabel) beforeLabel.textContent = data.beforeLabel;
+      if (afterLabel) afterLabel.textContent = data.afterLabel;
+      if (badge) badge.textContent = data.badge;
+      if (title) title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+
+      if (specTable) {
+        specTable.innerHTML = data.specs.map(function (sp) {
+          return '<div class="spec-line"><span>' + sp.label + '</span><strong>' + sp.val + '</strong></div>';
         }).join('');
+      }
+
+      if (directWaBtn) {
+        directWaBtn.href = waUrl('السلام عليكم، أود الاستفسار وحجز خدمة (' + data.title + ') في استوديو كروم برو بالرياض.');
       }
     }
 
-    tabs.forEach(function (t) {
-      t.addEventListener('click', function () {
-        selectLab(t.dataset.lab);
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        selectCase(tab.dataset.case);
       });
     });
 
@@ -404,39 +498,39 @@
     }
 
     setPos(50);
-    selectLab('ppf');
+    selectCase('ppf');
   }
 
-  /* ------------------------------------------------------------
-     Curated Supercar Vault Gallery (g-1..g-12) + Lightbox
-     ------------------------------------------------------------ */
-  function initVaultGallery() {
-    const filterBtns = document.querySelectorAll('#vaultFilters .v-filter');
-    const grid = document.getElementById('vaultGalleryGrid');
+  function initGarage() {
+    const filterButtons = document.querySelectorAll('#garageFilters .filter-btn');
+    const grid = document.getElementById('garageGrid');
 
-    const modal = document.getElementById('vaultModal');
-    const closeBtn = document.getElementById('vModalClose');
-    const mImg = document.getElementById('vModalImg');
-    const mCat = document.getElementById('vModalCat');
-    const mTitle = document.getElementById('vModalTitle');
-    const mSub = document.getElementById('vModalSub');
-    const mSpecs = document.getElementById('vModalSpecs');
-    const mWaBtn = document.getElementById('vModalWaBtn');
+    const modal = document.getElementById('garageModal');
+    const modalClose = document.getElementById('gModalClose');
+    const modalImg = document.getElementById('gModalImg');
+    const modalCat = document.getElementById('gModalCat');
+    const modalTitle = document.getElementById('gModalTitle');
+    const modalSub = document.getElementById('gModalSub');
+    const modalSpecs = document.getElementById('gModalSpecs');
+    const modalWaBtn = document.getElementById('gModalWaBtn');
 
     function openModal(item) {
       if (!modal) return;
-      if (mImg) { mImg.src = item.img; mImg.alt = item.label; }
-      if (mCat) mCat.textContent = item.catName;
-      if (mTitle) mTitle.textContent = item.label;
-      if (mSub) mSub.textContent = item.sub;
-      if (mSpecs) {
-        mSpecs.innerHTML =
-          '<div class="v-spec-line"><span>الضمان المعتمد</span><strong>' + item.warranty + '</strong></div>' +
-          '<div class="v-spec-line"><span>الصيانة السنوية</span><strong>مشمولة مجاناً</strong></div>' +
-          '<div class="v-spec-line"><span>المستوى</span><strong>الفئة الملكية VIP</strong></div>';
+      if (modalImg) {
+        modalImg.src = item.img;
+        modalImg.alt = item.label;
       }
-      if (mWaBtn) {
-        mWaBtn.href = waUrl('السلام عليكم، أود حجز باقة مماثلة لسيارة (' + item.label + ' — ' + item.sub + ') ضمن الفئة الملكية VIP.');
+      if (modalCat) modalCat.textContent = item.catName;
+      if (modalTitle) modalTitle.textContent = item.label;
+      if (modalSub) modalSub.textContent = item.sub;
+      if (modalSpecs) {
+        modalSpecs.innerHTML =
+          '<div class="spec-line"><span>مدة التنفيذ</span><strong>' + item.duration + '</strong></div>' +
+          '<div class="spec-line"><span>الضمان المعتمد</span><strong>' + item.warranty + '</strong></div>' +
+          '<div class="spec-line"><span>سماكة PPF المعتمدة</span><strong>8 إلى 10 ميل (200+ ميكرون)</strong></div>';
+      }
+      if (modalWaBtn) {
+        modalWaBtn.href = waUrl('السلام عليكم، أعجبني تنفيذ (' + item.label + ' — ' + item.sub + ') وأرغب في حجز باقة مماثلة.');
       }
       modal.hidden = false;
       document.body.style.overflow = 'hidden';
@@ -450,43 +544,48 @@
 
     function render() {
       if (!grid) return;
-      const items = activeVaultFilter === 'all'
-        ? VAULT_GALLERY
-        : VAULT_GALLERY.filter(function (g) { return g.category === activeVaultFilter; });
+      const list = activeGarageFilter === 'all'
+        ? GARAGE_ITEMS
+        : GARAGE_ITEMS.filter(function (g) { return g.category === activeGarageFilter; });
 
-      grid.innerHTML = items.map(function (item) {
+      grid.innerHTML = list.map(function (item) {
         return (
-          '<button type="button" class="v-card" data-vid="' + item.id + '">' +
-            '<div class="v-card-img">' +
+          '<button type="button" class="garage-item" data-id="' + item.id + '">' +
+            '<div class="garage-photo">' +
               '<img src="' + item.img + '" alt="' + item.label + '" loading="lazy" />' +
-              '<span class="v-card-tag">' + item.catName + '</span>' +
+              '<span class="garage-cat-tag">' + item.catName + '</span>' +
             '</div>' +
-            '<div class="v-card-body">' +
+            '<div class="garage-body">' +
               '<h3>' + item.label + '</h3>' +
               '<p>' + item.sub + '</p>' +
+              '<div class="garage-foot">' +
+                '<span>استعراض المواصفات</span>' +
+                '<span class="font-tech">' + item.warranty + '</span>' +
+              '</div>' +
             '</div>' +
           '</button>'
         );
       }).join('');
 
-      grid.querySelectorAll('.v-card').forEach(function (card) {
+      grid.querySelectorAll('.garage-item').forEach(function (card) {
         card.addEventListener('click', function () {
-          const id = Number(card.dataset.vid);
-          const found = VAULT_GALLERY.find(function (g) { return g.id === id; });
+          const found = GARAGE_ITEMS.find(function (g) { return g.id === Number(card.dataset.id); });
           if (found) openModal(found);
         });
       });
     }
 
-    filterBtns.forEach(function (btn) {
+    filterButtons.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        activeVaultFilter = btn.dataset.vfilter;
-        filterBtns.forEach(function (b) { b.classList.toggle('active', b.dataset.vfilter === activeVaultFilter); });
+        activeGarageFilter = btn.dataset.filter;
+        filterButtons.forEach(function (b) {
+          b.classList.toggle('active', b.dataset.filter === activeGarageFilter);
+        });
         render();
       });
     });
 
-    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (modalClose) modalClose.addEventListener('click', closeModal);
     if (modal) {
       modal.addEventListener('click', function (e) {
         if (e.target === modal) closeModal();
@@ -499,10 +598,44 @@
     render();
   }
 
+  function initFaq() {
+    const container = document.getElementById('faqAccordion');
+    if (!container) return;
+
+    container.innerHTML = FAQS.map(function (item, idx) {
+      return (
+        '<div class="faq-item' + (idx === 0 ? ' open' : '') + '">' +
+          '<button type="button" class="faq-trigger" aria-expanded="' + (idx === 0 ? 'true' : 'false') + '">' +
+            '<span>' + item.q + '</span>' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>' +
+          '</button>' +
+          '<div class="faq-answer">' + item.a + '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    container.querySelectorAll('.faq-trigger').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const parent = btn.closest('.faq-item');
+        const wasOpen = parent.classList.contains('open');
+        container.querySelectorAll('.faq-item').forEach(function (el) {
+          el.classList.remove('open');
+          const t = el.querySelector('.faq-trigger');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        });
+        if (!wasOpen) {
+          parent.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initHeader();
-    initSpecBuilder();
-    initLab();
-    initVaultGallery();
+    initArmorMatrix();
+    initOpticalStudio();
+    initGarage();
+    initFaq();
   });
 })();

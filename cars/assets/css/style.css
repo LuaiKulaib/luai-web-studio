@@ -25,8 +25,8 @@ html { scroll-behavior: smooth; }
 
 /* Global Viewport & Container Containment */
 html, body {
-  overflow-x: hidden;
-  max-width: 100vw;
+  overflow-x: clip;
+  max-width: 100%;
   position: relative;
 }
 
@@ -544,6 +544,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   white-space: nowrap;
 }
 .brand-pill .brand-icon svg { stroke: var(--accent); }
+.brand-pill .brand-title { font-weight: 800; letter-spacing: .06em; }
 .brand-pill:hover {
   color: var(--accent);
   border-color: rgba(255,107,0,.45);
@@ -955,7 +956,8 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 /* ── 14. BEFORE / AFTER (Labels Attached Directly to Slider) ── */
 #before-after { background: var(--bg); }
 
-.ba-category-tabs {
+.ba-category-tabs,
+.ba-tabs-row {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
@@ -982,7 +984,8 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   box-shadow: 0 4px 20px rgba(255,107,0,.35);
 }
 
-.ba-showcase {
+.ba-showcase,
+.ba-grid {
   display: grid;
   grid-template-columns: 1fr 340px;
   gap: 32px;
@@ -1035,24 +1038,42 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 }
 .ba-handle {
   position: absolute;
-  top: 50%;
+  top: 0; bottom: 0;
   left: 50%;
-  transform: translate(-50%, -50%);
-  width: 48px; height: 48px;
+  transform: translateX(-50%);
+  width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 11;
+  cursor: ew-resize;
+  pointer-events: none;
+}
+.ba-handle-line {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
   background: var(--accent);
+  box-shadow: 0 0 12px rgba(255,107,0,.55);
+}
+.ba-handle-circle {
+  position: relative;
+  width: 46px; height: 46px;
+  background: var(--accent);
+  border: 2px solid #0B0B0C;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
+  gap: 2px;
   color: var(--bg);
   font-weight: 900;
   box-shadow: 0 8px 30px rgba(255,107,0,.6);
-  z-index: 11;
-  cursor: ew-resize;
   transition: transform .15s ease, background .2s;
 }
-.ba-frame:hover .ba-handle { transform: translate(-50%, -50%) scale(1.1); }
+.ba-frame:hover .ba-handle-circle { transform: scale(1.08); }
 
 /* نصوص ملتصقة بالخط وتتحرك معه يميناً ويساراً */
 .ba-attached-label {
@@ -1082,7 +1103,8 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   color: #ffffff;
 }
 
-.ba-frame-ctrl-bar {
+.ba-frame-ctrl-bar,
+.ba-controls-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1090,14 +1112,21 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   flex-wrap: wrap;
   gap: 12px;
 }
-.ba-hint-text {
+.ba-hint-text,
+.ba-status-text {
   font-size: 12.5px;
   color: var(--muted);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
-  margin-top: 14px;
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.22);
+  flex-shrink: 0;
 }
 .ba-toggle-auto-btn {
   background: rgba(255,255,255,.04);
@@ -1115,7 +1144,8 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 }
 .ba-toggle-auto-btn:hover { background: rgba(255,107,0,.1); border-color: var(--accent); color: var(--accent); }
 
-.ba-info-panel {
+.ba-info-panel,
+.ba-info-box {
   background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
   border: 1px solid var(--line);
   border-radius: var(--r);
@@ -1169,7 +1199,18 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .stat-label { font-size: 15px; color: var(--muted); }
 
 /* ── 16. Gallery & Filter Tabs & Lightbox ──────────────────── */
-.gallery-category-tabs {
+.gallery-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.gallery-header-row .stitle { margin-bottom: 0; }
+
+.gallery-category-tabs,
+.gallery-tabs-row {
   display: flex;
   gap: 10px;
   margin-bottom: 28px;
@@ -1339,15 +1380,23 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .lightbox-sub { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
 
 /* ── 17. Reviews ───────────────────────────────────────────── */
-.reviews-score-card {
+.reviews-score-card,
+.reviews-header-block {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 24px;
   background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
   border: 1px solid var(--line);
   border-radius: var(--r);
   padding: 28px 36px;
   margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+.score-display {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 .score-num {
   font-family: 'Orbitron', sans-serif;
@@ -1356,7 +1405,15 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   color: var(--accent);
   line-height: 1;
 }
-.score-stars { font-size: 22px; color: var(--accent); letter-spacing: 2px; }
+.score-stars,
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 22px;
+  color: var(--accent);
+  letter-spacing: 2px;
+}
 .score-sub   { font-size: 15px; color: var(--muted); margin-top: 4px; }
 .score-btn   { margin-right: auto; }
 
@@ -1847,6 +1904,10 @@ footer { background: var(--bg); border-top: 1px solid var(--line); }
   border-radius: 18px;
   padding: 40px;
   box-shadow: 0 30px 80px rgba(0,0,0,.6);
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 36px;
+  align-items: stretch;
 }
 .calc-grid {
   display: grid;
@@ -1854,7 +1915,16 @@ footer { background: var(--bg); border-top: 1px solid var(--line); }
   gap: 40px;
   align-items: center;
 }
-.calc-step-label {
+.calc-config-side {
+  display: flex;
+  flex-direction: column;
+}
+.calc-group {
+  display: flex;
+  flex-direction: column;
+}
+.calc-step-label,
+.calc-label {
   font-size: 14px;
   font-weight: 700;
   color: var(--muted);
@@ -1874,11 +1944,12 @@ footer { background: var(--bg); border-top: 1px solid var(--line); }
   justify-content: center;
   font-weight: 900;
 }
-.calc-car-selector {
+.calc-car-selector,
+.calc-car-types {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  margin-bottom: 28px;
+  margin-bottom: 8px;
 }
 .calc-car-btn {
   background: rgba(255,255,255,.03);
@@ -1894,7 +1965,7 @@ footer { background: var(--bg); border-top: 1px solid var(--line); }
   transition: all .25s var(--ease);
 }
 .calc-car-btn svg { stroke: var(--muted); transition: stroke .25s; }
-.calc-car-btn span { font-size: 13.5px; font-weight: 700; }
+.calc-car-btn span { font-size: 13.5px; font-weight: 700; text-align: center; }
 .calc-car-btn:hover { border-color: rgba(255,107,0,.4); color: var(--text); }
 .calc-car-btn.active {
   background: rgba(255,107,0,.1);
@@ -1904,7 +1975,8 @@ footer { background: var(--bg); border-top: 1px solid var(--line); }
 }
 .calc-car-btn.active svg { stroke: var(--accent); }
 
-.calc-services-selector {
+.calc-services-selector,
+.calc-services-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1922,6 +1994,7 @@ footer { background: var(--bg); border-top: 1px solid var(--line); }
   transition: all .25s var(--ease);
   text-align: right;
 }
+.calc-srv-btn:hover { border-color: rgba(255,107,0,.35); color: var(--text); }
 .calc-srv-btn .title { font-size: 15px; font-weight: 700; }
 .calc-srv-btn .radio-dot {
   width: 18px; height: 18px;
@@ -1943,7 +2016,8 @@ footer { background: var(--bg); border-top: 1px solid var(--line); }
   box-shadow: 0 0 10px rgba(255,107,0,.8);
 }
 
-.calc-result-box {
+.calc-result-box,
+.calc-result-side {
   background: linear-gradient(135deg, rgba(255,107,0,.12) 0%, rgba(20,20,25,.8) 100%);
   border: 1px solid rgba(255,107,0,.4);
   border-radius: 16px;
@@ -1951,6 +2025,7 @@ footer { background: var(--bg); border-top: 1px solid var(--line); }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 20px;
   box-shadow: 0 20px 50px rgba(0,0,0,.5);
 }
 .calc-result-header { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .1em; text-transform: uppercase; }
@@ -2246,7 +2321,8 @@ footer { background: var(--bg); border-top: 1px solid var(--line); }
   .reviews-grid    { grid-template-columns: repeat(2, 1fr); }
   .stats-grid      { grid-template-columns: repeat(2, 1fr); }
   .location-grid   { grid-template-columns: 1fr; }
-  .ba-showcase     { grid-template-columns: 1fr; }
+  .ba-showcase,
+  .ba-grid         { grid-template-columns: 1fr; }
   .process-interactive-wrap { grid-template-columns: 1fr 1.05fr; gap: 20px; }
 }
 
@@ -2259,7 +2335,7 @@ footer { background: var(--bg); border-top: 1px solid var(--line); }
   .score-btn { display: none; }
   .brands-row { justify-content: center; text-align: center; }
   .calc-grid { grid-template-columns: 1fr; }
-  .calc-card { padding: 24px; }
+  .calc-card { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
   .reels-bar { border-radius: 16px; }
   .promo-inner { justify-content: center; text-align: center; }
   .smart-wa-bubble { display: none; }
@@ -2418,13 +2494,17 @@ footer { background: var(--bg); border-top: 1px solid var(--line); }
   .reviews-grid   { grid-template-columns: 1fr; }
   .stats-grid     { grid-template-columns: 1fr; }
   .gallery-grid   { grid-template-columns: 1fr; }
-  .calc-car-selector { grid-template-columns: 1fr; }
+  .calc-car-selector,
+  .calc-car-types { grid-template-columns: 1fr; }
   .ba-frame       { aspect-ratio: 4/5; }
   .ba-attached-label { padding: 4px 10px; font-size: 11.5px; }
-  .ba-frame-ctrl-bar { flex-direction: column; align-items: stretch; text-align: center; }
+  .ba-frame-ctrl-bar,
+  .ba-controls-bar { flex-direction: column; align-items: stretch; text-align: center; }
   .ba-toggle-auto-btn { justify-content: center; width: 100%; }
-  .ba-hint-text { justify-content: center; text-align: center; }
-  .reviews-score-card { flex-direction: column; text-align: center; }
+  .ba-hint-text,
+  .ba-status-text { justify-content: center; text-align: center; }
+  .reviews-score-card,
+  .reviews-header-block { flex-direction: column; text-align: center; }
   .footer-inner   { flex-direction: column; text-align: center; }
   .footer-links   { justify-content: center; }
   .faq-question   { padding: 18px 20px; font-size: 15.5px; }

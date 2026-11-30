@@ -1,6 +1,6 @@
 /* =========================================================
-   style.css — جسر العالم للشحن (الفئة الفاخرة Pro)
-   Identity: Global Freight Forwarder Pro
+   style.css — جسر العالم للشحن والتخليص الجمركي
+   Identity: Global Freight Forwarder
    Palette: Maritime Daylight (#F4F7FA) + Deep Harbor Navy (#081B33) + Cargo Amber (#E05A14)
    ========================================================= */
 
@@ -1651,4 +1651,8 @@ button, input, select {
 .footer-bottom a {
   color: #FDBA74;
   font-weight: 700;
+}
+
+img {
+  max-width: 100%;
 }

@@ -1,6 +1,6 @@
 /* =========================================================
-   style.css — مجموعة السعيد للتجارة والتبريد (الفئة الفاخرة Pro)
-   Identity: Enterprise FMCG Distribution Pro
+   style.css — مجموعة السعيد للتجارة والتبريد (بوابة التوزيع والمستودعات)
+   Identity: Enterprise FMCG Distribution Portal
    Palette: Corporate Alabaster (#F4F6F9) + Burgundy (#7A1324) + Executive Navy (#162647)
    ========================================================= */
 
@@ -36,6 +36,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -44,7 +45,7 @@ body {
   background-color: var(--alabaster);
   color: var(--ink);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -142,7 +143,8 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
   padding-block: 0.8rem;
 }
 
@@ -230,10 +232,11 @@ button, input, select, textarea {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  flex-wrap: wrap;
+  gap: 0.55rem;
 }
 
-.cart-pill-btn {
+.brief-pill-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -248,12 +251,12 @@ button, input, select, textarea {
   transition: border-color 0.2s, background 0.2s;
 }
 
-.cart-pill-btn:hover {
+.brief-pill-btn:hover {
   border-color: var(--burgundy);
   background: var(--surface);
 }
 
-.cart-badge {
+.brief-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -690,7 +693,7 @@ button, input, select, textarea {
   margin-inline: auto;
 }
 
-/* ---- Brand Portfolio & Inquiry Cart --------------------- */
+/* ---- Brand Portfolio & Agency Brief --------------------- */
 .brands-section {
   background: var(--alabaster);
 }
@@ -1673,9 +1676,26 @@ button, input, select, textarea {
 }
 
 .aside-contact-box a {
-  font-size: 1.45rem;
+  font-size: 1.2rem;
   font-weight: 800;
   color: #FFFFFF;
+}
+
+.aside-contact-box a.aside-mail {
+  font-size: 1.02rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .kpi-anchor-strip,
+  .mini-metrics-grid,
+  .form-brands-checks {
+    grid-template-columns: 1fr;
+  }
+  .kpi-cell {
+    border-left: none;
+  }
 }
 
 .aside-contact-box small {
@@ -1960,4 +1980,8 @@ button, input, select, textarea {
 .footer-bottom a {
   color: #FFFFFF;
   font-weight: 700;
+}
+
+img {
+  max-width: 100%;
 }

@@ -1,5 +1,5 @@
 /* ============================================================
-   دار الأواني للتجارة والجملة — Pro Tier ($120) Logic
+   دار الأواني للتجارة والجملة
    Multi-Currency B2B Catalog, Margin Simulator & Quote Drawer
    ============================================================ */
 
@@ -12,6 +12,10 @@
     USD: { code: 'USD', symbol: '$', name: 'الدولار الأمريكي (USD)', rate: 0.2667, decimals: 2 }
   };
 
+  const SIM_CATEGORY_IDS = (DATA.categories || [])
+    .filter((c) => c.id !== 'all')
+    .map((c) => c.id);
+
   const state = {
     currency: 'SAR',
     category: 'all',
@@ -20,11 +24,13 @@
     cardCartons: {},
     quoteCart: {}, // { skuId: cartonsCount }
     simCartons: 10,
-    simMarkup: 55,
-    simTurnover: 1
+    simMarkup: 57,
+    simMarkupCustom: false,
+    simTurnover: 1,
+    simCategories: [...SIM_CATEGORY_IDS]
   };
 
-  // Normalize image paths from ../assets/js/data.js to ../assets/images/...
+  // Normalize image paths from ../assets/js/data.js to ../assets/images/ directory
   const products = (DATA.products || []).map((p) => {
     const imgPath = p.img.startsWith('../') ? p.img : '../' + p.img.replace(/^\/+/, '');
     const marginPct = Math.round(((p.suggestedRetail - p.unitWholesale) / p.unitWholesale) * 100);
@@ -93,6 +99,9 @@
     simRoiPercent: document.getElementById('simRoiPercent'),
     simBarCost: document.getElementById('simBarCost'),
     simBarProfit: document.getElementById('simBarProfit'),
+    simCategoryMix: document.getElementById('simCategoryMix'),
+    simMixSkuCount: document.getElementById('simMixSkuCount'),
+    simAvgCartonNote: document.getElementById('simAvgCartonNote'),
     applySimToQuoteBtn: document.getElementById('applySimToQuoteBtn'),
     mobileMenuBtn: document.getElementById('mobileMenuBtn'),
     mobileNav: document.getElementById('mobileNav'),
@@ -417,7 +426,67 @@
     if (els.marker25k) els.marker25k.textContent = `${formatMoney(25000)} (18%)`;
   }
 
+  function computeSimulatorPlan() {
+    const selectedSkus = products.filter((p) => state.simCategories.includes(p.category));
+    const pool = selectedSkus.length > 0 ? selectedSkus : products;
+    const targetCartons = Math.max(1, state.simCartons);
+    const allocations = {};
+
+    const baseQty = Math.floor(targetCartons / pool.length);
+    let remainder = targetCartons % pool.length;
+
+    pool.forEach((p, idx) => {
+      const qty = baseQty + (idx < remainder ? 1 : 0);
+      if (qty > 0) {
+        allocations[p.id] = qty;
+      }
+    });
+
+    let grossInvestmentSar = 0;
+    let catalogRetailSar = 0;
+
+    Object.entries(allocations).forEach(([skuId, qty]) => {
+      const sku = pool.find((item) => item.id === skuId);
+      if (!sku) return;
+      grossInvestmentSar += getCartonPriceSar(sku, qty) * qty;
+      catalogRetailSar += sku.suggestedRetail * sku.unitsPerCarton * qty;
+    });
+
+    const avgCartonCostSar = targetCartons > 0 ? grossInvestmentSar / targetCartons : 0;
+    const catalogMarkupPct =
+      grossInvestmentSar > 0
+        ? Math.round(((catalogRetailSar - grossInvestmentSar) / grossInvestmentSar) * 100)
+        : 55;
+
+    return {
+      pool,
+      allocations,
+      targetCartons,
+      grossInvestmentSar,
+      catalogRetailSar,
+      avgCartonCostSar,
+      catalogMarkupPct
+    };
+  }
+
+  function renderSimulatorCategoryMix() {
+    if (!els.simCategoryMix) return;
+    const cats = (DATA.categories || []).filter((c) => c.id !== 'all');
+    els.simCategoryMix.innerHTML = cats
+      .map((cat) => {
+        const active = state.simCategories.includes(cat.id);
+        return `<button type="button" class="sim-mix-chip ${active ? 'active' : ''}" data-sim-cat="${cat.id}" aria-pressed="${active}">${cat.name}</button>`;
+      })
+      .join('');
+  }
+
   function renderSimulator() {
+    const plan = computeSimulatorPlan();
+    if (!state.simMarkupCustom) {
+      state.simMarkup = Math.min(85, Math.max(30, plan.catalogMarkupPct));
+      if (els.simMarkupRange) els.simMarkupRange.value = state.simMarkup;
+    }
+
     const cartons = state.simCartons;
     const markup = state.simMarkup;
     const turnover = state.simTurnover;
@@ -425,14 +494,16 @@
     if (els.simCartonsValue) els.simCartonsValue.textContent = `${cartons} كرتون`;
     if (els.simMarkupValue) els.simMarkupValue.textContent = `+${markup}%`;
     if (els.simTurnoverValue) els.simTurnoverValue.textContent = `${turnover.toFixed(1)} دورة / شهر`;
+    if (els.simMixSkuCount) els.simMixSkuCount.textContent = `${plan.pool.length} أصناف (${state.simCategories.length} أقسام)`;
 
-    const avgCartonCostSar = 620;
-    const grossInvestmentSar = cartons * avgCartonCostSar;
+    const grossInvestmentSar = plan.grossInvestmentSar;
     const tier = getVolumeTier(grossInvestmentSar);
     const savedSar = grossInvestmentSar * tier.discount;
     const netInvestmentSar = grossInvestmentSar - savedSar;
 
-    const cycleRevenueSar = grossInvestmentSar * (1 + markup / 100);
+    const cycleRevenueSar = state.simMarkupCustom
+      ? grossInvestmentSar * (1 + markup / 100)
+      : plan.catalogRetailSar;
     const monthlyRevenueSar = cycleRevenueSar * turnover;
     const monthlyCostSar = netInvestmentSar * turnover;
     const monthlyProfitSar = monthlyRevenueSar - monthlyCostSar;
@@ -445,6 +516,9 @@
     if (els.simNetInvestment) els.simNetInvestment.textContent = formatMoney(netInvestmentSar);
     if (els.simDiscountSaved) els.simDiscountSaved.textContent = `توفير خصم الشريحة: ${formatMoney(savedSar)}`;
     if (els.simExpectedRevenue) els.simExpectedRevenue.textContent = formatMoney(monthlyRevenueSar);
+    if (els.simAvgCartonNote) {
+      els.simAvgCartonNote.textContent = `متوسط كرتون التشكيلة: ${formatMoney(plan.avgCartonCostSar)} (${plan.pool.length} أصناف)`;
+    }
     if (els.simMonthlyProfit) els.simMonthlyProfit.textContent = formatMoney(monthlyProfitSar);
     if (els.simAnnualProfit) els.simAnnualProfit.textContent = `عائد سنوي تقديري: ${formatMoney(annualProfitSar)}`;
     if (els.simRoiPercent) els.simRoiPercent.textContent = `${roiPct}%`;
@@ -511,7 +585,7 @@
   function renderReviews() {
     if (!els.reviewsGrid) return;
     const starSvg =
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 
     els.reviewsGrid.innerHTML = (DATA.reviews || [])
       .map(
@@ -575,7 +649,7 @@
 
     const lines = [
       'السلام عليكم فريق مبيعات دار الأواني للتجارة والجملة',
-      'طلب عرض سعر وتوريد تجاري (الفئة الفاخرة Pro)',
+      'طلب عرض سعر وتوريد تجاري',
       '--------------------------------',
       `اسم التاجر / المنشأة: ${merchantName}`,
       `المدينة / الوجهة: ${merchantCity}`,
@@ -603,22 +677,12 @@
   }
 
   function applySimulatorAllocation() {
-    const targetCartons = state.simCartons;
-    state.quoteCart = {};
-    const perProduct = Math.max(1, Math.floor(targetCartons / products.length));
-    let remainder = targetCartons - perProduct * products.length;
-
-    products.forEach((p, idx) => {
-      let qty = perProduct;
-      if (remainder > 0 && idx < remainder) qty += 1;
-      if (idx < targetCartons) {
-        state.quoteCart[p.id] = qty > 0 ? qty : 1;
-      }
-    });
+    const plan = computeSimulatorPlan();
+    state.quoteCart = { ...plan.allocations };
 
     renderQuoteDrawer();
     openDrawer();
-    showToast(`تم توزيع ${targetCartons} كرتوناً بشكل متوازن داخل عرض السعر.`);
+    showToast(`تم توزيع ${plan.targetCartons} كرتوناً على ${Object.keys(plan.allocations).length} أصناف من التشكيلة المختارة.`);
   }
 
   function bindEvents() {
@@ -761,24 +825,42 @@
       els.dispatchWhatsappBtn.addEventListener('click', dispatchWhatsappOrder);
     }
 
-    // Simulator sliders & presets
+    // Simulator sliders, category mix & presets
     const syncPresets = () => {
       document.querySelectorAll('.sim-preset-btn').forEach((b) => {
         const match =
           Number(b.dataset.cartons) === state.simCartons &&
-          Number(b.dataset.markup) === state.simMarkup &&
           Number(b.dataset.turnover) === state.simTurnover;
         b.classList.toggle('active', match);
       });
     };
 
+    if (els.simCategoryMix) {
+      els.simCategoryMix.addEventListener('click', (e) => {
+        const chip = e.target.closest('.sim-mix-chip');
+        if (!chip) return;
+        const catId = chip.dataset.simCat;
+        if (state.simCategories.includes(catId)) {
+          if (state.simCategories.length === 1) {
+            showToast('يجب الإبقاء على قسم واحد على الأقل في المحاكاة.');
+            return;
+          }
+          state.simCategories = state.simCategories.filter((c) => c !== catId);
+        } else {
+          state.simCategories = [...state.simCategories, catId];
+        }
+        state.simMarkupCustom = false;
+        renderSimulatorCategoryMix();
+        renderSimulator();
+      });
+    }
+
     document.querySelectorAll('.sim-preset-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.simCartons = Number(btn.dataset.cartons);
-        state.simMarkup = Number(btn.dataset.markup);
         state.simTurnover = Number(btn.dataset.turnover);
+        state.simMarkupCustom = false;
         if (els.simCartonsRange) els.simCartonsRange.value = state.simCartons;
-        if (els.simMarkupRange) els.simMarkupRange.value = state.simMarkup;
         if (els.simTurnoverRange) els.simTurnoverRange.value = state.simTurnover;
         syncPresets();
         renderSimulator();
@@ -796,6 +878,7 @@
     if (els.simMarkupRange) {
       els.simMarkupRange.addEventListener('input', (e) => {
         state.simMarkup = Number(e.target.value);
+        state.simMarkupCustom = true;
         syncPresets();
         renderSimulator();
       });
@@ -818,7 +901,7 @@
       els.packagesGrid.addEventListener('click', (e) => {
         const btn = e.target.closest('.pkg-order-btn');
         if (!btn) return;
-        const msg = `السلام عليكم، أرغب في طلب (${btn.dataset.pkgName}) بسعر ${btn.dataset.pkgPrice} عبر بوابة دار الأواني (الفئة الفاخرة Pro).`;
+        const msg = `السلام عليكم، أرغب في طلب (${btn.dataset.pkgName}) بسعر ${btn.dataset.pkgPrice} عبر بوابة دار الأواني للتجارة والجملة.`;
         window.open(`https://wa.me/${WHOLESALE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       });
     }
@@ -840,6 +923,7 @@
     renderStandards();
     renderCategoryTabs();
     renderCatalog();
+    renderSimulatorCategoryMix();
     renderSimulator();
     renderProcess();
     renderPackages();

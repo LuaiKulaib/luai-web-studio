@@ -6,7 +6,7 @@
 const BEAUTY_CONFIG = {
   whatsappNumber: '967782259937',
   salonName: 'دار نورة للعناية والتجميل',
-  tagline: 'بشرة · شعر · أظافر · باقات العرائس VIP',
+  tagline: 'بشرة · شعر · أظافر · أجنحة وتجهيز العرائس',
 };
 
 const BEAUTY_DATA = {
@@ -36,7 +36,7 @@ const BEAUTY_DATA = {
       title: 'مانيكير وباديكير وسبا اليدين والقدمين',
       duration: '50 دقيقة',
       desc: 'عناية دقيقة بالأظافر مع تقشير وتدليك مرطب وباقة ألوان كلاسيكية وعصرية.',
-      image: 'assets/images/salon.jpg',
+      image: 'assets/images/nails-spa.jpg',
     },
   ],
 

@@ -1,6 +1,6 @@
 /* =========================================================
-   style.css — متجر النخبة السريع | الفئة الفاخرة Pro ($120)
-   Identity: Boutique D2C Storefront Pro
+   style.css — متجر النخبة السريع
+   Identity: Boutique D2C Storefront
    Palette: Architectural Mist (#F7F8FA) | Deep Emerald Forest (#072E24) | Emerald (#0E9F6E) | Warm Champagne (#C69232)
    ========================================================= */
 
@@ -42,6 +42,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -50,7 +51,7 @@ body {
   background-color: var(--mist);
   color: var(--ink);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -254,6 +255,59 @@ button, input, select {
   gap: 0.55rem;
 }
 
+.header-action-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: min(1220px, 100% - 1.5rem);
+  }
+  .header-inner {
+    flex-wrap: wrap;
+    row-gap: 0.6rem;
+    column-gap: 0.5rem;
+    padding-block: 0.65rem;
+  }
+  .brand-lockup {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+  .brand-text strong {
+    font-size: 0.98rem;
+  }
+  .mobile-menu-btn {
+    flex-shrink: 0;
+  }
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--border);
+  }
+  .curr-btn {
+    padding: 0.25rem 0.52rem;
+    font-size: 0.72rem;
+  }
+  .icon-pill-btn {
+    padding: 0.38rem 0.65rem;
+    font-size: 0.8rem;
+  }
+  .cart-pill-btn {
+    padding: 0.4rem 0.78rem;
+    font-size: 0.8rem;
+  }
+  .fields-two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
 .currency-switcher {
   display: inline-flex;
   background: var(--mist);
@@ -387,22 +441,6 @@ button, input, select {
 
 .mobile-nav a:hover {
   background: var(--mist);
-}
-
-.mobile-tier-links {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 0.4rem;
-  padding-top: 0.65rem;
-  border-top: 1px solid var(--border);
-}
-
-.mobile-tier-links a {
-  flex: 1;
-  text-align: center;
-  font-size: 0.82rem;
-  background: var(--mist);
-  border: 1px solid var(--border);
 }
 
 /* ---- Boutique Split Hero -------------------------------- */
@@ -1436,30 +1474,12 @@ button, input, select {
   font-size: 0.85rem;
 }
 
-.tier-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+.footer-col a {
+  transition: color 0.2s;
 }
 
-.tier-pill {
-  padding: 0.34rem 0.8rem;
-  border-radius: 99px;
-  font-size: 0.79rem;
-  font-weight: 700;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.tier-pill:hover {
-  border-color: var(--champagne-lt);
-  color: #FFFFFF;
-}
-
-.tier-pill.active {
-  background: var(--champagne);
-  border-color: var(--champagne);
-  color: var(--forest-deep);
+.footer-col a:hover {
+  color: var(--champagne-lt);
 }
 
 .footer-bottom {
@@ -2041,4 +2061,8 @@ button, input, select {
 
 .pro-toast[hidden] {
   display: none;
+}
+
+img {
+  max-width: 100%;
 }

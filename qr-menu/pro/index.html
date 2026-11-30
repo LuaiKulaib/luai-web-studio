@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مطعم وكافيه الديوان — الفئة الفاخرة Pro | منيو تفاعلي وتخصيص الأطباق</title>
-  <meta name="description" content="مطعم وكافيه الديوان — صنعاء شارع حدة. منيو QR تفاعلي فاخر يتيح اختيار الطاولة أو الاستلام السفري، تخصيص الأطباق، تصفية السعرات، تعدد العملات، وتقسيم الفاتورة.">
+  <title>مطعم وكافيه الديوان | القائمة التفاعلية وطلب الطاولة</title>
+  <meta name="description" content="مطعم وكافيه الديوان — صنعاء شارع حدة. تصفح قائمتنا من المشويات على الفحم، بيتزا فرن الحطب، السلطات الطازجة والقهوة المختصة، وخصّص طبقك وأرسل طلبك مباشرة.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -23,9 +23,9 @@
         <span id="topbar-hours">مفتوح يومياً: 11:00 ص – 1:00 ص · صنعاء — شارع حدة</span>
       </div>
       <div class="topbar-meta">
-        <span>AL-DIWAN · FINE DINING INTERACTIVE MENU</span>
+        <span>AL-DIWAN · CHARCOAL GRILL &amp; SPECIALTY COFFEE</span>
         <span class="sep" aria-hidden="true">|</span>
-        <a href="https://wa.me/967782259937" target="_blank" rel="noopener">الطلبات المباشرة: 967782259937+</a>
+        <a href="https://wa.me/967782259937" target="_blank" rel="noopener">الطلبات المباشرة: +967782259937</a>
       </div>
     </div>
   </div>
@@ -44,15 +44,15 @@
         </span>
         <span class="brand-titles">
           <strong id="brand-name-display">مطعم وكافيه الديوان</strong>
-          <small>FINE DINING · PRO QR EDITION</small>
+          <small>SANAA · HADDA STREET</small>
         </span>
       </a>
 
       <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#menu-section">قائمة الطعام</a>
+        <a href="#chef-picks">اختيارات الشيف</a>
         <a href="#table-qr-panel">الطاولة والاستلام</a>
-        <a href="#menu-section">قائمة التخصيص</a>
-        <a href="#chef-notes">معايير المطبخ</a>
-        <a href="#pro-faq">إرشادات الضيوف</a>
+        <a href="#chef-notes">مطبخ الديوان</a>
       </nav>
 
       <div class="header-controls">
@@ -102,7 +102,7 @@
     <div class="mobile-nav-head">
       <div class="brand-titles">
         <strong>مطعم وكافيه الديوان</strong>
-        <small>FINE DINING · PRO EDITION</small>
+        <small>SANAA · HADDA STREET</small>
       </div>
       <button type="button" class="icon-close-btn" id="close-mobile-nav" aria-label="إغلاق القائمة">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -112,10 +112,10 @@
       </button>
     </div>
     <nav class="mobile-nav-links">
-      <a href="#table-qr-panel">تجهيز الطاولة والاستلام</a>
       <a href="#menu-section">قائمة الأطباق والتخصيص</a>
-      <a href="#chef-notes">معايير المطبخ والسعرات</a>
-      <a href="#pro-faq">إرشادات الضيوف</a>
+      <a href="#chef-picks">اختيارات الشيف</a>
+      <a href="#table-qr-panel">تحديد الطاولة والاستلام</a>
+      <a href="#chef-notes">مطبخ الديوان والمكونات</a>
     </nav>
     <div class="mobile-nav-foot">
       <a href="https://wa.me/967782259937" target="_blank" rel="noopener" class="btn-pro-primary btn-full">
@@ -127,20 +127,20 @@
     </div>
   </aside>
 
-  <!-- 1. Editorial Split Bistro Hero -->
+  <!-- 1. Dining Editorial Hero -->
   <section class="pro-hero" id="pro-hero">
     <div class="container hero-grid">
       <div class="hero-copy">
         <div class="hero-eyebrow">
           <span class="eyebrow-line" aria-hidden="true"></span>
-          <span>SANAA · HADDA STREET · PRO INTERACTIVE MENU</span>
+          <span>SANAA · HADDA STREET · FRESH DAILY</span>
         </div>
-        <h1>تجربة طعام تفاعلية من الفحم وفرن الحطب إلى طاولتك</h1>
-        <p class="hero-lead" id="hero-subtitle">مأكولات شرقية · مشويات على الفحم · قهوة مختصة — خصّص حجم حصتك، درجة الشواء، والإضافات بدقة، ثم قسّم الفاتورة بين ضيوفك وأرسل التذكرة مباشرة.</p>
+        <h1>من الفحم وفرن الحطب إلى طاولتك مباشرة</h1>
+        <p class="hero-lead" id="hero-subtitle">مأكولات شرقية · مشويات على الفحم · بيتزا فرن الحطب · قهوة مختصة — تصفّح القائمة، خصّص طبقك بالسعرات والإضافات المناسبة، واطلب مباشرة من طاولتك أو للاستلام السفري.</p>
 
         <div class="hero-actions">
           <a href="#menu-section" class="btn-pro-primary">
-            <span>استكشف القائمة وخصّص طبقك</span>
+            <span>تصفح القائمة واطلب الآن</span>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="19" y1="12" x2="5" y2="12"/>
               <polyline points="12 19 5 12 12 5"/>
@@ -152,22 +152,22 @@
               <line x1="6" y1="12" x2="6" y2="20"/>
               <line x1="18" y1="12" x2="18" y2="20"/>
             </svg>
-            <span>ضبط الطاولة أو السفري</span>
+            <span>اختيار الطاولة أو السفري</span>
           </a>
         </div>
 
         <div class="hero-metrics">
           <div class="metric-item">
-            <strong>8</strong>
-            <span>أطباق ومشروبات مختارة</span>
+            <strong>فحم السمر</strong>
+            <span>مشويات وتتبيلة يومية طازجة</span>
           </div>
           <div class="metric-item">
-            <strong>3 عملات</strong>
-            <span>YER / SAR / USD</span>
+            <strong>48 ساعة</strong>
+            <span>تخمير عجينة فرن الحطب</span>
           </div>
           <div class="metric-item">
-            <strong>1 – 10</strong>
-            <span>تقسيم فوري للفاتورة</span>
+            <strong>11 ص – 1 ص</strong>
+            <span>استقبال يومي في شارع حدة</span>
           </div>
         </div>
       </div>
@@ -194,14 +194,70 @@
     </div>
   </section>
 
-  <!-- 2. Table QR & Fulfillment Mode Control Panel -->
+  <!-- 2. Chef Picks & Interactive Menu Section -->
+  <section class="menu-section" id="menu-section">
+    <div class="container">
+      <!-- Chef Picks Strip -->
+      <div class="chef-picks-block" id="chef-picks">
+        <div class="chef-picks-head">
+          <div>
+            <span class="section-kicker">CHEF SIGNATURES</span>
+            <h2>اختيارات الشيف اليوم</h2>
+          </div>
+          <span class="chef-picks-note">الأطباق الأكثر طلباً في مطبخ الديوان</span>
+        </div>
+        <div class="chef-picks-grid" id="pro-chef-picks"></div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">OUR DAILY MENU</span>
+          <h2>القائمة الكاملة وتخصيص الأطباق</h2>
+        </div>
+        <p class="section-sub">اضغط "تخصيص وإضافة" لاختيار حجم الحصة، درجة الشواء أو التتبيل، والإضافات الخاصة، أو "+" للإضافة الفورية.</p>
+      </div>
+
+      <!-- Search + Category + Dietary Controls -->
+      <div class="menu-controls-deck">
+        <div class="search-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="search" id="pro-menu-search" placeholder="ابحث عن طبق أو مكون (مثال: مشاوي، دجاج، كينوا، بيتزا، لاتيه...)" aria-label="ابحث في قائمة الطعام">
+        </div>
+
+        <div class="cat-tabs-row" id="pro-cat-tabs" role="tablist" aria-label="فئات القائمة"></div>
+
+        <div class="dietary-row">
+          <span class="dietary-label">تصفية السعرات والنظام الغذائي:</span>
+          <div class="dietary-pills" id="dietary-filter-bar" role="group" aria-label="تصفية حسب السعرات والنظام الغذائي">
+            <button type="button" class="diet-pill active" data-diet="all">جميع الخيارات</button>
+            <button type="button" class="diet-pill" data-diet="low-cal">أقل من 350 سعرة</button>
+            <button type="button" class="diet-pill" data-diet="high-protein">غني بالبروتين</button>
+            <button type="button" class="diet-pill" data-diet="vegetarian">نباتي / طازج</button>
+            <button type="button" class="diet-pill" data-diet="beverage">عصائر وقهوة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-meta-bar">
+        <span id="pro-menu-count">يعرض 8 أطباق</span>
+        <span class="currency-note">الأسعار شاملة التجهيز الفوري — يمكنك التبديل بين YER و SAR و USD من الأعلى</span>
+      </div>
+
+      <div class="menu-grid" id="pro-menu-grid"></div>
+    </div>
+  </section>
+
+  <!-- 3. Table & Takeaway Control Panel -->
   <section class="fulfillment-section" id="table-qr-panel">
     <div class="container">
       <div class="fulfillment-card">
         <div class="fulfillment-header">
           <div>
-            <span class="section-kicker">SERVICE ROUTING &amp; QR TABLE</span>
-            <h2>تحديد نوع الخدمة ورقم الطاولة</h2>
+            <span class="section-kicker">TABLE SERVICE &amp; TAKEAWAY</span>
+            <h2>تحديد الطاولة أو الاستلام السفري</h2>
           </div>
           <div class="mode-switch" role="tablist" aria-label="طريقة استلام الطلب">
             <button type="button" class="mode-tab active" id="mode-btn-dinein" data-mode="dinein" role="tab" aria-selected="true">
@@ -234,7 +290,7 @@
             </select>
           </div>
           <div class="field-group">
-            <label for="pro-table-select">رقم الطاولة (QR)</label>
+            <label for="pro-table-select">رقم الطاولة</label>
             <select id="pro-table-select">
               <option value="1">طاولة #1</option>
               <option value="2">طاولة #2</option>
@@ -246,8 +302,8 @@
               <option value="8">طاولة #8 (جلسة نافذة)</option>
               <option value="9">طاولة #9 (عائلات)</option>
               <option value="10">طاولة #10 (عائلات)</option>
-              <option value="VIP-1">بوث خاص VIP-1</option>
-              <option value="VIP-2">بوث خاص VIP-2</option>
+              <option value="11">جلسة خاصة 1</option>
+              <option value="12">جلسة خاصة 2</option>
             </select>
           </div>
           <div class="field-action">
@@ -259,7 +315,7 @@
                 <path d="M14 14h3v3h-3z"/>
                 <path d="M20 14v7h-3"/>
               </svg>
-              <span>معاينة ملصق QR للطاولة</span>
+              <span>عرض باركود الطاولة</span>
             </button>
           </div>
         </div>
@@ -298,76 +354,14 @@
     </div>
   </section>
 
-  <!-- 3. Interactive Menu Section with Dietary & Calorie Filters -->
-  <section class="menu-section" id="menu-section">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="section-kicker">CURATED MENU &amp; CUSTOMIZATION</span>
-          <h2>القائمة التفاعلية وتخصيص الأطباق</h2>
-        </div>
-        <p class="section-sub">اضغط "تخصيص وإضافة" لاختيار حجم الحصة، درجة الشواء أو التتبيل، والإضافات الخاصة قبل الإرسال.</p>
-      </div>
-
-      <!-- Search + Category + Dietary Controls -->
-      <div class="menu-controls-deck">
-        <div class="search-wrap">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"/>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-          <input type="search" id="pro-menu-search" placeholder="ابحث عن طبق أو مكون (مثال: مشاوي، دجاج، كينوا، بيتزا، لاتيه...)" aria-label="ابحث في قائمة الطعام">
-        </div>
-
-        <div class="cat-tabs-row" id="pro-cat-tabs" role="tablist" aria-label="فئات القائمة"></div>
-
-        <div class="dietary-row">
-          <span class="dietary-label">تصفية السعرات والنظام الغذائي:</span>
-          <div class="dietary-pills" id="dietary-filter-bar" role="group" aria-label="تصفية حسب السعرات والنظام الغذائي">
-            <button type="button" class="diet-pill active" data-diet="all">جميع الخيارات</button>
-            <button type="button" class="diet-pill" data-diet="low-cal">أقل من 350 سعرة</button>
-            <button type="button" class="diet-pill" data-diet="high-protein">غني بالبروتين</button>
-            <button type="button" class="diet-pill" data-diet="vegetarian">نباتي / طازج</button>
-            <button type="button" class="diet-pill" data-diet="beverage">عصائر وقهوة</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="menu-meta-bar">
-        <span id="pro-menu-count">يعرض 8 أطباق</span>
-        <span class="currency-note">الأسعار شاملة التجهيز الفوري — يمكنك التبديل بين YER و SAR و USD من الأعلى</span>
-      </div>
-
-      <div class="menu-grid" id="pro-menu-grid"></div>
-    </div>
-  </section>
-
-  <!-- 4. Culinary Transparency & Standards -->
+  <!-- 4. Culinary Craft & Fresh Ingredients -->
   <section class="standards-section" id="chef-notes">
     <div class="container">
       <div class="section-head center">
         <span class="section-kicker">CULINARY CRAFT</span>
-        <h2>شفافية المكونات ودقة التحضير</h2>
+        <h2>مطبخ الديوان وجودة المكوّنات</h2>
       </div>
       <div class="standards-grid" id="pro-standards-grid"></div>
-    </div>
-  </section>
-
-  <!-- 5. Diner FAQ -->
-  <section class="faq-section" id="pro-faq">
-    <div class="container faq-layout">
-      <div class="faq-intro">
-        <span class="section-kicker">GUEST GUIDE</span>
-        <h2>أسئلة الضيوف الشائعة</h2>
-        <p>تفاصيل واضحة حول التخصيص، السعرات الحرارية، وتقسيم الفاتورة على الطاولة.</p>
-        <a href="https://wa.me/967782259937" target="_blank" rel="noopener" class="btn-pro-outline">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-          </svg>
-          <span>تواصل مباشر مع المشرف</span>
-        </a>
-      </div>
-      <div class="faq-list" id="pro-faq-list"></div>
     </div>
   </section>
 
@@ -386,7 +380,7 @@
           </span>
           <span class="brand-titles">
             <strong>مطعم وكافيه الديوان</strong>
-            <small>FINE DINING · PRO QR EDITION</small>
+            <small>SANAA · GRILL &amp; SPECIALTY COFFEE</small>
           </span>
         </div>
         <p>مأكولات شرقية أصيلة، مشويات على الفحم، بيتزا فرن الحطب، وقهوة مختصة في قلب شارع حدة بصنعاء.</p>
@@ -394,22 +388,22 @@
 
       <div class="footer-col">
         <h4>روابط سريعة</h4>
+        <a href="#menu-section">قائمة الطعام</a>
+        <a href="#chef-picks">اختيارات الشيف</a>
         <a href="#table-qr-panel">تحديد الطاولة / السفري</a>
-        <a href="#menu-section">قائمة الطعام التفاعلية</a>
-        <a href="#chef-notes">معايير المطبخ</a>
-        <a href="#pro-faq">الأسئلة الشائعة</a>
+        <a href="#chef-notes">مطبخ الديوان</a>
       </div>
 
       <div class="footer-col">
         <h4>الموقع وساعات العمل</h4>
         <p>صنعاء — شارع حدة</p>
         <p>مفتوح يومياً: 11:00 ص – 1:00 ص</p>
-        <a href="https://wa.me/967782259937" target="_blank" rel="noopener">واتساب الطلبات: 967782259937+</a>
+        <a href="https://wa.me/967782259937" target="_blank" rel="noopener">واتساب الطلبات: +967782259937</a>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>مطعم وكافيه الديوان — الفئة الفاخرة Pro · جميع الحقوق محفوظة 2026</span>
-      <span>تصميم نموذج QR تفاعلي · AL-DIWAN SANAA</span>
+      <span>مطعم وكافيه الديوان · جميع الحقوق محفوظة 2026</span>
+      <span>صنعاء — شارع حدة · AL-DIWAN SANAA</span>
     </div>
   </footer>
 
@@ -512,7 +506,7 @@
       </button>
     </div>
     <div class="qr-placard-card">
-      <span class="qr-brand-kicker">AL-DIWAN SANAA · PRO TABLE QR</span>
+      <span class="qr-brand-kicker">AL-DIWAN SANAA · TABLE MENU</span>
       <strong class="qr-table-title" id="qr-placard-table">طاولة رقم #4</strong>
       <span class="qr-branch-sub" id="qr-placard-branch">الصالة الرئيسية — شارع حدة</span>
       <div class="qr-matrix-box">
@@ -529,7 +523,7 @@
           <path d="M21 15v6h-4"/>
         </svg>
       </div>
-      <p>يتم توجيه الطلبات تلقائياً إلى المطبخ مع رقم الطاولة المختار ومشاركة تقسيم الفاتورة بين الضيوف.</p>
+      <p>امسح الرمز للطلب مباشرة من طاولتك في مطعم وكافيه الديوان مع تخصيص الأطباق وإرسالها للمطبخ فوراً.</p>
       <button type="button" class="btn-pro-secondary" id="btn-print-qr">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="6 9 6 2 18 2 18 9"/>
@@ -547,7 +541,7 @@
     <div class="ticket-head">
       <div>
         <h2 id="ticket-drawer-title">تذكرة الطلب والضيوف</h2>
-        <small>الفئة الفاخرة Pro · مراجعة وتقسيم الفاتورة</small>
+        <small>مراجعة الطلب وتقسيم الفاتورة</small>
       </div>
       <button type="button" class="icon-close-btn" id="btn-close-ticket" aria-label="إغلاق التذكرة">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

@@ -18,8 +18,8 @@
   --ff-ar:   'Tajawal', sans-serif;
 }
 
-html { scroll-behavior: smooth; }
-body { font-family: var(--ff-ar); direction: rtl; color: var(--ink); background: var(--white); overflow-x: hidden; line-height: 1.6; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { font-family: var(--ff-ar); direction: rtl; color: var(--ink); background: var(--white); overflow-x: clip; line-height: 1.6; }
 img  { display: block; width: 100%; object-fit: cover; }
 a    { text-decoration: none; }
 ul   { list-style: none; }
@@ -154,21 +154,43 @@ section { padding: 4rem 1.2rem; }
 
 .doc-card {
   background: var(--mist); border-radius: var(--radius);
-  padding: 2rem 1.4rem; text-align: center;
-  border: 1px solid rgba(13,148,136,.12);
-  transition: transform .2s;
+  overflow: hidden; text-align: center;
+  border: 1px solid rgba(13,148,136,.14);
+  transition: transform .2s, box-shadow .2s;
+  display: flex; flex-direction: column;
 }
-.doc-card:hover { transform: translateY(-4px); }
-.doc-avatar {
-  width: 80px; height: 80px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--teal) 0%, var(--blue) 100%);
-  display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 1rem; color: #fff;
+.doc-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.doc-photo {
+  width: 100%; aspect-ratio: 4 / 3; overflow: hidden;
+  background: rgba(13,148,136,.08);
 }
+.doc-photo img { width: 100%; height: 100%; object-fit: cover; }
+.doc-body { padding: 1.4rem 1.2rem 1.6rem; }
 .doc-card h3  { font-size: 1.05rem; font-weight: 800; }
-.doc-card .sp { font-size: .9rem; color: var(--teal); font-weight: 700; margin: .2rem 0; }
+.doc-card .sp { font-size: .9rem; color: var(--teal); font-weight: 700; margin: .25rem 0; }
 .doc-card .ex { font-size: .82rem; color: var(--slate); }
-.doc-card .dg { font-size: .78rem; color: var(--slate); background: rgba(13,148,136,.08); padding: .2rem .6rem; border-radius: 50px; margin-top: .4rem; display: inline-block; }
+.doc-card .dg { font-size: .78rem; color: var(--slate); background: rgba(13,148,136,.08); padding: .2rem .65rem; border-radius: 50px; margin-top: .5rem; display: inline-block; }
+
+/* ---- Clinical Environment Cards ------------------------- */
+.clinical-suite { background: var(--mist); }
+.clinical-grid { display: grid; gap: 1.3rem; grid-template-columns: 1fr; }
+@media(min-width:700px){ .clinical-grid { grid-template-columns: repeat(3,1fr); } }
+.clinical-card {
+  background: var(--white); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow);
+  border: 1px solid rgba(13,148,136,.12);
+  display: flex; flex-direction: column;
+}
+.clinical-thumb { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #e6f4f1; }
+.clinical-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.clinical-badge {
+  position: absolute; top: .75rem; right: .75rem;
+  background: rgba(15,118,110,.9); color: #fff;
+  font-size: .74rem; font-weight: 700; padding: .25rem .7rem; border-radius: 50px;
+}
+.clinical-body { padding: 1.2rem 1.3rem 1.4rem; }
+.clinical-body h3 { font-size: 1.02rem; font-weight: 800; color: var(--ink); margin-bottom: .35rem; }
+.clinical-body p { font-size: .86rem; color: var(--slate); line-height: 1.6; }
 
 /* ---- Steps ---------------------------------------------- */
 .steps { background: var(--ink); }
@@ -255,4 +277,8 @@ section { padding: 4rem 1.2rem; }
   .hero { min-height: 85vh; }
   .header-cta span { display: none; }
   .header-cta { padding: .55rem .9rem; }
+}
+
+img {
+  max-width: 100%;
 }

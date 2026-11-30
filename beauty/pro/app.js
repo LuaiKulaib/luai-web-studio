@@ -1,6 +1,6 @@
 /* =========================================================
-   app.js — دار نورة للعناية والتجميل والسبا (الفئة الفاخرة Pro)
-   Parisian Atelier Beauty Boutique — Filterable Catalog,
+   app.js — دار نورة للعناية والتجميل والسبا
+   Noura Ladies Sanctuary & Spa — Filterable Catalog,
    Multi-Session Treatment Basket & Specialist Slot Scheduler
    ========================================================= */
 'use strict';
@@ -9,7 +9,7 @@
   const CFG = typeof BEAUTY_CONFIG !== 'undefined' ? BEAUTY_CONFIG : {
     whatsappNumber: '967782259937',
     salonName: 'دار نورة للعناية والتجميل',
-    tagline: 'بشرة · شعر · أظافر · باقات العرائس VIP',
+    tagline: 'بشرة · شعر · أظافر · أجنحة وتجهيز العرائس',
   };
 
   const DATA = typeof BEAUTY_DATA !== 'undefined' ? BEAUTY_DATA : {
@@ -40,7 +40,7 @@
       id: 'skin-meso',
       cat: 'skin',
       badge: 'نضارة فورية',
-      title: 'جلسة الميزوثيرابي والكولاجين الباريسي',
+      title: 'جلسة الميزوثيرابي والكولاجين الطبي',
       duration: '45 دقيقة',
       minutes: 45,
       priceUsd: 68,
@@ -51,7 +51,7 @@
       id: 'hair-botox',
       cat: 'hair',
       badge: 'فروة الرأس',
-      title: 'سبا فروة الرأس الياباني وتصفيف المناسبات',
+      title: 'سبا فروة الرأس المعالج وتصفيف المناسبات',
       duration: '75 دقيقة',
       minutes: 75,
       priceUsd: 62,
@@ -61,13 +61,13 @@
     {
       id: 'nails-gel',
       cat: 'nails',
-      badge: 'كوتور فرنسي',
-      title: 'طلاء جل فرنسي وبرافين شمعي لليدين والقدمين',
+      badge: 'عناية متخصصة',
+      title: 'طلاء جل مقاوم وبرافين شمعي لليدين والقدمين',
       duration: '60 دقيقة',
       minutes: 60,
       priceUsd: 44,
-      desc: 'برافين دافئ لتنعيم اليدين والقدمين مع لون جل فرنسي مقاوم للتقشّر ولمعان فائق.',
-      image: '../assets/images/salon.jpg',
+      desc: 'برافين دافئ لتنعيم اليدين والقدمين مع لون جل كلاسيكي أو عصري مقاوم للتقشّر ولمعان فائق.',
+      image: '../assets/images/nails-spa.jpg',
     },
   ];
 
@@ -77,7 +77,7 @@
       name: 'الأخصائية لينا المنصور',
       role: 'خبيرة البشرة والهيدرافيشل الطبي',
       focus: 'skin',
-      note: 'خبرة 9 سنوات في البروتوكولات الفرنسية',
+      note: 'خبرة 9 سنوات في بروتوكولات نضارة البشرة',
     },
     {
       id: 'reem',
@@ -91,12 +91,12 @@
       name: 'الأخصائية ندى العولقي',
       role: 'فنانة الأظافر وسبا اليدين والقدمين',
       focus: 'nails',
-      note: 'كوتور الأظافر، الجل الفرنسي، والبرافين',
+      note: 'العناية بالأظافر، طلاء الجل، والبرافين الدافئ',
     },
     {
       id: 'any',
       name: 'أي أخصائية متاحة (تنسيق فوري)',
-      role: 'توزيع تلقائي لفريق الأتيليه',
+      role: 'توزيع تلقائي لفريق الأخصائيات',
       focus: 'all',
       note: 'مثالية للجلسات المدمجة متعددة الأقسام',
     },
@@ -109,17 +109,17 @@
     { id: 'tue', label: 'الثلاثاء', sub: 'عناية هادئة' },
     { id: 'wed', label: 'الأربعاء', sub: 'مواعيد متاحة' },
     { id: 'thu', label: 'الخميس', sub: 'ذروة المناسبات' },
-    { id: 'fri', label: 'الجمعة', sub: 'فترة مسائية' },
+    { id: 'fri', label: 'الجمعة', sub: 'من 3:30 عصراً' },
   ];
 
   const TIME_SLOTS = [
-    { id: '1000', startMinutes: 600, label: '10:00 ص', period: 'صباحي' },
-    { id: '1130', startMinutes: 690, label: '11:30 ص', period: 'صباحي' },
-    { id: '1300', startMinutes: 780, label: '01:00 م', period: 'ظهيرة' },
-    { id: '1530', startMinutes: 930, label: '03:30 م', period: 'عصري' },
-    { id: '1700', startMinutes: 1020, label: '05:00 م', period: 'مسائي' },
-    { id: '1830', startMinutes: 1110, label: '06:30 م', period: 'مسائي' },
-    { id: '2000', startMinutes: 1200, label: '08:00 م', period: 'مسائي متأخر' },
+    { id: '1000', startMinutes: 600, label: '10:00 ص', period: 'صباحي', friOk: false },
+    { id: '1130', startMinutes: 690, label: '11:30 ص', period: 'صباحي', friOk: false },
+    { id: '1300', startMinutes: 780, label: '01:00 م', period: 'ظهيرة', friOk: false },
+    { id: '1530', startMinutes: 930, label: '03:30 م', period: 'عصري', friOk: true },
+    { id: '1700', startMinutes: 1020, label: '05:00 م', period: 'مسائي', friOk: true },
+    { id: '1830', startMinutes: 1110, label: '06:30 م', period: 'مسائي', friOk: true },
+    { id: '2000', startMinutes: 1200, label: '08:00 م', period: 'مسائي متأخر', friOk: true },
   ];
 
   const PACKAGE_PRESETS = {
@@ -138,7 +138,7 @@
   };
 
   function resolveRelativeImage(path) {
-    if (!path) return '../assets/images/salon.jpg';
+    if (!path) return '../assets/images/sanctuary.jpg';
     return path.startsWith('../') ? path : `../${path}`;
   }
 
@@ -204,6 +204,10 @@
     return `${hh}:${mm} ${suffix}`;
   }
 
+  function getAvailableSlots() {
+    return state.dayId === 'fri' ? TIME_SLOTS.filter(s => s.friOk) : TIME_SLOTS;
+  }
+
   function getBasketItems() {
     return state.basketIds
       .map(id => CATALOG.find(item => item.id === id))
@@ -213,8 +217,21 @@
   function getTotals() {
     const items = getBasketItems();
     const totalMinutes = items.reduce((acc, item) => acc + item.minutes, 0);
-    const totalUsd = items.reduce((acc, item) => acc + item.priceUsd, 0);
-    return { items, totalMinutes, totalUsd };
+    const rawUsd = items.reduce((acc, item) => acc + item.priceUsd, 0);
+    let bestDiscount = 0;
+    for (const preset of Object.values(PACKAGE_PRESETS)) {
+      const hasAll = preset.services.every(sid => state.basketIds.includes(sid));
+      if (hasAll) {
+        const presetRawSum = preset.services.reduce((s, sid) => {
+          const found = CATALOG.find(it => it.id === sid);
+          return s + (found ? found.priceUsd : 0);
+        }, 0);
+        const diff = Math.max(0, presetRawSum - preset.priceUsd);
+        if (diff > bestDiscount) bestDiscount = diff;
+      }
+    }
+    const totalUsd = Math.max(0, rawUsd - bestDiscount);
+    return { items, totalMinutes, totalUsd, bundleDiscountUsd: bestDiscount };
   }
 
   function toggleBasketService(id) {
@@ -354,12 +371,14 @@
       sessionsCountEl.textContent = items.length === 1 ? '1 جلسة' : `${items.length} جلسات`;
     }
     if (perkEl) {
-      if (items.length >= 3 || totalMinutes >= 140) {
-        perkEl.textContent = 'ترقية ضيافة الأتيليه + سيروم ختامي';
+      if (bundleDiscountUsd > 0) {
+        perkEl.textContent = `خصم الباقة المتكاملة (-${formatMoney(bundleDiscountUsd)})`;
+      } else if (items.length >= 3 || totalMinutes >= 140) {
+        perkEl.textContent = 'ضيافة الأجنحة الخاصة + سيروم ختامي';
       } else if (items.length >= 2) {
         perkEl.textContent = 'تجهيز الغرفة المزدوجة بدون انتظار';
       } else {
-        perkEl.textContent = 'ضيافة الشاي الفرنسي والترحيب';
+        perkEl.textContent = 'ضيافة الترحيب والاستقبال الخاص';
       }
     }
 
@@ -392,6 +411,10 @@
     const slotWrap = document.getElementById('pro-slot-grid');
     const rangeLabel = document.getElementById('pro-slot-range-label');
     const { totalMinutes } = getTotals();
+    const availSlots = getAvailableSlots();
+    if (!availSlots.some(s => s.id === state.slotId)) {
+      state.slotId = availSlots[0].id;
+    }
 
     if (dayWrap) {
       dayWrap.innerHTML = DAYS.map(day => `
@@ -403,7 +426,7 @@
     }
 
     if (slotWrap) {
-      slotWrap.innerHTML = TIME_SLOTS.map(slot => `
+      slotWrap.innerHTML = availSlots.map(slot => `
         <button type="button" class="slot-btn ${slot.id === state.slotId ? 'is-selected' : ''}" data-slot-id="${slot.id}">
           <strong class="font-tech">${slot.label}</strong>
           <small>${slot.period}</small>
@@ -411,7 +434,7 @@
       `).join('');
     }
 
-    const activeSlot = TIME_SLOTS.find(s => s.id === state.slotId) || TIME_SLOTS[0];
+    const activeSlot = availSlots.find(s => s.id === state.slotId) || availSlots[0];
     const endClock = formatClockFromMinutes(activeSlot.startMinutes + Math.max(totalMinutes, 30));
     if (rangeLabel) {
       rangeLabel.textContent = `${activeSlot.label} – ${endClock}`;
@@ -422,7 +445,8 @@
     const { items, totalMinutes, totalUsd } = getTotals();
     const spec = SPECIALISTS.find(s => s.id === state.specialistId) || SPECIALISTS[0];
     const day = DAYS.find(d => d.id === state.dayId) || DAYS[0];
-    const slot = TIME_SLOTS.find(s => s.id === state.slotId) || TIME_SLOTS[0];
+    const availSlots = getAvailableSlots();
+    const slot = availSlots.find(s => s.id === state.slotId) || availSlots[0];
     const endClock = formatClockFromMinutes(slot.startMinutes + Math.max(totalMinutes, 30));
 
     const clientName = document.getElementById('pro-client-name')?.value.trim() || 'غير محدد';
@@ -435,7 +459,6 @@
 
     return [
       `*طلب حجز موعد — ${CFG.salonName}*`,
-      `التصنيف: الفئة الفاخرة Pro`,
       `--------------------------------`,
       `الاسم: ${clientName}`,
       `رقم الجوال: ${clientPhone}`,
@@ -456,7 +479,8 @@
     const { items, totalMinutes, totalUsd } = getTotals();
     const spec = SPECIALISTS.find(s => s.id === state.specialistId) || SPECIALISTS[0];
     const day = DAYS.find(d => d.id === state.dayId) || DAYS[0];
-    const slot = TIME_SLOTS.find(s => s.id === state.slotId) || TIME_SLOTS[0];
+    const availSlots = getAvailableSlots();
+    const slot = availSlots.find(s => s.id === state.slotId) || availSlots[0];
     const endClock = formatClockFromMinutes(slot.startMinutes + Math.max(totalMinutes, 30));
 
     const sumServices = document.getElementById('sum-services');
@@ -482,7 +506,7 @@
       sumPrice.textContent = `${formatMoney(totalUsd)} (${state.currency})`;
     }
     if (fabWa) {
-      const quickMsg = `أهلاً ${CFG.salonName}، أستفسر عن حجز جلسات عبر الفئة الفاخرة Pro.`;
+      const quickMsg = `أهلاً ${CFG.salonName}، أستفسر عن حجز جلسات في قسم السيدات.`;
       fabWa.href = `https://wa.me/${CFG.whatsappNumber}?text=${encodeURIComponent(quickMsg)}`;
     }
   }

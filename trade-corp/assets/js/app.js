@@ -175,6 +175,21 @@ function renderHighlights() {
   `;
 }
 
+function renderOffices() {
+  const el = document.getElementById('offices-grid');
+  if (!el || typeof TRADE_CONFIG === 'undefined' || !Array.isArray(TRADE_CONFIG.regionalOffices)) return;
+  el.innerHTML = TRADE_CONFIG.regionalOffices.map(o => `
+    <div class="office-card">
+      <strong>فرع ${o.city} — ${o.title}</strong>
+      <span>${o.address}</span>
+      <div class="office-meta">
+        <a href="tel:+967${o.phone.replace(/\D/g, '')}" dir="ltr">${o.phone}</a>
+        <a href="mailto:${o.email}" dir="ltr">${o.email}</a>
+      </div>
+    </div>
+  `).join('');
+}
+
 function initUI() {
   const menuBtn = document.getElementById('menu-btn');
   const drawer = document.getElementById('mobile-drawer');
@@ -215,5 +230,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderNetwork();
   renderInfra();
   renderHighlights();
+  renderOffices();
   initUI();
 });

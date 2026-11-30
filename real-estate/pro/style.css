@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Pro Tier ($120) — Architectural Gallery Minimalism
+   Architectural Gallery Minimalism
    Palette: Warm Limestone (#F5F2EB) | Obsidian Ink (#181A1F) | Champagne Brass (#A88342)
    ========================================================================== */
 :root {
@@ -910,7 +910,9 @@ button, input, select, textarea {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  min-width: 280px;
+  min-width: 0;
+  width: 100%;
+  max-width: 340px;
 }
 
 .unit-picker-inline label {
@@ -1471,6 +1473,8 @@ button, input, select, textarea {
   }
   .gallery-frame-secondary {
     position: static;
+    inset-inline-start: auto;
+    bottom: auto;
     width: 100%;
     margin-top: 16px;
   }

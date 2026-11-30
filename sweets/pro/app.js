@@ -1,12 +1,12 @@
 /* =========================================================
-   app.js — حلويات وآيسكريم البطريق (الفئة الفاخرة Pro)
+   app.js — حلويات وآيسكريم البطريق (مخبز ومعمل البطريق)
    ========================================================= */
 'use strict';
 
 const PRO_CONFIG = {
   whatsappNumber: '967782259937',
   brandName: 'حلويات وآيسكريم البطريق',
-  tierLabel: 'الفئة الفاخرة Pro',
+  storeSubtitle: 'مخبز ومعمل البطريق',
   topperPriceUSD: 4,
 };
 
@@ -18,7 +18,7 @@ const CURRENCIES = {
 
 const PRO_DATA = {
   metrics: [
-    { value: '+15,480', label: 'تقييم موثق على المتاجر' },
+    { value: '+1,850', label: 'طلب منفذ وتقييم موثق' },
     { value: '100%', label: 'جيلاتو حليب وفواكه طبيعية' },
     { value: '4.9 / 5', label: 'معدل رضا العملاء' },
     { value: '0 دقيقة', label: 'انتظار عند الاستلام المجدول' },
@@ -48,7 +48,7 @@ const PRO_DATA = {
     {
       id: 'pistachio-raspberry-cake',
       category: 'cakes',
-      tag: 'إصدار البوتيك',
+      tag: 'اختيار المعمل',
       readyBadge: 'تجهيز مسبق: 3 ساعات',
       title: 'كيكة الفستق والتوت البري المخصصة',
       desc: 'طبقات إسفنج فستق حلبي طري مع كريمة الماسكاربوني وحبات التوت الأحمر الطازجة.',
@@ -581,7 +581,8 @@ function updateCakePreview() {
   const priceEl = document.getElementById('studio-price');
   const cakeRenderEl = document.getElementById('couture-cake-render');
 
-  if (tierBadge) tierBadge.textContent = `${size.id.toUpperCase()} · ${size.tiers} ${size.tiers === 1 ? 'TIER' : 'TIERS'}`;
+  const tierText = size.tiers === 1 ? 'طبقة واحدة' : size.tiers === 2 ? 'طابقان' : '3 طوابق';
+  if (tierBadge) tierBadge.textContent = `${size.label} · ${tierText}`;
   if (leadtimeEl) leadtimeEl.textContent = size.leadTime;
   if (occLabel) occLabel.textContent = state.studio.occasion;
   if (msgEl) msgEl.textContent = state.studio.message;
@@ -897,14 +898,14 @@ function dispatchWhatsAppOrder() {
 
   const nameInput = document.getElementById('customer-name');
   const phoneInput = document.getElementById('customer-phone');
-  const customerName = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'عميل بوتيك البطريق';
+  const customerName = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'عميل حلويات البطريق';
   const customerPhone = phoneInput && phoneInput.value.trim() ? phoneInput.value.trim() : 'غير محدد';
 
   const branch = PRO_DATA.branches.find((b) => b.id === state.pickup.branchId);
   const subtotalUSD = state.cart.reduce((acc, item) => acc + (item.unitPriceUSD * item.qty), 0);
 
   const lines = [
-    `طلب جديد من ${PRO_CONFIG.brandName} — ${PRO_CONFIG.tierLabel}`,
+    `طلب جديد من ${PRO_CONFIG.brandName} — ${PRO_CONFIG.storeSubtitle}`,
     `--------------------------------`,
     `العميل: ${customerName}`,
     `رقم الهاتف: ${customerPhone}`,

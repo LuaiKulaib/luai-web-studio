@@ -1,6 +1,6 @@
 /* =========================================================
-   app.js — مجموعة الأفق القابضة (الفئة الفاخرة Pro)
-   Architectural Engineering Group Pro
+   app.js — مجموعة الأفق القابضة
+   Architectural Engineering Group
    ========================================================= */
 'use strict';
 
@@ -611,7 +611,6 @@ function bindRfqForm() {
 
     const message = [
       '*طلب تأهيل مسبق ومناقصة — مجموعة الأفق القابضة*',
-      'التصنيف: الفئة الفاخرة Pro',
       `الجهة / الشركة: ${org}`,
       `المسؤول: ${name} | الهاتف: ${phone}`,
       `البريد المؤسسي: ${email}`,
@@ -628,7 +627,7 @@ function bindRfqForm() {
 
     if (feedback) {
       feedback.hidden = false;
-      feedback.innerHTML = `تم تجهيز طلب التأهيل والمناقصة (الفئة الفاخرة Pro) للجهة <strong>${escapeHtml(org)}</strong>. <a href="${waUrl}" target="_blank" rel="noopener">اضغط هنا إذا لم تفتح نافذة واتساب تلقائياً</a>`;
+      feedback.innerHTML = `تم تجهيز طلب التأهيل والمناقصة للجهة <strong>${escapeHtml(org)}</strong>. <a href="${waUrl}" target="_blank" rel="noopener">اضغط هنا إذا لم تفتح نافذة واتساب تلقائياً</a>`;
     }
   });
 }

@@ -1,6 +1,6 @@
 /* =========================================================
-   app.js — أكاديمية المستقبل للتدريب والتأهيل (الفئة الفاخرة Pro)
-   Modern EdTech Campus Pro — Filterable Catalog, Syllabus Explorer Modal,
+   app.js — أكاديمية المستقبل للتدريب والتأهيل
+   Modern EdTech Campus — Filterable Catalog, Syllabus Explorer Modal,
    Live Tuition Calculator (USD/SAR/YER), Schedule Picker & Reservation
    ========================================================= */
 'use strict';
@@ -357,7 +357,7 @@
 
     if (waBtn && calc.course) {
       const msg = [
-        `أهلاً، أرغب باعتماد خطة الرسوم التالية في ${CFG.academyName} — الفئة الفاخرة Pro:`,
+        `أهلاً، أرغب باعتماد خطة الرسوم التالية في ${CFG.academyName}:`,
         `- الدبلوم: ${calc.course.title}`,
         `- نظام الدراسة: ${state.calcMode === 'online' ? 'أونلاين مباشر (Zoom)' : 'حضوري في القاعة'}`,
         `- عدد المقاعد: ${state.seats}`,
@@ -536,7 +536,7 @@
     const notes = document.getElementById('res-notes')?.value.trim();
 
     const lines = [
-      `*طلب حجز مقعد — ${CFG.academyName} (الفئة الفاخرة Pro)*`,
+      `*طلب حجز مقعد — ${CFG.academyName}*`,
       `الاسم: ${name}`,
       `رقم الواتساب: ${phone}`,
       `البريد الإلكتروني: ${email}`,
@@ -758,8 +758,12 @@
       }
     });
 
-    document.getElementById('res-mode')?.addEventListener('change', () => {
-      renderTicketSummary();
+    document.getElementById('res-mode')?.addEventListener('change', e => {
+      state.calcMode = (e.target.value || '').includes('أونلاين') ? 'online' : 'campus';
+      document.querySelectorAll('#calc-mode-group .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === state.calcMode);
+      });
+      renderCalculator();
     });
 
     document.getElementById('pro-reserve-form')?.addEventListener('submit', e => {

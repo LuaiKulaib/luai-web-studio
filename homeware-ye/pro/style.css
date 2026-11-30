@@ -1,5 +1,5 @@
 /* ============================================================
-   معرض الصقر للأدوات المنزلية — Pro Tier ($120)
+   معرض الصقر للأدوات المنزلية — حي شعوب، صنعاء
    Design Identity: Yemeni Heritage Trade Pro
    Palette: Warm Sand Ivory (#FAF7F0) | Deep Teak Indigo (#0F2438) | Burnished Amber (#C87A19)
    ============================================================ */
@@ -37,6 +37,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -45,6 +46,7 @@ body {
   color: var(--ink);
   font-family: var(--font-ar);
   line-height: 1.65;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1838,6 +1840,18 @@ a {
   }
   .floating-quote-bar {
     inset-inline: 0.85rem;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 460px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding-block: 0.65rem;
+  }
+  .header-actions {
+    width: 100%;
     justify-content: space-between;
   }
 }

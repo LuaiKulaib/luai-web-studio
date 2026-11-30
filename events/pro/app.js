@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Pro Tier ($120) — Royal Banquet Gallery Pro
+   Royal Banquet Gallery
    App Logic: Stats & Halls Sync, Guest & Table Estimator, Buffet Switcher,
               Kosha & Lighting Studio, Date Availability Checker, WhatsApp Dispatch
    ========================================================================== */
@@ -90,7 +90,7 @@ const KOSHA_THEMES = [
     name: 'كلاسيك لؤلؤي وذهبي',
     subtitle: 'هيدرانجيا بيضاء وشمعدانات كريستال',
     priceUsd: 380,
-    image: '../assets/images/banquet.jpg',
+    image: '../assets/images/kosha-stage.jpg',
     wash: 'linear-gradient(135deg, rgba(230,201,148,0.22), rgba(251,247,249,0.06))',
     swatches: [
       { label: 'أبيض لؤلؤي', hex: '#FAF8F5' },
@@ -110,7 +110,7 @@ const KOSHA_THEMES = [
     name: 'خمري ملكي ومخمل',
     subtitle: 'مخمل عنابي وأقواس نحاسية',
     priceUsd: 520,
-    image: '../assets/images/banquet.jpg',
+    image: '../assets/images/floral-arch.jpg',
     wash: 'linear-gradient(135deg, rgba(62,12,39,0.48), rgba(198,147,75,0.22))',
     swatches: [
       { label: 'خمري ملكي', hex: '#3E0C27' },
@@ -150,7 +150,7 @@ const KOSHA_THEMES = [
     name: 'أبيض نقي معاصر',
     subtitle: 'منصة أكريليك وإضاءة محيطية ذكية',
     priceUsd: 590,
-    image: '../assets/images/buffet.jpg',
+    image: '../assets/images/kosha-stage.jpg',
     wash: 'linear-gradient(135deg, rgba(255,255,255,0.2), rgba(198,147,75,0.28))',
     swatches: [
       { label: 'عاجي نقي', hex: '#FFFFFF' },
@@ -294,7 +294,7 @@ function renderHalls() {
 
   grid.innerHTML = list
     .map((h) => {
-      const waText = `أهلاً، أرغب بالاستفسار عن (${h.title}) — الفئة الفاخرة Pro`;
+      const waText = `أهلاً، أرغب بالاستفسار عن (${h.title})`;
       const waUrl = `https://wa.me/${EVENTS_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
       const featuresHtml = h.features
         .map((f) => `<li>${PRO_SVG.check}<span>${f}</span></li>`)
@@ -555,7 +555,7 @@ function buildProSummaryText(includeClientFields) {
   const notes = document.getElementById('pro-client-notes')?.value.trim();
 
   const lines = [
-    `*طلب حجز وتقدير باقة — ${EVENTS_CONFIG.venueName} (الفئة الفاخرة Pro)*`,
+    `*طلب حجز وتقدير باقة — ${EVENTS_CONFIG.venueName}*`,
     `نوع المناسبة: ${state.eventType}`,
     `التاريخ المقترح: ${state.eventDate || 'غير محدد'} — ${state.eventShift}`,
     `حالة التوفر المبدئية: ${avail.shortLabel}`,
@@ -765,7 +765,7 @@ function bindEvents() {
     const msg = buildProSummaryText(true);
     const waUrl = `https://wa.me/${EVENTS_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
     if (feedback) {
-      feedback.textContent = 'جاري فتح محادثة واتساب مع ملخص باقة الفئة الفاخرة Pro...';
+      feedback.textContent = 'جاري فتح محادثة واتساب مع ملخص الباقة المختارة...';
     }
     window.open(waUrl, '_blank', 'noopener');
   });

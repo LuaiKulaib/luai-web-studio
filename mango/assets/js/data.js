@@ -80,7 +80,7 @@ const MANGO_DATA = {
     {
       id: 'samaka',
       mode: 'air',
-      badge: 'شحن جوي · هدايا VIP',
+      badge: 'شحن جوي · هدايا فاخرة',
       nameAr: 'مانجو السمكة الملكية (عويس تهامة)',
       nameEn: 'Samaka / Golden Ewais',
       brix: '20° – 22° Brix',
@@ -107,7 +107,7 @@ const MANGO_DATA = {
   packagingOptions: [
     { id: 'box-45', label: 'كرتون تصديري مفتوح التهوية (4.5 كجم صافي)', netKg: 4.5, grossKg: 5.0, perEuroPallet: 160, perReefer40: 4160, note: 'تهوية 7% + شبك حماية EPE لكل ثمرة' },
     { id: 'box-50', label: 'كرتون تجاري معياري (5.0 كجم صافي)', netKg: 5.0, grossKg: 5.6, perEuroPallet: 144, perReefer40: 3600, note: 'طبقة واحدة متراصة + فواصل كرتونية' },
-    { id: 'box-30', label: 'صندوق هدايا سوبرماركت VIP (3.0 كجم صافي)', netKg: 3.0, grossKg: 3.4, perEuroPallet: 200, perReefer40: 5200, note: 'ورق تغليف مذهب + باركود التتبع' },
+    { id: 'box-30', label: 'صندوق هدايا سوبرماركت فاخر (3.0 كجم صافي)', netKg: 3.0, grossKg: 3.4, perEuroPallet: 200, perReefer40: 5200, note: 'ورق تغليف مذهب + باركود التتبع' },
   ],
 
   allocations: [

@@ -1,5 +1,5 @@
 /* ============================================================
-   CHROME PRO — Pro Tier ($120) Interactive Controller
+   CHROME PRO — Interactive Atelier Controller
    cars/pro/app.js
    ============================================================ */
 
@@ -12,12 +12,13 @@
     ppf: {
       badge: 'درع حماية ذاتي المعالجة',
       title: 'حماية كاملة بالفيلم الشفاف PPF',
-      desc: 'تغليف الهيكل كاملاً بفيلم حماية أمريكي فائق الشفافية ضد ضربات الحصى والترميل مع خاصية الالتئام الذاتي بالحرارة.',
+      desc: 'تغليف الهيكل كاملاً بفيلم حماية أمريكي فائق الشفافية بسماكة 8 إلى 10 ميل (mil) — 200+ ميكرون ضد ضربات الحصى والترميل مع خاصية الالتئام الذاتي بالحرارة.',
       beforeImg: '../assets/images/ba-ppf-before.jpg',
       afterImg: '../assets/images/ba-ppf-after.jpg',
       beforeLabel: 'قبل: معرض للترميل والحصى',
       afterLabel: 'بعد: محمي بدرع التئام ذاتي',
       specs: [
+        { label: 'سماكة الفيلم', val: '8 إلى 10 ميل (200+ ميكرون)' },
         { label: 'مدة التنفيذ', val: '3 أيام عمل' },
         { label: 'الضمان الرسمي', val: '10 سنوات ضد الاصفرار' },
         { label: 'الخامة المعتمدة', val: 'XPEL Ultimate Plus' }
@@ -196,6 +197,46 @@
       sub: 'إزالة الخدوش الدائرية بنسبة 95% مع حماية نانو',
       duration: 'يوم ونصف',
       warranty: '3 سنوات'
+    },
+    {
+      id: 9,
+      category: 'ceramic',
+      catName: 'نانو سيراميك',
+      img: '../assets/images/g-9.jpg',
+      label: 'سيراميك لاندكروزر 300',
+      sub: 'حماية الهيكل والجنوط والزجاج الأمامي بطبقات 10H',
+      duration: 'يوم ونصف',
+      warranty: '5 سنوات'
+    },
+    {
+      id: 10,
+      category: 'interior',
+      catName: 'تفصيل داخلي',
+      img: '../assets/images/g-10.jpg',
+      label: 'تجليد وتعتيم ماكلارين',
+      sub: 'تجليد سقف كربوني وحماية الحواف الداخلية',
+      duration: 'يومان',
+      warranty: '3 سنوات'
+    },
+    {
+      id: 11,
+      category: 'ceramic',
+      catName: 'نانو سيراميك',
+      img: '../assets/images/g-11.jpg',
+      label: 'حماية جنوط ومكابح رياضية',
+      sub: 'نانو سيراميك مقاوم لغبار المكابح والحرارة العالية',
+      duration: '5 ساعات',
+      warranty: '3 سنوات'
+    },
+    {
+      id: 12,
+      category: 'ppf',
+      catName: 'حماية PPF',
+      img: '../assets/images/g-12.jpg',
+      label: 'تشطيب وحماية كاملة بمعايير الوكالة',
+      sub: 'فحص نهائي تحت إضاءة الديتيلنج المسرحية بعد التغليف',
+      duration: '3 أيام عمل',
+      warranty: '10 سنوات'
     }
   ];
 
@@ -218,7 +259,7 @@
     },
     {
       q: 'ما الفرق بين حماية PPF والنانو سيراميك؟',
-      a: 'فيلم PPF هو درع مادي شفاف يحمي الهيكل من الحصى والترميل والخدوش السطحية، بينما النانو سيراميك طبقة زجاجية تمنح عمقاً لونياً ولمعاناً عالياً وسهولة غسيل. والنتيجة المثلى تكون بالجمع بينهما.'
+      a: 'فيلم PPF هو درع مادي شفاف ملموس (سماكة 8 إلى 10 ميل (mil) — 200+ ميكرون) يحمي الهيكل من الحصى والترميل والخدوش السطحية، بينما النانو سيراميك طبقة زجاجية تمنح عمقاً لونياً ولمعاناً عالياً وسهولة غسيل. والنتيجة المثلى تكون بالجمع بينهما.'
     }
   ];
 
@@ -243,7 +284,7 @@
     const headerWa = document.getElementById('headerWhatsappBtn');
     const footerWa = document.getElementById('footerWhatsappBtn');
 
-    const defaultMsg = 'السلام عليكم، أرغب في حجز موعد معاينة وحماية لسيارتي — الفئة الفاخرة Pro (كروم برو).';
+    const defaultMsg = 'السلام عليكم، أرغب في حجز موعد معاينة وحماية لسيارتي لدى مركز كروم برو بالرياض.';
     if (headerWa) headerWa.href = buildWhatsAppUrl(defaultMsg);
     if (footerWa) footerWa.href = buildWhatsAppUrl(defaultMsg);
 
@@ -319,7 +360,7 @@
       }
 
       if (bookBtn) {
-        const msg = 'السلام عليكم، أود الاستفسار وحجز خدمة (' + data.title + ') — الفئة الفاخرة Pro.';
+        const msg = 'السلام عليكم، أود الاستفسار وحجز خدمة (' + data.title + ') لدى مركز كروم برو.';
         bookBtn.href = buildWhatsAppUrl(msg);
       }
     }
@@ -412,7 +453,7 @@
 
       if (cfgWhatsappBtn) {
         const lines = [
-          'السلام عليكم، أرغب في حجز باقة حماية (الفئة الفاخرة Pro):',
+          'السلام عليكم، أرغب في حجز باقة حماية لدى مركز كروم برو:',
           '- فئة المركبة: ' + car.name,
           '- الباقة المختارة: ' + pkg.name,
           '- مدة التنفيذ المتوقعة: ' + pkg.duration,
@@ -445,7 +486,7 @@
   }
 
   /* ------------------------------------------------------------
-     Filterable Garage Showcase (g-1..g-8) + Modal Lightbox
+     Filterable Garage Showcase (g-1..g-12) + Modal Lightbox
      ------------------------------------------------------------ */
   function initGarage() {
     const filterButtons = document.querySelectorAll('#garageFilters .filter-chip');
@@ -473,10 +514,10 @@
         modalSpecs.innerHTML =
           '<div class="spec-row"><span>مدة العمل</span><strong>' + item.duration + '</strong></div>' +
           '<div class="spec-row"><span>الضمان</span><strong>' + item.warranty + '</strong></div>' +
-          '<div class="spec-row"><span>المستوى</span><strong>الفئة الفاخرة Pro</strong></div>';
+          '<div class="spec-row"><span>الكابينة</span><strong>كابينة فلترة HEPA معقمة</strong></div>';
       }
       if (modalWhatsappBtn) {
-        const msg = 'السلام عليكم، أعجبني تنفيذ (' + item.label + ' — ' + item.sub + ') وأرغب في حجز باقة مماثلة ضمن الفئة الفاخرة Pro.';
+        const msg = 'السلام عليكم، أعجبني تنفيذ (' + item.label + ' — ' + item.sub + ') وأرغب في حجز باقة مماثلة لدى مركز كروم برو.';
         modalWhatsappBtn.href = buildWhatsAppUrl(msg);
       }
       modal.hidden = false;

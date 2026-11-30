@@ -198,12 +198,12 @@ function renderPricingCalculator() {
     const waText = encodeURIComponent(
       `السلام عليكم ورحمة الله وبركاته،\n` +
       `أود تأكيد حجز عرض الحماية لسيارتي عبر الحاسبة:\n` +
-      `🚗 فئة السيارة: ${selectedCar.name}\n` +
-      `🛡️ الخدمة المطلوبة: ${selectedSrv.name}\n` +
-      `⏱️ المدة المتوقعة: ${selectedSrv.duration}\n` +
-      `📜 الضمان: ${selectedSrv.warranty}\n` +
-      `💰 التكلفة التقديرية: ${priceFormatted} ريال\n` +
-      `🎁 كود العرض الموسمي: CHROME20 (خصم 20% عند الحضور)`
+      `- فئة السيارة: ${selectedCar.name}\n` +
+      `- الخدمة المطلوبة: ${selectedSrv.name}\n` +
+      `- المدة المتوقعة: ${selectedSrv.duration}\n` +
+      `- الضمان: ${selectedSrv.warranty}\n` +
+      `- التكلفة التقديرية: ${priceFormatted} ريال\n` +
+      `- كود العرض الموسمي: CHROME20 (خصم 20% عند الحضور)`
     );
 
     resultBox.innerHTML = `
@@ -293,7 +293,7 @@ function renderPackages() {
         <ul class="pkg-features">
           ${p.features.map(f => `
             <li>
-              <span class="chk">✓</span>
+              <span class="chk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
               <span>${f}</span>
             </li>
           `).join('')}
@@ -506,7 +506,7 @@ function renderBeforeAfterSection() {
 
   tabsContainer.innerHTML = DATA.beforeAfterCases.map((item, idx) => `
     <button class="ba-cat-btn ${idx === 0 ? 'active' : ''}" data-id="${item.id}" type="button">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
       <span>${item.title}</span>
     </button>
   `).join('');
@@ -705,7 +705,7 @@ function renderReviews() {
   const container = document.getElementById('reviews-grid');
   if (!container || !DATA.reviews) return;
 
-  const starSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent); margin-left:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+  const starSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent); margin-left:2px;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
 
   container.innerHTML = DATA.reviews.map(r => `
     <div class="rev-card">

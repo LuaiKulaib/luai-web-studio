@@ -1,5 +1,5 @@
 /* ============================================================
-   CHROME PRO — Pro Tier ($120): Stealth Precision Atelier
+   CHROME PRO — Stealth Precision Atelier
    Matte Carbon (#0D0E12) | Smoked Titanium (#15171E) | Racing Copper (#E06319)
    ============================================================ */
 
@@ -39,6 +39,7 @@ html {
   font-family: 'Tajawal', 'Outfit', sans-serif;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 body {
@@ -47,7 +48,7 @@ body {
     linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
     var(--bg-carbon);
   background-size: 48px 48px;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {

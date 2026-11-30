@@ -1,5 +1,5 @@
 /* ============================================================
-   دار الأواني للتجارة والجملة — Pro Tier ($120)
+   دار الأواني للتجارة والجملة
    Design Identity: Modern Nordic Showroom B2B
    Palette: Clean Alabaster (#F9F8F6) | Deep Emerald Slate (#0F2922) | Warm Copper Gold (#C5832B)
    ============================================================ */
@@ -45,6 +45,7 @@ body {
   color: var(--ink);
   font-family: var(--font-ar);
   line-height: 1.65;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1069,6 +1070,39 @@ a {
   color: #FFFFFF;
 }
 
+.sim-mix-wrap {
+  margin-bottom: 1.15rem;
+}
+
+.sim-mix-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sim-mix-chip {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-alabaster);
+  color: var(--ink-muted);
+  padding: 0.36rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.sim-mix-chip:hover {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.sim-mix-chip.active {
+  background: var(--copper-soft);
+  border-color: var(--copper);
+  color: var(--emerald);
+}
+
 .sim-field {
   margin-bottom: 1.15rem;
 }
@@ -1957,5 +1991,15 @@ a {
 
   .hide-sm {
     display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .sim-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats-strip {
+    grid-template-columns: 1fr;
   }
 }

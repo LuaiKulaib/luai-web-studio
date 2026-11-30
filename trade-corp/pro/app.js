@@ -1,5 +1,5 @@
 /* =========================================================
-   app.js — مجموعة السعيد للتجارة والتبريد (الفئة الفاخرة Pro)
+   app.js — مجموعة السعيد للتجارة والتبريد (بوابة التوزيع والمستودعات)
    ========================================================= */
 'use strict';
 
@@ -11,7 +11,7 @@ const PRO_SVG = {
   supermarket: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M5 12v9h14v-9"/><path d="M9 21v-6h6v6"/></svg>',
   shop: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-6 9 6v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
   warehouseTruck: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="7" width="14" height="10" rx="1"/><path d="M15 11h4l3 3v3h-7z"/><circle cx="5.5" cy="18.5" r="1.5"/><circle cx="18.5" cy="18.5" r="1.5"/></svg>',
-  retailer: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>',
+  retailer: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-4h14l2 4"/><path d="M4 9v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M9 14h6"/><path d="M9 18h6"/></svg>',
   handshakeCheck: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
   handshake: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
   truck: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
@@ -51,9 +51,9 @@ const FACILITY_VIEWS = [
     image: '../assets/images/logistics.jpg',
     alt: 'خدمة تجار الجملة والوكلاء في المحافظات اليمنية',
     badge: 'توزيع مباشر ووكلاء معتمدون',
-    code: 'REACH · 432 WHOLESALERS',
+    code: 'REACH · 3,038 DIRECT OUTLETS',
     title: 'شريكك الموثوق في الجملة والوكالات والتوريد المؤسسي',
-    desc: 'ندعم أكثر من 432 تاجر جملة و302 وكيل رئيسي وفرعي و256 منفذ فئة (أ/ب) في صنعاء وعدن وتعز والحديدة والمكلا وإب.',
+    desc: 'ندعم 3,038 منفذاً مباشراً تضم 26 منفذ فئة (أ)، 230 منفذ فئة (ب)، 432 تاجر جملة، و2,350 تاجر تجزئة، إلى جانب 302 وكيل رئيسي وفرعي في صنعاء وعدن وتعز والحديدة والمكلا وإب.',
     caption: 'مزيج توزيع متوازن يجمع 40% توزيعاً مباشراً و30% عبر الوكلاء المعتمدين في عموم الجمهورية.',
   },
 ];
@@ -104,10 +104,10 @@ const CITY_DEPOTS = {
     capacityShare: '30% من السعة الوطنية',
     fleetCount: '82 شاحنة وقاطرة مبرّدة',
     depotArea: '9,200 متر مربع',
-    outletsText: '9 فئة (أ) · 78 فئة (ب)',
+    outletsText: '9 فئة (أ) · 78 فئة (ب) · 780 تجزئة',
     leadTime: '4 - 6 ساعات حضرياً / 24 ساعة للمحيط',
-    wholesaleInfo: '148 تاجر جملة · 92 وكيل رئيسي وفرعي',
-    thermalNote: 'غرف تجميد -18°C وتبريد +4°C مع مولدات احتياطية مزدوجة',
+    wholesaleInfo: '148 تاجر جملة · 92 وكيل رئيسي وفرعي (إجمالي مباشر: 1,015 منفذ)',
+    thermalNote: 'غرف تجميد -18°C وتبريد +4°C مع مولدات احتياطية مزدوجة · هاتف الفرع: 01-442810',
   },
   'عدن': {
     role: 'البوابة البحرية الجنوبية ومحور الاستيراد والتخليص',
@@ -115,10 +115,10 @@ const CITY_DEPOTS = {
     capacityShare: '23% من السعة الوطنية',
     fleetCount: '64 شاحنة وقاطرة مبرّدة',
     depotArea: '7,400 متر مربع',
-    outletsText: '6 فئة (أ) · 54 فئة (ب)',
+    outletsText: '6 فئة (أ) · 54 فئة (ب) · 540 تجزئة',
     leadTime: '3 - 5 ساعات من الميناء / نفس اليوم للمحافظات المجاورة',
-    wholesaleInfo: '104 تاجر جملة · 68 وكيل رئيسي وفرعي',
-    thermalNote: 'محطة ربط مباشر للحاويات المبرّدة 40 قدم فور وصول السفن',
+    wholesaleInfo: '104 تاجر جملة · 68 وكيل رئيسي وفرعي (إجمالي مباشر: 704 منفذ)',
+    thermalNote: 'محطة ربط مباشر للحاويات المبرّدة 40 قدم فور وصول السفن · هاتف الفرع: 02-345920',
   },
   'الحديدة': {
     role: 'محطة الاستقبال المينائية وإمداد الساحل الغربي',
@@ -126,10 +126,10 @@ const CITY_DEPOTS = {
     capacityShare: '20% من السعة الوطنية',
     fleetCount: '52 شاحنة وقاطرة مبرّدة',
     depotArea: '6,100 متر مربع',
-    outletsText: '3 فئة (أ) · 28 فئة (ب)',
-    leadTime: '3 - 6 ساعات محلياً / خطوط ترحيل يومية للمرتفعات',
-    wholesaleInfo: '66 تاجر جملة · 48 وكيل رئيسي وفرعي',
-    thermalNote: 'منصة تخزين انتقالي عالية السعة لخطوط الترحيل المبرّدة',
+    outletsText: '3 فئة (أ) · 28 فئة (ب) · 390 تجزئة',
+    leadTime: '3 - 6 ساعات محلياً / قوافل ترحيل يومية للمرتفعات',
+    wholesaleInfo: '66 تاجر جملة · 48 وكيل رئيسي وفرعي (إجمالي مباشر: 487 منفذ)',
+    thermalNote: 'منصة تخزين انتقالي عالية السعة لخطوط الترحيل المبرّدة · هاتف الفرع: 03-218740',
   },
   'تعز': {
     role: 'مركز التوزيع الإقليمي للقطاع الأوسط والتجاري',
@@ -137,10 +137,10 @@ const CITY_DEPOTS = {
     capacityShare: '11% من السعة الوطنية',
     fleetCount: '34 شاحنة وقاطرة مبرّدة',
     depotArea: '3,400 متر مربع',
-    outletsText: '4 فئة (أ) · 32 فئة (ب)',
+    outletsText: '4 فئة (أ) · 32 فئة (ب) · 290 تجزئة',
     leadTime: '6 - 10 ساعات داخل المدينة والمديريات',
-    wholesaleInfo: '52 تاجر جملة · 40 وكيل رئيسي وفرعي',
-    thermalNote: 'مخازن مجزأة للتبريد والتجميد تخدم قطاع التجزئة والجملة بكفاءة',
+    wholesaleInfo: '52 تاجر جملة · 40 وكيل رئيسي وفرعي (إجمالي مباشر: 378 منفذ)',
+    thermalNote: 'مخازن مجزأة للتبريد والتجميد تخدم قطاع التجزئة والجملة بكفاءة · هاتف الفرع: 04-261530',
   },
   'المكلا': {
     role: 'المركز الشرقي لإمداد حضرموت والمحافظات الشرقية',
@@ -148,10 +148,10 @@ const CITY_DEPOTS = {
     capacityShare: '8.5% من السعة الوطنية',
     fleetCount: '24 شاحنة وقاطرة مبرّدة',
     depotArea: '2,700 متر مربع',
-    outletsText: '2 فئة (أ) · 20 فئة (ب)',
+    outletsText: '2 فئة (أ) · 20 فئة (ب) · 190 تجزئة',
     leadTime: '6 - 12 ساعة ساحلياً / 24 ساعة للوادي',
-    wholesaleInfo: '34 تاجر جملة · 28 وكيل رئيسي وفرعي',
-    thermalNote: 'استقبال مباشر عبر الميناء وخطوط توزيع منتظمة لأسواق الساحل والوادي',
+    wholesaleInfo: '34 تاجر جملة · 28 وكيل رئيسي وفرعي (إجمالي مباشر: 246 منفذ)',
+    thermalNote: 'استقبال مباشر عبر الميناء وخطوط توزيع منتظمة لأسواق الساحل والوادي · هاتف الفرع: 05-308410',
   },
   'إب': {
     role: 'محور التوزيع الأخضر للمناطق الوسطى',
@@ -159,10 +159,10 @@ const CITY_DEPOTS = {
     capacityShare: '7.5% من السعة الوطنية',
     fleetCount: '20 شاحنة وقاطرة مبرّدة',
     depotArea: '2,200 متر مربع',
-    outletsText: '2 فئة (أ) · 18 فئة (ب)',
+    outletsText: '2 فئة (أ) · 18 فئة (ب) · 160 تجزئة',
     leadTime: '4 - 8 ساعات داخل المحافظة والمناطق المجاورة',
-    wholesaleInfo: '28 تاجر جملة · 26 وكيل رئيسي وفرعي',
-    thermalNote: 'توزيع يومي مباشر لمنافذ التجزئة والمراكز التجارية',
+    wholesaleInfo: '28 تاجر جملة · 26 وكيل رئيسي وفرعي (إجمالي مباشر: 208 منفذ)',
+    thermalNote: 'توزيع يومي مباشر لمنافذ التجزئة والمراكز التجارية · هاتف الفرع: 04-409280',
   },
 };
 
@@ -254,20 +254,20 @@ function renderBrands() {
         </div>
         <button type="button" class="brand-toggle-btn" data-brand-toggle="${b.name}" aria-pressed="${selected}">
           ${selected ? PRO_SVG.check : PRO_SVG.plus}
-          <span>${selected ? 'مضاف لطلب التسعير' : 'إضافة لطلب التسعير'}</span>
+          <span>${selected ? 'مضاف لملف الوكالات' : 'إضافة لملف الوكالات'}</span>
         </button>
       </article>
     `;
   }).join('');
 }
 
-function syncInquiryCartUI() {
+function syncAgencyBriefUI() {
   const count = state.selectedBrands.size;
-  const headerCount = document.getElementById('header-cart-count');
+  const headerCount = document.getElementById('header-brief-count');
   const dockCount = document.getElementById('dock-count');
   const formCount = document.getElementById('form-brand-count');
   const chipsEl = document.getElementById('dock-chips');
-  const clearBtn = document.getElementById('clear-cart-btn');
+  const clearBtn = document.getElementById('clear-brief-btn');
 
   if (headerCount) headerCount.textContent = String(count);
   if (dockCount) dockCount.textContent = String(count);
@@ -276,7 +276,7 @@ function syncInquiryCartUI() {
 
   if (chipsEl) {
     if (count === 0) {
-      chipsEl.innerHTML = '<span class="dock-empty">لم يتم تحديد أصناف بعد — يمكنك النقر على "إضافة لطلب التسعير" في أي علامة أعلاه.</span>';
+      chipsEl.innerHTML = '<span class="dock-empty">لم يتم تحديد علامات بعد — يمكنك النقر على "إضافة لملف الوكالات" في أي علامة أعلاه.</span>';
     } else {
       chipsEl.innerHTML = Array.from(state.selectedBrands).map(name => `
         <span class="dock-chip">
@@ -298,9 +298,9 @@ function initBrandsModule() {
   const filtersEl = document.getElementById('brand-filters');
   const grid = document.getElementById('pro-brands-grid');
   const dockChips = document.getElementById('dock-chips');
-  const clearBtn = document.getElementById('clear-cart-btn');
+  const clearBtn = document.getElementById('clear-brief-btn');
   const formList = document.getElementById('form-brands-list');
-  const headerCartBtn = document.getElementById('header-cart-btn');
+  const headerBriefBtn = document.getElementById('header-brief-btn');
 
   if (formList && typeof TRADE_DATA !== 'undefined') {
     formList.innerHTML = TRADE_DATA.brands.map(b => `
@@ -315,7 +315,7 @@ function initBrandsModule() {
       if (!cb || cb.type !== 'checkbox') return;
       if (cb.checked) state.selectedBrands.add(cb.value);
       else state.selectedBrands.delete(cb.value);
-      syncInquiryCartUI();
+      syncAgencyBriefUI();
     });
   }
 
@@ -338,7 +338,7 @@ function initBrandsModule() {
       const brandName = btn.dataset.brandToggle;
       if (state.selectedBrands.has(brandName)) state.selectedBrands.delete(brandName);
       else state.selectedBrands.add(brandName);
-      syncInquiryCartUI();
+      syncAgencyBriefUI();
     });
   }
 
@@ -347,25 +347,25 @@ function initBrandsModule() {
       const rm = e.target.closest('[data-remove-brand]');
       if (!rm) return;
       state.selectedBrands.delete(rm.dataset.removeBrand);
-      syncInquiryCartUI();
+      syncAgencyBriefUI();
     });
   }
 
   if (clearBtn) {
     clearBtn.addEventListener('click', () => {
       state.selectedBrands.clear();
-      syncInquiryCartUI();
+      syncAgencyBriefUI();
     });
   }
 
-  if (headerCartBtn) {
-    headerCartBtn.addEventListener('click', () => {
+  if (headerBriefBtn) {
+    headerBriefBtn.addEventListener('click', () => {
       const inquirySec = document.getElementById('inquiry');
       if (inquirySec) inquirySec.scrollIntoView({ behavior: 'smooth' });
     });
   }
 
-  syncInquiryCartUI();
+  syncAgencyBriefUI();
 }
 
 function renderCityDossier(city) {
@@ -588,7 +588,7 @@ function initDualInquiryForm() {
         }
 
         messageLines = [
-          'طلب اعتماد وكالة معتمدة — مجموعة السعيد للتجارة والتبريد (الفئة الفاخرة Pro)',
+          'طلب اعتماد وكالة معتمدة — مجموعة السعيد للتجارة والتبريد',
           '----------------------------------',
           `اسم المتقدم / الشركة: ${name}`,
           `رقم التواصل: ${phone}`,
@@ -616,7 +616,7 @@ function initDualInquiryForm() {
         }
 
         messageLines = [
-          'طلب توريد جملة ومؤسسات — مجموعة السعيد للتجارة والتبريد (الفئة الفاخرة Pro)',
+          'طلب توريد جملة ومؤسسات — مجموعة السعيد للتجارة والتبريد',
           '----------------------------------',
           `اسم المنشأة / الجهة: ${name}`,
           `رقم التواصل: ${phone}`,
@@ -630,13 +630,17 @@ function initDualInquiryForm() {
       }
 
       const waNumber = typeof TRADE_CONFIG !== 'undefined' ? TRADE_CONFIG.whatsappNumber : '967782259937';
-      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(messageLines.join('\n'))}`;
+      const emailAddr = typeof TRADE_CONFIG !== 'undefined' ? TRADE_CONFIG.email : 'sales@alsaeed-group.ye';
+      const bodyText = messageLines.join('\n');
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(bodyText)}`;
+      const mailUrl = `mailto:${emailAddr}?subject=${encodeURIComponent(messageLines[0])}&body=${encodeURIComponent(bodyText)}`;
 
       feedback.hidden = false;
       feedback.className = 'form-feedback is-success';
       feedback.innerHTML = `
-        تم تجهيز ملخص الطلب المؤسسي بنجاح وإرفاق (${state.selectedBrands.size || 6}) أصناف.
-        <a href="${waUrl}" target="_blank" rel="noopener" style="text-decoration:underline;margin-right:8px;">افتح المحادثة في واتساب الآن</a>
+        تم تجهيز ملخص الطلب المؤسسي بنجاح وإرفاق (${state.selectedBrands.size || 6}) علامات.
+        <a href="${waUrl}" target="_blank" rel="noopener" style="text-decoration:underline;margin-right:8px;">فتح عبر واتساب الأعمال</a>
+        <a href="${mailUrl}" style="text-decoration:underline;margin-right:10px;">إرسال عبر البريد (${emailAddr})</a>
       `;
 
       window.open(waUrl, '_blank', 'noopener');

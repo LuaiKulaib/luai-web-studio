@@ -27,7 +27,7 @@ body {
   direction: rtl;
   color: var(--ink);
   background: var(--ivory);
-  overflow-x: hidden;
+  overflow-x: clip;
   line-height: 1.65;
 }
 img { display: block; width: 100%; object-fit: cover; }
@@ -143,7 +143,16 @@ button, input, select, textarea { font-family: inherit; }
 .f-pill.active { background: var(--emerald); color: var(--white); border-color: var(--emerald); }
 
 .cultivar-grid { display: grid; gap: 1.35rem; grid-template-columns: 1fr; }
-@media(min-width: 780px) { .cultivar-grid { grid-template-columns: repeat(2, 1fr); } }
+@media(min-width: 780px) {
+  .cultivar-grid { grid-template-columns: repeat(2, 1fr); }
+  .cult-card.is-featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.02fr 1.18fr;
+    align-items: stretch;
+  }
+  .cult-card.is-featured .cult-img { height: 100%; min-height: 300px; }
+}
 
 .cult-card {
   background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
@@ -275,3 +284,20 @@ button, input, select, textarea { font-family: inherit; }
 
 .site-footer { background: #062114; color: rgba(255,255,255,.74); text-align: center; font-size: .82rem; padding: 1.4rem 1rem; }
 .site-footer a { color: var(--gold-soft); font-weight: 700; }
+
+@media (max-width: 480px) {
+  .header-inner { gap: .6rem; padding-block: .7rem; }
+  .brand-lockup { gap: .45rem; }
+  .brand-text strong { font-size: .95rem; }
+  .brand-text span { font-size: .62rem; }
+  .btn-rfq-top { font-size: .76rem; padding: .48rem .85rem; }
+  .hero-ctas a { width: 100%; justify-content: center; text-align: center; }
+  .spec-matrix, .sum-grid { grid-template-columns: 1fr; }
+  .cult-actions { flex-direction: column; }
+  .btn-spec-rfq, .btn-wa-sm { width: 100%; justify-content: center; }
+  .pack-card, .pack-summary, .rfq-box { padding: 1.15rem; }
+}
+
+img {
+  max-width: 100%;
+}

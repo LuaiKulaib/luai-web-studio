@@ -1,5 +1,5 @@
 /* ==========================================================================
-   app.js — Pro Tier ($120) Architectural Gallery Minimalism
+   app.js — Architectural Gallery Minimalism
    Al-Sahab Developments (إعمار السحاب العقارية — أفق السحاب ريزيدنس)
    ========================================================================== */
 'use strict';
@@ -277,7 +277,7 @@
       .join('');
 
     els.modalBlueprintSvg.innerHTML = `
-      <svg class="blueprint-svg" viewBox="0 0 300 252" xmlns="http://www.w3.org/2000/svg">
+      <svg class="blueprint-svg" viewBox="0 0 300 252" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="archGrid" width="12" height="12" patternUnits="userSpaceOnUse">
             <path d="M 12 0 L 0 0 0 12" fill="none" stroke="rgba(24,26,31,0.08)" stroke-width="0.6"/>
@@ -432,7 +432,7 @@
       const notes = els.leadNotes.value.trim() || 'لا توجد ملاحظات إضافية';
 
       const msgLines = [
-        'طلب زيارة خاصة والكتيّب المعماري — الفئة الفاخرة Pro',
+        'طلب زيارة خاصة والكتيّب المعماري — أفق السحاب ريزيدنس',
         'المشروع: ' + ESTATE_CONFIG.projectTitle + ' (' + ESTATE_CONFIG.developerName + ')',
         'العميل: ' + name,
         'الجوال: ' + phone,

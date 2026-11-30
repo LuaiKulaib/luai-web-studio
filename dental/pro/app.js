@@ -1,5 +1,5 @@
 /* =========================================================
-   app.js — عيادة ابتسامة (الفئة الفاخرة Pro)
+   app.js — عيادة ابتسامة — طب وتجميل الأسنان
    Swiss Medical Precision Clinic — Interactive Estimator,
    Filterable Portfolio & Doctor Slot Scheduler
    ========================================================= */
@@ -40,8 +40,8 @@
     veneers: {
       category: 'aesthetic',
       catLabel: 'تجميل وتبييض',
-      baseUsd: 210,
-      unitText: 'للقشرة الواحدة',
+      baseUsd: 175,
+      unitText: 'تبدأ من',
       duration: '5 – 7 أيام عمل',
       protocol: 'E.max / زيركون سويسري',
       estimatable: true,
@@ -52,7 +52,7 @@
       baseUsd: 580,
       unitText: 'للغرسة الواحدة',
       duration: 'تقييم CBCT فوري',
-      protocol: 'تيتانيوم معتمد + ضمان مدى الحياة',
+      protocol: 'تيتانيوم معتمد + ضمان المتابعة الدورية المعتمدة',
       estimatable: true,
     },
     ortho: {
@@ -113,7 +113,7 @@
       warranty: 'ضمان 10 سنوات على القشور السويسرية',
       variants: [
         { id: 'zircon-pro', label: 'قشور زيركون جمالية عالية المتانة', sub: 'سعر الوحدة الواحدة', priceUsd: 175, duration: '5 أيام عمل مخبري' },
-        { id: 'emax-swiss', label: 'قشور E.max السويسرية فائقة الشفافية', sub: 'سعر القشرة الواحدة', priceUsd: 230, duration: '6 – 7 أيام عمل' },
+        { id: 'emax-swiss', label: 'قشور E.max السويسرية فائقة الشفافية', sub: 'سعر القشرة الواحدة', priceUsd: 240, duration: '6 – 7 أيام عمل' },
       ],
     },
     implant: {
@@ -126,7 +126,7 @@
       maxQty: 8,
       defaultQty: 1,
       scaleLabels: ['1', '2', '4', '6', '8'],
-      warranty: 'كفالة مدى الحياة على الغرسة التيتانيوم',
+      warranty: 'ضمان المتابعة الدورية المعتمدة على الغرسة التيتانيوم',
       variants: [
         { id: 'ti-implant', label: 'غرسة تيتانيوم ثلاثية الأبعاد 3D', sub: 'تشمل التاج النهائي بعد الالتئام', priceUsd: 580, duration: 'تقييم فوري + مرحلة التاج' },
         { id: 'german-ti', label: 'غرسة تيتانيوم ألمانية + دعامة زيركون', sub: 'خطة جراحية موجهة بالأشعة CBCT', priceUsd: 740, duration: 'تركيب موجّه بأشعة 3D' },
@@ -230,7 +230,7 @@
         protocol: 'بروتوكول معتمد',
         estimatable: false,
       };
-      const waMsg = `أهلاً، أرغب بالاستفسار عن خدمة: ${svc.title} في ${CFG.clinicName} (الفئة الفاخرة Pro)`;
+      const waMsg = `أهلاً، أرغب بالاستفسار عن خدمة: ${svc.title} في ${CFG.clinicName}`;
       const waHref = `https://wa.me/${CFG.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
       const btnText = meta.estimatable ? 'تقدير التكلفة' : 'حجز موعد';
 
@@ -352,7 +352,7 @@
 
     if (waBtn) {
       const msg = [
-        `أهلاً ${CFG.clinicName} — استفسار باقة علاج (الفئة الفاخرة Pro):`,
+        `أهلاً ${CFG.clinicName} — استفسار عن باقة علاج:`,
         `- العلاج: ${pkg.title} (${variant.label})`,
         pkg.hasQty ? `- الكمية: ${units} وحدة` : '',
         state.addonCleaning ? '- إضافة: تنظيف وتلميع بالموجات فوق الصوتية' : '',
@@ -462,7 +462,7 @@
     const dayText = state.exactDate ? `${state.day} (${state.exactDate})` : state.day;
 
     return [
-      `طلب حجز موعد — ${CFG.clinicName} (الفئة الفاخرة Pro)`,
+      `طلب حجز موعد — ${CFG.clinicName}`,
       `الطبيب المطلوب: ${doc.name} (${doc.spec})`,
       `اليوم المفضل: ${dayText}`,
       `الفترة والساعة: ${shiftText} — الساعة ${state.slot}`,

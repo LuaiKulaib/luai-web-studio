@@ -12,7 +12,7 @@
 <body>
 
   <div class="top-bar">
-    نشرة أسعار الصرف اليومية · حوالات فورية لليمن والخليج · <strong>مرخصة ومعتمدة</strong>
+    نشرة أسعار الصرف اليومية · صنعاء (النقدية القديمة) وعدن (النقدية الجديدة) · هاتف مباشر: <a href="tel:+967782259937" class="num-font">0782259937</a> · <strong>مرخصة ومعتمدة</strong>
   </div>
 
   <header class="site-header">
@@ -32,9 +32,9 @@
     <img src="assets/images/transfer.jpg" alt="حوالات مالية وصرافة عملات" class="hero-bg" loading="eager">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="hero-badge">حوالات فورية · صرف عملات · خدمات التجار</span>
+        <span class="hero-badge">حوالات فورية · صرف 8 عملات · خدمات التجار</span>
         <h1>حوّل واستلم أموالك<br>بأعلى سرعة <em>وأفضل سعر صرف</em></h1>
-        <p>شبكة فروع واسعة في المحافظات مع استلام الحوالات الدولية من الخليج وأوروبا وحوالات اعتمادات التجار.</p>
+        <p>شبكة فروع واسعة في صنعاء وعدن وتعز والحديدة والمكلا ومأرب مع استلام الحوالات الدولية من الخليج وأوروبا وبريطانيا.</p>
         <div class="hero-btns">
           <a href="#rates" class="btn-emerald">نشرة الصرف اليومية</a>
           <a href="#branches" class="btn-ghost">مواقع الفروع</a>
@@ -43,11 +43,17 @@
 
       <div class="conv-card">
         <h2>محوّل العملات وحاسبة الحوالة</h2>
-        <p class="hint">احسب القيمة التقريبية وأرسل طلب الحوالة أو الصرف لواتساب:</p>
+        <p class="hint">اختر منطقة الصرف واحسب القيمة التقديرية ثم أرسل الطلب عبر واتساب:</p>
+
+        <div class="zone-toggle" role="group" aria-label="منطقة الصرف">
+          <button type="button" class="zone-btn active" data-zone="sanaa">صنعاء (النقدية القديمة)</button>
+          <button type="button" class="zone-btn" data-zone="aden">عدن (النقدية الجديدة)</button>
+        </div>
+
         <div class="conv-grid">
           <div class="conv-field">
             <label for="ex-amount">المبلغ</label>
-            <input type="number" id="ex-amount" value="1000" min="1">
+            <input type="number" id="ex-amount" class="num-font" value="1000" min="1" step="any" placeholder="مثال: 1000">
           </div>
           <div class="conv-field">
             <label for="ex-curr">العملة الأجنبية</label>
@@ -62,8 +68,8 @@
           </div>
         </div>
         <div class="conv-result">
-          <span>القيمة بالريال اليمني</span>
-          <strong id="ex-output">141,500 ر.ي</strong>
+          <span id="ex-result-label">القيمة بالريال اليمني — صنعاء (النقدية القديمة)</span>
+          <strong id="ex-output" class="num-font">531,000 ر.ي</strong>
         </div>
         <button type="button" class="btn-wa-full" id="btn-ex-wa">تثبيت السعر أو إرسال حوالة عبر واتساب</button>
       </div>
@@ -74,10 +80,14 @@
     <div class="container">
       <div class="sec-head">
         <h2>نشرة أسعار الصرف الاسترشادية</h2>
-        <p>أسعار تنافسية ومحدّثة — للتأكيد الفوري للكميات التجارية تواصل عبر واتساب</p>
+        <p id="ex-rates-zone-note">أسعار تنافسية ومحدّثة — اختر المنطقة النقدية للمقارنة الفورية</p>
+        <div class="zone-toggle zone-toggle-center" role="group" aria-label="تبديل منطقة أسعار الصرف">
+          <button type="button" class="zone-btn active" data-zone="sanaa">صنعاء (النقدية القديمة)</button>
+          <button type="button" class="zone-btn" data-zone="aden">عدن (النقدية الجديدة)</button>
+        </div>
       </div>
       <div class="rates-wrap">
-        <table class="rates-table">
+        <table class="rates-table sheet-table">
           <thead>
             <tr>
               <th>العملة</th>
@@ -103,14 +113,19 @@
   <section class="sec" id="branches">
     <div class="container">
       <div class="sec-head">
-        <h2>الفروع الرئيسية</h2>
+        <h2>شبكة الفروع والمناطق النقدية</h2>
+        <p>تغطية مباشرة في ست محافظات رئيسية مع توضيح فئة النقدية المعتمدة في كل فرع</p>
       </div>
       <div class="br-grid" id="ex-branches"></div>
     </div>
   </section>
 
   <footer class="site-footer">
-    <p>جميع الحقوق محفوظة &copy; 2026 — الريان للصرافة والتحويلات | صُمّم بواسطة <a href="https://luaikulaib.github.io/luai-web-studio/" target="_blank" rel="noopener">لؤي ويب ستوديو</a></p>
+    <p>
+      جميع الحقوق محفوظة &copy; 2026 — الريان للصرافة والتحويلات المالية |
+      <a href="https://wa.me/967782259937" target="_blank" rel="noopener" class="num-font">واتساب: 967782259937</a> ·
+      <a href="tel:+967782259937" class="num-font">هاتف: 0782259937</a>
+    </p>
   </footer>
 
   <script src="assets/js/data.js"></script>

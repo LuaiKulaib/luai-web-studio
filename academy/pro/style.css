@@ -1,6 +1,6 @@
 /* =========================================================
-   style.css — أكاديمية المستقبل للتدريب والتأهيل (الفئة الفاخرة Pro)
-   Identity: Modern EdTech Campus Pro
+   style.css — أكاديمية المستقبل للتدريب والتأهيل
+   Identity: Modern EdTech Campus
    Palette: Academic Pearl Ivory (#F7F8FC), Deep Indigo Scholar (#1D1B4B),
             Electric Violet (#5B4DF0), Academic Gold (#D99116)
    Typography: Tajawal + Outfit
@@ -1672,7 +1672,7 @@ button, input, select, textarea {
 .pro-footer {
   background: var(--indigo);
   color: #D2D8F2;
-  padding: 2.6rem 0 1.4rem;
+  padding: 2.6rem 0 4.5rem;
 }
 
 .pro-footer-grid {
@@ -1991,4 +1991,8 @@ button, input, select, textarea {
   padding: 1rem 1.45rem;
   border-top: 1px solid var(--border);
   background: var(--bg);
+}
+
+img {
+  max-width: 100%;
 }

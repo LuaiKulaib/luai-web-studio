@@ -1,5 +1,5 @@
 /* =========================================================
-   style.css — دار السدر (الفئة الفاخرة Pro)
+   style.css — دار السدر | متجر العسل اليمني والبن الحضرمي
    Identity: Royal Apiary Editorial
    ========================================================= */
 
@@ -42,7 +42,7 @@ body {
   font-family: var(--font-ar);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {
@@ -253,6 +253,7 @@ button, input, select {
 .editorial-hero {
   padding: 3.5rem 0 4.25rem;
   position: relative;
+  overflow-x: clip;
 }
 
 .hero-grid {
@@ -426,8 +427,8 @@ button, input, select {
 .hero-frame-accent {
   position: absolute;
   bottom: 0;
-  left: -1.25rem;
-  width: 180px;
+  left: -0.5rem;
+  width: 175px;
   background: var(--surface);
   border: 1px solid var(--border-gold);
   border-radius: var(--radius-md);
@@ -1449,6 +1450,10 @@ button, input, select {
 }
 
 @media (max-width: 680px) {
+  .editorial-hero {
+    padding: 2.2rem 0 3rem;
+  }
+
   .prod-grid,
   .heritage-pillars,
   .stats-row,
@@ -1456,11 +1461,55 @@ button, input, select {
     grid-template-columns: 1fr;
   }
 
+  .hero-visual {
+    padding-bottom: 0;
+  }
+
   .hero-frame-accent {
     display: none;
   }
 
+  .announcement-inner {
+    justify-content: center;
+    text-align: center;
+    gap: 0.35rem;
+  }
+
   .header-inner {
     flex-wrap: wrap;
+    gap: 0.65rem;
+    padding: 0.7rem 0;
+  }
+
+  .header-controls {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .heritage-plaque {
+    right: 0.75rem;
+    left: 0.75rem;
+    bottom: 0.75rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .brand-text strong {
+    font-size: 1.08rem;
+  }
+
+  .brand-text small {
+    font-size: 0.55rem;
+    letter-spacing: 0.08em;
+  }
+
+  .curr-btn {
+    padding: 0.24rem 0.44rem;
+    font-size: 0.68rem;
+  }
+
+  .cart-trigger {
+    padding: 0.42rem 0.72rem;
+    font-size: 0.8rem;
   }
 }

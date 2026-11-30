@@ -18,10 +18,10 @@ let currentPos = 0.5;
 let autoTourDirection = 1;
 
 function initBeforeAfterModule() {
-  const frame = document.getElementById('ba-stage') || document.getElementById('ba-frame') || document.querySelector('.ba-frame');
+  const frame = document.getElementById('ba-stage') || document.querySelector('.ba-frame');
   const beforeSide = document.getElementById('ba-before-layer') || document.querySelector('.ba-before');
   const handle = document.getElementById('ba-handle') || document.querySelector('.ba-handle');
-  const btnToggleAuto = document.getElementById('ba-toggle-tour-btn') || document.getElementById('btn-toggle-auto');
+  const btnToggleAuto = document.getElementById('ba-toggle-tour-btn');
   const statusMsg = document.getElementById('ba-status-msg');
 
   if (!frame || !beforeSide || !handle) return;
@@ -109,7 +109,7 @@ function initBeforeAfterModule() {
       if (isUserPaused) {
         isUserPaused = false;
         btnToggleAuto.classList.remove('is-paused');
-        btnToggleAuto.innerHTML = `<span>إيقاف الحركة مؤقتاً ⏸</span>`;
+        btnToggleAuto.innerHTML = `<span>إيقاف الحركة مؤقتاً</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
         if (statusMsg) statusMsg.textContent = 'الشريط يتحرك تلقائياً — اسحب يدويًا في أي وقت أو اضغط لإيقافه مؤقتاً';
         startAutoTour(setSliderPos);
       } else {
@@ -117,7 +117,7 @@ function initBeforeAfterModule() {
         btnToggleAuto.classList.add('is-paused');
         if (userResumeTimer) clearTimeout(userResumeTimer);
         stopAutoTourLoop();
-        btnToggleAuto.innerHTML = `<span>تشغيل الحركة التلقائية ▶</span>`;
+        btnToggleAuto.innerHTML = `<span>تشغيل الحركة التلقائية</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
         if (statusMsg) statusMsg.textContent = 'الحركة متوقفة مؤقتاً — يمكنك السحب بالماوس أو اللمس للاستكشاف';
       }
     });

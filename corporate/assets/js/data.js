@@ -9,7 +9,8 @@ const CORP_CONFIG = {
   companyEn: 'Al-Ofoq Corporate Group',
   tagline: 'هندسة · مقاولات · توريدات مؤسسية',
   phone: '0782259937',
-  email: 'info@alofoq-group.example',
+  email: 'info@alofoq-group.ye',
+  contractsEmail: 'contracts@alofoq-group.ye',
 };
 
 const CORP_DATA = {
@@ -64,7 +65,7 @@ const CORP_DATA = {
       title: 'عقد تجهيز وتوريد معدات الطاقة — الرياض',
       scope: 'توريد وتركيب أنظمة طاقة احتياطية وخطوط تحكم لثلاث منشآت',
       year: '2025',
-      image: 'assets/images/team.jpg',
+      image: 'assets/images/project.jpg',
     },
     {
       cat: 'engineering',

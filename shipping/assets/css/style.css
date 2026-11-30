@@ -95,6 +95,7 @@ button, input, select { font-family: inherit; }
 
 .track-result { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; font-size: .85rem; }
 .track-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; margin-top: .85rem; text-align: center; }
+@media(max-width: 600px) { .track-steps { grid-template-columns: repeat(2, 1fr); } }
 .t-step { padding: .45rem .25rem; border-radius: 8px; background: var(--white); border: 1px solid var(--border); font-size: .72rem; font-weight: 700; color: var(--slate); }
 .t-step.done { background: #FFF7ED; border-color: var(--orange); color: var(--orange); }
 
@@ -139,3 +140,7 @@ button, input, select { font-family: inherit; }
 
 .site-footer { background: var(--navy); color: rgba(255,255,255,.72); text-align: center; font-size: .82rem; padding: 1.3rem 1rem; }
 .site-footer a { color: #FDBA74; font-weight: 700; }
+
+img {
+  max-width: 100%;
+}

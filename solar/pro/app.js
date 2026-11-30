@@ -1,5 +1,5 @@
 /* =========================================================
-   CleanTech Engineering Pro — app.js
+   CleanTech Engineering — app.js
    Solar Energy & Agricultural Pumps — Yemen
    ========================================================= */
 
@@ -10,7 +10,6 @@ const SOLAR_CONFIG = {
   businessName: 'الشمس للطاقة المتجددة',
   tagline: 'توريد وتركيب في صنعاء وعموم المحافظات',
   phone: '0782259937',
-  tierLabel: 'الفئة الفاخرة Pro',
   pshYemen: 6.5,
   panelWatts: 550,
   systemEfficiency: 0.78,
@@ -33,7 +32,7 @@ const SOLAR_DATA = {
       subtitle: 'تكفي للإنارة والمراوح والشاحن',
       watts: '1 كيلو واط',
       specs: [
-        { icon: 'panel', text: 'لوحان شمسيان 500 واط' },
+        { icon: 'panel', text: 'لوحان شمسيان 550 واط Mono PERC' },
         { icon: 'inverter', text: 'انفرتر 1 كيلو واط' },
         { icon: 'battery', text: 'بطارية 100 أمبير' },
         { icon: 'cable', text: 'أسلاك وحوامل كاملة' },
@@ -48,7 +47,7 @@ const SOLAR_DATA = {
       subtitle: 'تشغّل الثلاجة والتلفاز والإنارة',
       watts: '2–3 كيلو واط',
       specs: [
-        { icon: 'panel', text: '4 ألواح شمسية 500 واط' },
+        { icon: 'panel', text: '4 ألواح شمسية 550 واط Mono PERC' },
         { icon: 'inverter', text: 'انفرتر 3 كيلو واط هايبريد' },
         { icon: 'battery', text: 'بطاريتان 200 أمبير' },
         { icon: 'cable', text: 'أسلاك ولوحة تحكم' },
@@ -63,7 +62,7 @@ const SOLAR_DATA = {
       subtitle: 'مكيفات + أجهزة كهربائية كاملة',
       watts: '5–10 كيلو واط',
       specs: [
-        { icon: 'panel', text: '10–20 لوح شمسي' },
+        { icon: 'panel', text: '10–20 لوح شمسي 550 واط Mono PERC' },
         { icon: 'inverter', text: 'انفرتر 10 كيلو واط ثلاثي' },
         { icon: 'battery', text: 'بنك بطاريات 400–800 أمبير' },
         { icon: 'cable', text: 'نظام مراقبة ذكي' },
@@ -78,7 +77,7 @@ const SOLAR_DATA = {
       subtitle: 'ري الآبار والأراضي بدون ديزل',
       watts: '1–5 حصان',
       specs: [
-        { icon: 'panel', text: '4–12 لوح شمسي حسب الغطاسة' },
+        { icon: 'panel', text: '4–12 لوح شمسي 550 واط حسب الغطاسة' },
         { icon: 'pump', text: 'غطاسة شمسية مباشرة' },
         { icon: 'controller', text: 'وحدة تحكم MPPT' },
         { icon: 'pipe', text: 'مواسير ووصلات حسب العمق' },
@@ -93,7 +92,7 @@ const SOLAR_DATA = {
       subtitle: 'بقالة، محل، مطعم، ورشة',
       watts: '3–15 كيلو واط',
       specs: [
-        { icon: 'panel', text: '6–30 لوح شمسي حسب الحمل' },
+        { icon: 'panel', text: '6–30 لوح شمسي 550 واط حسب الحمل' },
         { icon: 'inverter', text: 'انفرتر هايبريد تجاري' },
         { icon: 'battery', text: 'بنك بطاريات احتياطي' },
         { icon: 'meter', text: 'عداد إنتاج وشاشة مراقبة' },
@@ -154,11 +153,11 @@ const SOLAR_DATA = {
     },
     {
       q: 'ما نوع الألواح الشمسية التي تستخدمون؟',
-      a: 'نستخدم ألواح Mono PERC عالية الكفاءة من شركات صينية معتمدة (Jinko، LONGi) وأخرى.',
+      a: 'نستخدم ألواح 550W Mono PERC عالية الكفاءة من شركات عالمية معتمدة (Jinko، LONGi) بضمان أداء طويل الأمد.',
     },
     {
-      q: 'هل تشمل الأسعار التركيب؟',
-      a: 'نعم، الأسعار شاملة التركيب الكامل، الأسلاك، الحوامل، والاختبار. بدون رسوم خفية.',
+      q: 'هل تشمل عروض الأسعار التركيب؟',
+      a: 'نعم، عرض السعر المخصص بعد التقييم الميداني المجاني يشمل التركيب الكامل، الأسلاك، الحوامل، والاختبار بدون رسوم خفية.',
     },
     {
       q: 'هل تصلون إلى المحافظات خارج صنعاء؟',
@@ -537,7 +536,7 @@ function updateCalculatorUI() {
 
   if (calcDirectWaBtn) {
     const waText = [
-      `مرحباً ${SOLAR_CONFIG.businessName} (${SOLAR_CONFIG.tierLabel})،`,
+      `مرحباً ${SOLAR_CONFIG.businessName}،`,
       `أرسلت لكم نتيجة حاسبة الأحمال الهندسية:`,
       `- الحمل الذروي: ${formatNum(res.peakWatts)} W`,
       `- الاستهلاك اليومي: ${formatNum(res.dailyWh)} Wh`,
@@ -602,7 +601,7 @@ function renderPackages() {
         .join('');
 
       const waUrl = buildWaUrl(
-        `أهلاً ${SOLAR_CONFIG.businessName} (${SOLAR_CONFIG.tierLabel})، أريد الاستفسار عن: ${pkg.name} (${pkg.watts}) شاملة التركيب والكفالة.`
+        `أهلاً ${SOLAR_CONFIG.businessName}، أريد عرض سعر لباقة: ${pkg.name} (${pkg.watts}) شاملة التركيب والكفالة.`
       );
 
       return `
@@ -620,7 +619,7 @@ function renderPackages() {
             <div class="pkg-specs">${specsHtml}</div>
             <div class="pkg-card-actions">
               <button type="button" class="btn btn-navy btn-sm" data-select-pkg="${pkg.name} (${pkg.watts})">اختيار للمعاينة</button>
-              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-sm">طلب السعر</a>
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-sm">طلب عرض سعر</a>
             </div>
           </div>
         </article>
@@ -685,7 +684,7 @@ function renderFaqs() {
 /* ---- Wire Global Links & Interactions ------------------- */
 function initGlobalWhatsappLinks() {
   const defaultMsg = buildWaUrl(
-    `مرحباً ${SOLAR_CONFIG.businessName} (${SOLAR_CONFIG.tierLabel})، أرغب باستشارة هندسية لمنظومة طاقة شمسية.`
+    `مرحباً ${SOLAR_CONFIG.businessName}، أرغب باستشارة هندسية لمنظومة طاقة شمسية.`
   );
   ['headerWaBtn', 'footerWaBtn', 'floatingWaBtn'].forEach((id) => {
     const el = document.getElementById(id);
@@ -874,7 +873,7 @@ function bindEvents() {
           : `Tubular Gel (${formatNum(res.gelAh)} Ah @ ${res.busVoltage}V)`;
 
       const msgLines = [
-        `طلب معاينة ميدانية مجانية — ${SOLAR_CONFIG.businessName} (${SOLAR_CONFIG.tierLabel})`,
+        `طلب معاينة ميدانية مجانية — ${SOLAR_CONFIG.businessName}`,
         `الاسم: ${name}`,
         `الهاتف: ${phone}`,
         `المحافظة: ${gov}${district ? ' - ' + district : ''}`,

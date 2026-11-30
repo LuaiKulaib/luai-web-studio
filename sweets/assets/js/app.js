@@ -107,6 +107,7 @@ function initMobileNav() {
 /* ── 4. 3D Phone Screen Switcher (3 Interactive Screens) ───── */
 function initPhoneSwitcher() {
   const imgEl = document.getElementById('phone-screen-img');
+  const cakeUi = document.getElementById('phone-cake-ui');
   const tabs = document.querySelectorAll('.phone-tab-btn');
   if (!imgEl || tabs.length === 0) return;
 
@@ -118,10 +119,6 @@ function initPhoneSwitcher() {
     login: {
       src: 'assets/images/app-screen-login.png',
       alt: 'شاشة تسجيل الدخول والمحفظة - تطبيق البطريق'
-    },
-    cake: {
-      src: 'assets/images/dessert-3.jpg',
-      alt: 'شاشة استوديو تصميم وتخصيص الكيك - تطبيق البطريق'
     }
   };
 
@@ -131,8 +128,20 @@ function initPhoneSwitcher() {
       tab.classList.add('active');
 
       const key = tab.dataset.screen;
-      const target = screens[key] || screens.splash;
+      if (key === 'cake' && cakeUi) {
+        imgEl.style.opacity = '0';
+        imgEl.hidden = true;
+        cakeUi.hidden = false;
+        cakeUi.style.opacity = '0';
+        requestAnimationFrame(() => {
+          cakeUi.style.opacity = '1';
+        });
+        return;
+      }
 
+      const target = screens[key] || screens.splash;
+      if (cakeUi) cakeUi.hidden = true;
+      imgEl.hidden = false;
       imgEl.style.opacity = '0.2';
       imgEl.style.transform = 'scale(0.96)';
 
@@ -144,6 +153,19 @@ function initPhoneSwitcher() {
       }, 160);
     });
   });
+
+  // Interactive size switcher inside the 3rd phone mockup screen
+  const mockChips = document.getElementById('mock-size-chips');
+  const mockPrice = document.getElementById('mock-cake-price');
+  if (mockChips && mockPrice) {
+    mockChips.addEventListener('click', (e) => {
+      const chip = e.target.closest('.mock-chip');
+      if (!chip) return;
+      mockChips.querySelectorAll('.mock-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      mockPrice.textContent = chip.dataset.mockPrice || '95 ر.س';
+    });
+  }
 }
 
 /* ── 5. Phone 3D Tilt Effect on Desktop ────────────────────── */
@@ -294,7 +316,10 @@ function renderSneakPeekMenu(category = 'all') {
           <span class="menu-price">${m.price}</span>
           <a href="#download" class="menu-cta-btn">
             <span>احجزه بالتطبيق</span>
-            <span>📲</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
           </a>
         </div>
       </div>
@@ -307,7 +332,7 @@ function renderReviews() {
   const container = document.getElementById('reviews-grid');
   if (!container || !DATA.reviews) return;
 
-  const star = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+  const star = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
 
   container.innerHTML = DATA.reviews.map(r => `
     <div class="rev-card">
@@ -335,19 +360,19 @@ function renderLocations() {
     <div class="loc-card ${idx === 0 ? 'active' : ''}" data-branch-id="${loc.id}">
       <div>
         <span class="loc-badge">فرع مجهز بصالة تذوق</span>
-        <span class="loc-status-pill">${loc.status}</span>
+        <span class="loc-status-pill"><span class="loc-status-dot" aria-hidden="true"></span>${loc.status}</span>
       </div>
       <h3>${loc.branch}</h3>
       <p>${loc.address} — ${loc.city}</p>
       
       <div class="loc-meta-row">
         <span><strong>ساعات العمل:</strong> ${loc.hours}</span>
-        <span><strong>الهاتف والحجز المباشر:</strong> ${loc.phone}</span>
+        <span><strong>الهاتف والحجز المباشر:</strong> <span dir="ltr">${loc.phone}</span></span>
       </div>
 
       <div class="loc-select-hint">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span>انقر لعرض موقع الفرع على الخريطة ↗</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>انقر لعرض موقع الفرع على الخريطة</span>
       </div>
     </div>
   `).join('');

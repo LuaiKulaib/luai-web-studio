@@ -1,5 +1,5 @@
 /* ==========================================================================
-   style.css — Luxury Pilgrimage & Hospitality Pro ($120)
+   style.css — Luxury Pilgrimage & Hospitality
    الصفوة للسفريات والسياحة والعمرة
    Palette: Warm Limestone (#FAF7F2) · Deep Makkah Emerald (#083628) · Gold (#C4933F)
    ========================================================================== */
@@ -1842,4 +1842,20 @@ button, input, select, textarea {
 .pro-footer a {
   color: #E8C582;
   font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  .calc-summary-card {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .hotel-detail-specs {
+    grid-template-columns: 1fr;
+  }
+}
+
+img {
+  max-width: 100%;
 }

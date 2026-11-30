@@ -35,12 +35,13 @@
         : MANGO_DATA.cultivars.filter((c) => c.mode === mode);
 
     gridEl.innerHTML = list
-      .map((c) => {
+      .map((c, idx) => {
+        const isFeatured = idx === 0 && list.length % 2 === 1;
         const waMsg = encodeURIComponent(
           `السلام عليكم، نرغب في طلب عينة وتسعيرة تصديرية لصنف (${c.nameAr} / ${c.nameEn}) بمعايير UNECE FFV-45.`
         );
         return `
-        <article class="cult-card">
+        <article class="cult-card${isFeatured ? ' is-featured' : ''}">
           <div class="cult-img">
             <img src="${c.image}" alt="${c.nameAr}" loading="lazy" />
             <span class="cult-badge">${c.badge}</span>

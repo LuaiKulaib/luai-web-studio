@@ -232,3 +232,7 @@ button, input, select, textarea { font-family: inherit; }
 .footer-col a:hover { color: #93C5FD; }
 .footer-bottom { text-align: center; font-size: .8rem; padding-top: 1.2rem; color: rgba(255,255,255,.55); }
 .footer-bottom a { color: #93C5FD; font-weight: 700; }
+
+img {
+  max-width: 100%;
+}

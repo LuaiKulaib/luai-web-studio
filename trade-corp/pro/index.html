@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مجموعة السعيد للتجارة والتبريد — الفئة الفاخرة Pro | بوابة التوزيع والمستودعات</title>
+  <title>مجموعة السعيد للتجارة والتبريد | بوابة التوزيع والمستودعات</title>
   <meta name="description" content="مجموعة السعيد للتجارة والتبريد منذ 1979: تغطية 70% من السوق اليمني، قدرة تبريد 20,650 طن متري، وأكثر من 270 شاحنة مبرّدة عبر 6 محافظات رئيسية.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,9 @@
         <span class="sep" aria-hidden="true">|</span>
         <span>المدن الرئيسية: صنعاء · عدن · تعز · الحديدة · المكلا · إب</span>
         <span class="sep" aria-hidden="true">|</span>
-        <a href="tel:+967782259937" class="num-font">المبيعات المباشرة: 0782259937</a>
+        <a href="mailto:sales@alsaeed-group.ye" class="num-font" dir="ltr">sales@alsaeed-group.ye</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <a href="tel:+9671442810" class="num-font">الإدارة العامة: 01-442810</a>
       </div>
     </div>
   </div>
@@ -42,7 +44,7 @@
         </span>
         <span class="brand-ar">
           <strong>مجموعة السعيد</strong>
-          <small>للتجارة والتبريد · الفئة الفاخرة Pro</small>
+          <small>للتجارة والتبريد · منذ 1979</small>
         </span>
         <span class="brand-en" dir="ltr">
           <strong>AL-SAEED CORP</strong>
@@ -59,14 +61,13 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="cart-pill-btn" id="header-cart-btn" aria-label="سلة أصناف طلب التسعير">
+        <button type="button" class="brief-pill-btn" id="header-brief-btn" aria-label="ملف الوكالات المختارة">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <path d="M16 10a4 4 0 0 1-8 0"/>
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
           </svg>
-          <span>سلة التسعير</span>
-          <strong class="cart-badge num-font" id="header-cart-count">0</strong>
+          <span>ملف الوكالات المختارة</span>
+          <strong class="brief-badge num-font" id="header-brief-count">0</strong>
         </button>
 
         <a href="#inquiry" class="btn-burgundy-sm">
@@ -169,14 +170,14 @@
       </div>
     </section>
 
-    <!-- Brand Portfolio Grid + Inquiry Cart Toggles -->
+    <!-- Brand Portfolio Grid + Agency Brief Toggles -->
     <section class="section brands-section" id="brands">
       <div class="container">
         <div class="section-header-row">
           <div>
             <span class="sec-kicker">محفظة الوكالات الحصرية</span>
             <h2>علاماتنا التجارية المعتمدة للتوريد</h2>
-            <p>اختر العلامات المطلوبة لإضافتها إلى سلة طلب التسعير الموحد، وسيتم إرفاقها تلقائياً في نموذج الوكالة أو الجملة.</p>
+            <p>اختر العلامات المطلوبة لإضافتها إلى ملف الوكالات المختارة، وسيتم إرفاقها تلقائياً في نموذج اعتماد الوكالة أو طلب الجملة.</p>
           </div>
           <div class="filter-pills" id="brand-filters" role="group" aria-label="تصفية العلامات التجارية">
             <button type="button" class="filter-pill is-active" data-filter="all">جميع العلامات (6)</button>
@@ -187,27 +188,26 @@
 
         <div class="brands-grid" id="pro-brands-grid"></div>
 
-        <!-- Inquiry Cart Sync Dock -->
+        <!-- Agency Portfolio Sync Dock -->
         <div class="inquiry-dock" id="inquiry-dock">
           <div class="dock-info">
             <div class="dock-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
-                <rect x="9" y="3" width="6" height="4" rx="1"/>
-                <path d="M9 14l2 2 4-4"/>
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                <line x1="8" y1="13" x2="16" y2="13"/>
               </svg>
             </div>
             <div>
-              <strong>الأصناف المحددة لطلب التسعير (<span class="num-font" id="dock-count">0</span> / 6)</strong>
+              <strong>ملف الوكالات المختارة للتوريد (<span class="num-font" id="dock-count">0</span> / 6)</strong>
               <div class="dock-chips" id="dock-chips">
-                <span class="dock-empty">لم يتم تحديد أصناف بعد — يمكنك النقر على "إضافة لطلب التسعير" في أي علامة أعلاه.</span>
+                <span class="dock-empty">لم يتم تحديد علامات بعد — يمكنك النقر على "إضافة لملف الوكالات" في أي علامة أعلاه.</span>
               </div>
             </div>
           </div>
           <div class="dock-actions">
-            <button type="button" class="btn-clear-dock" id="clear-cart-btn" hidden>مسح الاختيارات</button>
+            <button type="button" class="btn-clear-dock" id="clear-brief-btn" hidden>مسح الاختيارات</button>
             <a href="#inquiry" class="btn-navy-sm" id="dock-proceed-btn">
-              <span>إرسال الأصناف في النموذج المؤسسي</span>
+              <span>إرسال الملف في النموذج المؤسسي</span>
             </a>
           </div>
         </div>
@@ -239,7 +239,7 @@
                 <span class="panel-tag">الشبكة المباشرة · 40%</span>
                 <h3>قنوات البيع والتوزيع المباشر</h3>
               </div>
-              <span class="panel-metric num-font">3,038+ نقطة بيع</span>
+              <span class="panel-metric num-font">3,038 منفذ توزيع مباشر</span>
             </div>
             <div class="mini-metrics-grid" id="pro-direct-grid"></div>
           </div>
@@ -379,7 +379,7 @@
                 تم توقيع شراكة استراتيجية لتعزيز المخزون الاستراتيجي من الدواجن والأجبان والسلع الأساسية وضمان استقرار الإمدادات في كافة الفروع الرئيسية.
               </p>
               <div class="media-actions">
-                <a href="https://wa.me/967782259937?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%20%D8%B9%D9%84%D9%89%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%88%D8%B1%D9%8A%D8%AF%20%D9%88%D9%82%D8%A7%D8%A6%D9%85%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B5%D9%86%D8%A7%D9%81%20%D8%A7%D9%84%D9%85%D8%AA%D9%88%D9%81%D8%B1%D8%A9%20%D9%84%D8%AF%D9%8A%D9%83%D9%85%20(%D8%A7%D9%84%D9%81%D8%A6%D8%A9%20%D8%A7%D9%84%D9%81%D8%A7%D8%AE%D8%B1%D8%A9%20Pro)." class="btn-burgundy-sm" target="_blank" rel="noopener">
+                <a href="https://wa.me/967782259937?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%20%D8%B9%D9%84%D9%89%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%88%D8%B1%D9%8A%D8%AF%20%D9%88%D9%82%D8%A7%D8%A6%D9%85%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B5%D9%86%D8%A7%D9%81%20%D8%A7%D9%84%D9%85%D8%AA%D9%88%D9%81%D8%B1%D8%A9%20%D9%84%D8%AF%D9%8A%D9%83%D9%85." class="btn-burgundy-sm" target="_blank" rel="noopener">
                   <span>اطلب تفاصيل التوريد والعقود</span>
                 </a>
                 <a href="#inquiry" class="btn-link-navy">تقديم طلب عبر البوابة</a>
@@ -403,19 +403,20 @@
 
             <div class="aside-stats">
               <div class="aside-stat-item">
-                <strong class="num-font">170 + 132</strong>
-                <span>وكيل رئيسي وفرعي في الشبكة المعتمدة</span>
+                <strong class="num-font">3,038 منفذاً مباشراً</strong>
+                <span>26 فئة (أ) · 230 فئة (ب) · 432 تاجر جملة · 2,350 تاجر تجزئة</span>
               </div>
               <div class="aside-stat-item">
-                <strong class="num-font">432 + 256</strong>
-                <span>تاجر جملة ومنافذ سوبرماركت فئة (أ/ب)</span>
+                <strong class="num-font">302 وكيلاً معتمداً</strong>
+                <span>170 وكيلاً رئيسياً · 132 وكيلاً فرعياً في 6 محافظات</span>
               </div>
             </div>
 
             <div class="aside-contact-box">
-              <span>خط الاتصال المباشر بالمبيعات</span>
-              <a href="tel:+967782259937" class="num-font">0782259937</a>
-              <small>واتساب الأعمال الرسمي: <span class="num-font">967782259937</span></small>
+              <span>قنوات التواصل المؤسسي الرسمية</span>
+              <a href="mailto:sales@alsaeed-group.ye" class="num-font aside-mail" dir="ltr">sales@alsaeed-group.ye</a>
+              <a href="tel:+9671442810" class="num-font">الإدارة العامة (صنعاء): 01-442810</a>
+              <small>هاتف وواتساب المبيعات المباشرة: <span class="num-font">0782259937</span></small>
             </div>
           </div>
 
@@ -576,30 +577,30 @@
         </div>
 
         <div class="footer-col">
-          <h4>الفروع الإقليمية</h4>
+          <h4>الفروع والمكاتب الإقليمية</h4>
           <ul>
-            <li>صنعاء — المركز الرئيسي للتوزيع</li>
-            <li>عدن — بوابة الاستيراد الجنوبية</li>
-            <li>الحديدة — مركز الميناء والتبريد</li>
-            <li>تعز · المكلا · إب</li>
+            <li>صنعاء (المركز الرئيسي): المنطقة الصناعية — <span class="num-font">01-442810</span></li>
+            <li>عدن: المنطقة الحرة المنصورة — <span class="num-font">02-345920</span></li>
+            <li>الحديدة: طريق الميناء التجاري — <span class="num-font">03-218740</span></li>
+            <li>تعز (<span class="num-font">04-261530</span>) · المكلا (<span class="num-font">05-308410</span>) · إب (<span class="num-font">04-409280</span>)</li>
           </ul>
         </div>
 
         <div class="footer-col">
           <h4>التواصل المؤسسي</h4>
           <ul>
-            <li><a href="tel:+967782259937" class="num-font">هاتف: 0782259937</a></li>
-            <li><a href="https://wa.me/967782259937" target="_blank" rel="noopener" class="num-font">واتساب: 967782259937</a></li>
-            <li><a href="#inquiry">نموذج الوكالات والتوريد</a></li>
+            <li><a href="mailto:sales@alsaeed-group.ye" class="num-font" dir="ltr">sales@alsaeed-group.ye</a></li>
+            <li><a href="mailto:agencies@alsaeed-group.ye" class="num-font" dir="ltr">agencies@alsaeed-group.ye</a></li>
+            <li><a href="tel:+967782259937" class="num-font">المبيعات المباشرة: 0782259937</a></li>
+            <li><a href="https://wa.me/967782259937" target="_blank" rel="noopener" class="num-font">واتساب الأعمال: 967782259937</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>جميع الحقوق محفوظة &copy; 2026 مجموعة السعيد للتجارة والتبريد · الفئة الفاخرة Pro</span>
+        <span>جميع الحقوق محفوظة &copy; 2026 مجموعة السعيد للتجارة والتبريد — منذ 1979</span>
         <span>
-          صُمّم بواسطة
-          <a href="https://luaikulaib.github.io/luai-web-studio/" target="_blank" rel="noopener">لؤي ويب ستوديو</a>
+          <a href="#inquiry">بوابة الوكالات والتوريد المؤسسي</a>
         </span>
       </div>
     </div>

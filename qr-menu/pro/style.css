@@ -1,5 +1,5 @@
 /* =========================================================
-   style.css — مطعم وكافيه الديوان (الفئة الفاخرة Pro)
+   style.css — مطعم وكافيه الديوان — القائمة التفاعلية
    Palette: Warm Linen Cream (#FAF5ED) + Espresso Charcoal (#1B1410) + Terracotta Amber (#C85A17)
    ========================================================= */
 *, *::before, *::after {
@@ -35,6 +35,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -44,6 +45,7 @@ body {
   color: var(--espresso);
   line-height: 1.65;
   padding-bottom: 92px;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1011,78 +1013,104 @@ button, input, select {
   color: var(--umber);
 }
 
-.faq-section {
-  padding-block: 2.8rem;
+/* ---- 5b. Chef Picks Strip ---- */
+.chef-picks-block {
+  margin-bottom: 2.2rem;
 }
 
-.faq-layout {
-  display: grid;
-  grid-template-columns: 0.9fr 1.2fr;
-  gap: 2rem;
-  align-items: start;
-}
-
-.faq-intro h2 {
-  font-size: 1.55rem;
-  font-weight: 900;
-  margin-bottom: 0.6rem;
-}
-
-.faq-intro p {
-  color: var(--umber);
-  margin-bottom: 1.2rem;
-  font-size: 0.92rem;
-}
-
-.faq-list {
+.chef-picks-head {
   display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
 }
 
-.faq-item {
+.chef-picks-head h2 {
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  font-weight: 900;
+  color: var(--espresso);
+}
+
+.chef-picks-note {
+  font-size: 0.85rem;
+  color: var(--umber);
+  font-weight: 600;
+}
+
+.chef-picks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.chef-pick-card {
   background: var(--paper);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
-.faq-trigger {
-  width: 100%;
-  background: transparent;
-  border: none;
-  padding: 0.95rem 1.1rem;
+.chef-pick-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.chef-pick-card img {
+  height: 170px;
+}
+
+.chef-pick-body {
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.45rem;
+}
+
+.chef-pick-tag {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--terracotta-dk);
+  background: var(--terracotta-bg);
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+}
+
+.chef-pick-body h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--espresso);
+  line-height: 1.35;
+}
+
+.chef-pick-body p {
+  font-size: 0.82rem;
+  color: var(--umber);
+  flex: 1;
+}
+
+.chef-pick-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  text-align: right;
-  font-size: 0.94rem;
-  font-weight: 800;
-  color: var(--espresso);
-  cursor: pointer;
+  gap: 0.5rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
 }
 
-.faq-trigger svg {
-  transition: transform 0.22s;
-  flex-shrink: 0;
-}
-
-.faq-item.open .faq-trigger svg {
-  transform: rotate(180deg);
-}
-
-.faq-answer {
-  display: none;
-  padding: 0 1.1rem 1rem;
-  font-size: 0.87rem;
-  color: var(--umber);
-  border-top: 1px solid var(--linen-deep);
-  padding-top: 0.75rem;
-}
-
-.faq-item.open .faq-answer {
-  display: block;
+.chef-pick-foot strong {
+  font-family: var(--ff-num);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--terracotta-dk);
 }
 
 /* ---- 7. Footer ---- */
@@ -1217,7 +1245,7 @@ button, input, select {
   left: 50%;
   transform: translate(-50%, -47%) scale(0.96);
   width: min(620px, calc(100% - 1.5rem));
-  max-height: calc(100vh - 2rem);
+  max-height: 90dvh;
   background: var(--paper);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
@@ -1842,11 +1870,11 @@ button, input, select {
   .mobile-menu-btn {
     display: inline-flex;
   }
-  .hero-grid,
-  .faq-layout {
+  .hero-grid {
     grid-template-columns: 1fr;
   }
-  .menu-grid {
+  .menu-grid,
+  .chef-picks-grid {
     grid-template-columns: 1fr;
   }
   .standards-grid,
@@ -1880,4 +1908,58 @@ button, input, select {
     align-items: stretch;
     gap: 0.55rem;
   }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding-inline: 0.85rem;
+  }
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    padding-block: 0.65rem;
+  }
+  .header-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .hero-metrics {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .hero-telemetry-card {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+  .custom-hero-strip {
+    grid-template-columns: 1fr;
+  }
+  .custom-hero-strip img {
+    height: 130px;
+  }
+  .dish-bottom {
+    flex-wrap: wrap;
+  }
+  .drawer-actions-row {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 360px) {
+  .curr-btn {
+    padding: 0.22rem 0.45rem;
+    font-size: 0.7rem;
+  }
+  .ticket-trigger {
+    padding-inline: 0.6rem;
+    font-size: 0.78rem;
+  }
+  .btn-customize {
+    padding: 0.42rem 0.6rem;
+    font-size: 0.76rem;
+  }
+}
+
+img {
+  max-width: 100%;
 }

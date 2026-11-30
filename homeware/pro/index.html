@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دار الأواني للتجارة والجملة | بوابة الموردين الاحترافية — Pro</title>
+  <title>دار الأواني للتجارة والجملة | بوابة التوريد والموزعين</title>
   <meta name="description" content="منصة التوريد التجاري للأدوات المنزلية والجرانيت الكوري والضيافة بالجملة — أسعار مصانع مباشرة، خصومات كميات حتى 18%، وضمان تعويض فوري 100% ضد الكسر." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -103,7 +103,6 @@
           <div class="hero-kicker">
             <span class="kicker-dot" aria-hidden="true"></span>
             <span>منصة التوريد المعتمد للتجار والمعارض</span>
-            <span class="tier-tag" dir="ltr">B2B PRO</span>
           </div>
           <h1>توريد جملة مباشر بمواصفات تصدير أوروبية وهوامش ربح مضمونة</h1>
           <p class="hero-lead">
@@ -284,9 +283,17 @@
             <p class="section-sub">حدّد عدد الكراتين ومعدل الدوران الشهري لمعاينة خصم الشريحة المكتسب وصافي الربح والعائد على الاستثمار.</p>
 
             <div class="sim-presets" role="group" aria-label="خطط استثمار جاهزة">
-              <button type="button" class="sim-preset-btn active" data-cartons="10" data-markup="55" data-turnover="1">متجر ناشئ (10 كراتين)</button>
-              <button type="button" class="sim-preset-btn" data-cartons="24" data-markup="60" data-turnover="1.5">معرض متوسط (24 كرتوناً)</button>
-              <button type="button" class="sim-preset-btn" data-cartons="55" data-markup="65" data-turnover="2">موزع / هايبر (55 كرتوناً)</button>
+              <button type="button" class="sim-preset-btn active" data-cartons="10" data-turnover="1">متجر ناشئ (10 كراتين)</button>
+              <button type="button" class="sim-preset-btn" data-cartons="24" data-turnover="1.5">معرض متوسط (24 كرتوناً)</button>
+              <button type="button" class="sim-preset-btn" data-cartons="55" data-turnover="2">موزع / هايبر (55 كرتوناً)</button>
+            </div>
+
+            <div class="sim-mix-wrap">
+              <div class="sim-label-row">
+                <span>تشكيلة الأقسام المختارة للمحاكاة</span>
+                <strong id="simMixSkuCount">12 صنفاً</strong>
+              </div>
+              <div class="sim-mix-chips" id="simCategoryMix" role="group" aria-label="اختيار أقسام التشكيلة"></div>
             </div>
 
             <div class="sim-field">
@@ -344,7 +351,7 @@
               <div class="sim-kpi">
                 <span>إجمالي مبيعات التجزئة المتوقعة</span>
                 <strong id="simExpectedRevenue">--</strong>
-                <small>على أساس متوسط سعر الكرتون المرجعي</small>
+                <small id="simAvgCartonNote">محسوب حسب أسعار كراتين التشكيلة المختارة</small>
               </div>
               <div class="sim-kpi accent">
                 <span>صافي الربح الشهري التقديري</span>
@@ -459,7 +466,7 @@
           </span>
           <span class="brand-text">
             <strong>دار الأواني للتجارة والجملة</strong>
-            <small>بوابة الموردين الاحترافية — الفئة الفاخرة Pro</small>
+            <small>بوابة التوريد المباشر للتجار والمعارض</small>
           </span>
         </div>
         <p>شريكك الموثوق في استيراد وتوزيع الأواني المنزلية، الجرانيت الكوري، ومستلزمات الضيافة بأسعار تنافسية وضمان شامل.</p>
@@ -476,13 +483,13 @@
       <div class="footer-contact">
         <h4>التواصل التجاري</h4>
         <p>واتساب المبيعات: <a href="https://wa.me/967782259937" target="_blank" rel="noopener noreferrer" dir="ltr">+967 782 259 937</a></p>
-        <p>ساعات صالة العرض والمستودعات: يومياً 8 صباحاً - 9 مساءً</p>
+        <p>ساعات صالة العرض والمستودعات: السبت – الخميس، 8:00 صباحاً – 9:00 مساءً</p>
         <p>توريد لجميع المدن والمناطق خلال 24 - 72 ساعة</p>
       </div>
     </div>
     <div class="container footer-bottom">
       <span>جميع الحقوق محفوظة &copy; 2026 دار الأواني للتجارة والجملة</span>
-      <span>نظام تسعير الجملة الفوري B2B Pro</span>
+      <span>نظام تسعير الجملة الفوري للموزعين</span>
     </div>
   </footer>
 
@@ -509,7 +516,7 @@
     <div class="drawer-header">
       <div>
         <h2 id="drawerTitle">طلبية عرض السعر التجاري</h2>
-        <p>بوابة الجملة — الفئة الفاخرة Pro</p>
+        <p>دار الأواني للتجارة والجملة</p>
       </div>
       <button type="button" class="drawer-close" id="closeQuoteDrawerBtn" aria-label="إغلاق">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
