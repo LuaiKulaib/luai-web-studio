@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محرر بيانات العميل البسيط — إدارة محتوى الموقع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F5F1;
+      --surface: #FFFFFF;
+      --ink: #171A1F;
+      --muted: #5F6670;
+      --accent: #1E40AF;
+      --line: rgba(23, 26, 31, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Tajawal', sans-serif;
+      line-height: 1.65;
+      overflow-x: clip;
+    }
+    .container { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: 20px; }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 0;
+    }
+    .head-flex { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .head-flex strong { font-size: 18px; }
+    .head-flex span { display: block; font-size: 12.5px; color: var(--muted); }
+    .btn-link {
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    main { padding: 30px 0 60px; }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .card h2 { font-size: 17.5px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .inp { margin-bottom: 12px; }
+    .inp label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    .inp input, .inp select, .inp textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #FAF9F6;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .item-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.7fr) auto;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+    .item-row input {
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #FAF9F6;
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+    .btn-del {
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn-save {
+      padding: 11px 18px;
+      border: none;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-out {
+      padding: 11px 16px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .preview-box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px;
+      background: #FCFBF8;
+    }
+    .pv-head { border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 12px; }
+    .pv-head h3 { font-size: 19px; }
+    .pv-head p { font-size: 13.5px; color: var(--muted); }
+    .pv-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: var(--accent); font-weight: 700; margin-bottom: 14px; }
+    .pv-items { display: grid; gap: 8px; }
+    .pv-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+    .note { margin-top: 12px; font-size: 13px; color: #047857; font-weight: 700; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .row-2, .item-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container head-flex">
+      <div>
+        <strong>محرر بيانات الموقع البسيط للمالك</strong>
+        <span>أدخل بيانات نشاطك وأسعارك لتنعكس مباشرة دون تعقيد لوحات التحكم</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="order.html" class="btn-link">صفحة جمع طلبات العملاء</a>
+        <a href="index.html" class="btn-link">المعرض الرئيسي</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container grid">
+      <section class="card">
+        <h2>1. البيانات الأساسية للنشاط</h2>
+        <div class="row-2">
+          <div class="inp">
+            <label for="edSector">القطاع</label>
+            <select id="edSector"></select>
+          </div>
+          <div class="inp">
+            <label for="edName">اسم النشاط التجاري</label>
+            <input type="text" id="edName" value="مؤسسة ركن العمران" />
+          </div>
+        </div>
+        <div class="inp">
+          <label for="edTagline">الوصف المختصر تحت العنوان</label>
+          <input type="text" id="edTagline" value="تشطيبات، ترميم، دهانات، وعوازل معتمدة في الرياض" />
+        </div>
+        <div class="row-2">
+          <div class="inp">
+            <label for="edPhone">رقم الهاتف / الواتساب</label>
+            <input type="tel" id="edPhone" dir="ltr" value="055 954 0170" />
+          </div>
+          <div class="inp">
+            <label for="edCity">المدينة وساعات العمل</label>
+            <input type="text" id="edCity" value="الرياض · السبت – الخميس 8 ص – 9 م" />
+          </div>
+        </div>
+
+        <h2 style="margin-top:14px;">2. الخدمات أو المنتجات والأسعار</h2>
+        <div id="itemsContainer"></div>
+        <button type="button" class="btn-out" id="addItemBtn" style="margin-top:6px;">+ إضافة خدمة أو منتج</button>
+
+        <div class="actions">
+          <button type="button" class="btn-save" id="saveSiteDataBtn">حفظ البيانات</button>
+          <button type="button" class="btn-out" id="downloadJsonBtn">تصدير ملف site-data.json</button>
+        </div>
+        <div class="note" id="saveNote"></div>
+      </section>
+
+      <aside class="card">
+        <h2>معاينة العرض المباشر في الموقع</h2>
+        <div class="preview-box">
+          <div class="pv-head">
+            <h3 id="pvName"></h3>
+            <p id="pvTagline"></p>
+          </div>
+          <div class="pv-meta">
+            <span id="pvPhone"></span>
+            <span>·</span>
+            <span id="pvCity"></span>
+          </div>
+          <div class="pv-items" id="pvItems"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="assets/js/intake-schema.js"></script>
+  <script>
+    (() => {
+      'use strict';
+      const KEY = 'luai_studio_client_editor_v1';
+      const els = {
+        edSector: document.getElementById('edSector'),
+        edName: document.getElementById('edName'),
+        edTagline: document.getElementById('edTagline'),
+        edPhone: document.getElementById('edPhone'),
+        edCity: document.getElementById('edCity'),
+        itemsContainer: document.getElementById('itemsContainer'),
+        addItemBtn: document.getElementById('addItemBtn'),
+        saveSiteDataBtn: document.getElementById('saveSiteDataBtn'),
+        downloadJsonBtn: document.getElementById('downloadJsonBtn'),
+        saveNote: document.getElementById('saveNote'),
+        pvName: document.getElementById('pvName'),
+        pvTagline: document.getElementById('pvTagline'),
+        pvPhone: document.getElementById('pvPhone'),
+        pvCity: document.getElementById('pvCity'),
+        pvItems: document.getElementById('pvItems'),
+      };
+
+      let items = [
+        { title: 'دهانات داخلية فينوماستيك', price: '35 SAR / م²' },
+        { title: 'عزل أسطح فوم مائي وحراري', price: '42 SAR / م²' },
+        { title: 'تركيب مظلات وسواتر', price: '150 SAR / م²' },
+      ];
+
+      els.edSector.innerHTML = window.STUDIO_SECTORS
+        .map((s) => `<option value="${s.id}">${s.name}</option>`)
+        .join('');
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (saved) {
+          if (saved.sector) els.edSector.value = saved.sector;
+          if (saved.name) els.edName.value = saved.name;
+          if (saved.tagline) els.edTagline.value = saved.tagline;
+          if (saved.phone) els.edPhone.value = saved.phone;
+          if (saved.city) els.edCity.value = saved.city;
+          if (Array.isArray(saved.items) && saved.items.length) items = saved.items;
+        }
+      } catch {}
+
+      function renderItems() {
+        els.itemsContainer.innerHTML = items.map((it, idx) => `
+          <div class="item-row">
+            <input type="text" data-idx="${idx}" data-k="title" value="${it.title.replace(/"/g, '&quot;')}" placeholder="اسم الخدمة / الصنف" />
+            <input type="text" data-idx="${idx}" data-k="price" value="${it.price.replace(/"/g, '&quot;')}" placeholder="السعر" />
+            <button type="button" class="btn-del" data-del="${idx}" aria-label="حذف">&times;</button>
+          </div>
+        `).join('');
+      }
+
+      function renderPreview() {
+        els.pvName.textContent = els.edName.value;
+        els.pvTagline.textContent = els.edTagline.value;
+        els.pvPhone.textContent = els.edPhone.value;
+        els.pvCity.textContent = els.edCity.value;
+        els.pvItems.innerHTML = items.map((it) => `
+          <div class="pv-item">
+            <strong>${it.title || '—'}</strong>
+            <span>${it.price || '—'}</span>
+          </div>
+        `).join('');
+      }
+
+      function currentData() {
+        return {
+          sector: els.edSector.value,
+          name: els.edName.value.trim(),
+          tagline: els.edTagline.value.trim(),
+          phone: els.edPhone.value.trim(),
+          city: els.edCity.value.trim(),
+          items,
+        };
+      }
+
+      [els.edSector, els.edName, els.edTagline, els.edPhone, els.edCity].forEach((el) => {
+        el.addEventListener('input', renderPreview);
+      });
+
+      els.itemsContainer.addEventListener('input', (e) => {
+        const idx = Number(e.target.dataset.idx);
+        const k = e.target.dataset.k;
+        if (!Number.isNaN(idx) && k && items[idx]) {
+          items[idx][k] = e.target.value;
+          renderPreview();
+        }
+      });
+
+      els.itemsContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-del]');
+        if (!btn) return;
+        items.splice(Number(btn.dataset.del), 1);
+        renderItems();
+        renderPreview();
+      });
+
+      els.addItemBtn.addEventListener('click', () => {
+        items.push({ title: 'خدمة جديدة', price: 'حسب المعاينة' });
+        renderItems();
+        renderPreview();
+      });
+
+      els.saveSiteDataBtn.addEventListener('click', () => {
+        localStorage.setItem(KEY, JSON.stringify(currentData()));
+        els.saveNote.textContent = 'تم حفظ البيانات بنجاح.';
+      });
+
+      els.downloadJsonBtn.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(currentData(), null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'site-data.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      renderItems();
+      renderPreview();
+    })();
+  </script>
+</body>
+</html>
